@@ -68,6 +68,13 @@ One of the trickiest parts was the API integration. Gemini's multimodal API has 
 
 I spent considerable time reading API documentation and experimenting with different request formats. The AI helped me write the integration code, but I had to guide it with precise API specs — it couldn't guess the correct format from general knowledge alone.
 
+
+::: tip AICodeWith model configuration
+When recreating this project, use [Chat Completions](https://docs.aicodewith.ai/en/docs/developer-chat-completions) for text and the [asynchronous Nano Banana Pro image API](https://docs.aicodewith.ai/en/docs/models/nano-banana-pro) for images. Do not reuse Gemini's native request format for the image endpoint. For public deployments, keep keys in a backend proxy, not frontend HTML or browser storage. Test image prompts in the [AICodeWith image workspace](https://aicodewith.ai/en/dashboard/text-to-image).
+:::
+
+**Model recommendations:** Gemini 3 Flash Preview for text prompts; Nano Banana Pro for image editing. Recommendations are for reference only; check the [current model list and prices](https://aicodewith.ai/en/models) or [ask AICodeWith support](https://aicodewith.ai/en/contact) if you need help.
+
 ## Design Philosophy: Accessibility First
 
 Two key design choices shaped the final product:

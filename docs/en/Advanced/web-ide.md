@@ -102,23 +102,24 @@ The cloud-native development environment will be automatically reclaimed after b
 
 ## 4. Configure Claude Code
 
-The environment automatically installs the dependencies needed for development. When you open it, you'll be prompted to configure the GLM KEY to use Claude Code.
+Sign in to [AICodeWith](https://aicodewith.ai/en/dashboard/api-keys), create an API key in the dashboard and copy it privately. Use your own key; never paste it into public code, screenshots or a repository.
 
-| Configure Key | Clipboard Permission |
-|----------|-----------|
-| ![Configure key](/images/Advanced/image-20260203200258701.png) | ![Clipboard permission](/images/Advanced/image-20260203200406122.png) |
+![Create an API key in the AICodeWith dashboard](/images/AICodeWith/step3-create-key.webp)
 
-When pasting the key, you'll be prompted to access your computer's clipboard—just allow it.
+Use the terminal in your cloud environment. If the preinstalled GLM setup can be skipped, skip it. Do not supply an AICodeWith key to a GLM-specific form. In a Bash terminal, use:
 
-One-click configuration for the MCP dedicated to the GLM coding package:
+```bash
+read -rsp "AICodeWith API Key: " ANTHROPIC_AUTH_TOKEN
+echo
+export ANTHROPIC_AUTH_TOKEN
+unset ANTHROPIC_API_KEY
+export ANTHROPIC_BASE_URL=https://api.aicodewith.ai
+claude
+```
 
-| Configure MCP | Configuration Complete |
-|----------|----------|
-| ![Configure MCP](/images/Advanced/image-20260203200450374.png) | ![MCP configuration complete](/images/Advanced/image-20260203200500173.png) |
+This applies to the current terminal session. Back up existing configuration before making persistent changes, then follow the [Claude Code guide](https://docs.aicodewith.ai/en/docs/claude-code-cli) for your operating system. Never commit the key or put it in a shared image. CNB account, repository permissions and existing MCP configuration remain independent. Send a test message and check the usage history.
 
-After the configuration is complete, enter `claude` to begin your coding journey:
-
-![Launch Claude](/images/Advanced/image-20260203200538588.png)
+**Model recommendations:** Claude Sonnet 5.5 for everyday coding and debugging; GPT-6.2 Sol in Codex for multi-step development. Recommendations are for reference only; check the [current model list and prices](https://aicodewith.ai/en/models) or [ask AICodeWith support](https://aicodewith.ai/en/contact) if you need help.
 
 ## 5. Connect to a CNB Repository Locally
 

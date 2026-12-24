@@ -10,7 +10,7 @@ chapter: "Chapter 1"
 >
 > - Install Git, Node.js, and Claude Code
 > - Configure the pnpm package manager and a China mirror to speed up downloads
-> - Set up the GLM model and start AI coding
+> - Set up AICodeWith models and start AI coding
 
 This section provides the simplest and most straightforward setup process so you can start AI coding quickly.
 
@@ -192,51 +192,29 @@ If you see the Claude Code welcome screen, the installation was successful!
 
 ---
 
-## Configure the GLM Model {#config-glm}
+## Configure AICodeWith Models {#config-glm}
 
-Claude Code uses Anthropic's official Claude models by default, but you can also configure a domestic model such as GLM, which is more affordable and faster to access.
+After installing Claude Code, connect it to AICodeWith.
 
-**Step 1: Get an API Key**
+### Step 1: Create an API key
 
-Visit the [Zhipu Open Platform](https://open.bigmodel.cn/), click the "Sign Up / Log In" button in the upper-right corner, and follow the prompts to complete account registration. After logging in, go to your personal center page, click [API Keys](https://bigmodel.cn/usercenter/proj-mgmt/apikeys), and create a new API Key.
+Sign in to [AICodeWith](https://aicodewith.ai/en/dashboard/api-keys), create an API key in the dashboard and copy it privately. Use your own key; never paste it into public code, screenshots or a repository.
 
-![image-20260203181347764](/images/Advanced/image-20260203181347764.png)
+![Create an API key in the AICodeWith dashboard](/images/AICodeWith/step3-create-key.webp)
 
-![image-20260203181406471](/images/Advanced/image-20260203181406471.png)
+### Step 2: Connect Claude Code
 
-**Step 2: One-click helper install - automatic configuration**
+If you use CC Switch, select the Claude Code tab, add a provider, search for AICodeWith, paste your own key and enable the provider. Otherwise, follow the [Claude Code setup guide](https://docs.aicodewith.ai/en/docs/claude-code-cli); back up existing settings before overwriting them.
 
-Run the following in Terminal/PowerShell:
+![Find AICodeWith in CC Switch](/images/AICodeWith/step2-search-aicodewith.webp)
 
-```bash
-npx @z_ai/coding-helper
-```
+![Set the API key for Claude Code](/images/AICodeWith/step4-paste-key.webp)
 
-![Description](/images/Advanced/1764741445765coding-tool-helper.gifattname=coding-tool-helper.gif)
+### Step 3: Verify the connection
 
-Enter the API Key you obtained, and the tool will automatically complete all configuration steps.
+Open a new terminal, run `claude`, send a short test message and verify the corresponding request in your AICodeWith usage history. Claude Code uses `https://api.aicodewith.ai` (without an added /v1). See the [complete CC Switch guide](https://docs.aicodewith.ai/en/docs/cc-switch).
 
-**Step 3: Verify the Configuration**
-
-```bash
-claude
-```
-
-Claude Code will now use the GLM model to answer your questions.
-
-::: tip Official documentation
-
-For more configuration details, see [GLM Official Documentation - Claude Code Configuration Guide](https://docs.bigmodel.cn/cn/coding-plan/tool/claude).
-
-:::
-
-::: tip Need to manage multiple model providers?
-
-If you need to frequently switch between different AI model providers (such as GLM, DeepSeek, OpenAI, etc.), you can use [cc-switch](https://github.com/farion1231/cc-switch) — a desktop GUI configuration management tool that supports Claude Code, Codex, and Gemini CLI. It lets you switch API configurations with one click, centrally manage MCP servers and Skills, and supports speed testing and quick switching from the system tray.
-
-![Main interface](/images/Advanced/main-zh.png)
-
-:::
+**Model recommendations:** Claude Sonnet 5.5 for everyday coding and debugging; GPT-6.2 Sol in Codex for multi-step development. Recommendations are for reference only; check the [current model list and prices](https://aicodewith.ai/en/models) or [ask AICodeWith support](https://aicodewith.ai/en/contact) if you need help.
 
 ---
 
@@ -283,11 +261,9 @@ Try switching between different Node.js versions:
 
 Copy the error message and give it to an AI assistant. It will help you solve it.
 
-### Q: Do I have to use GLM?
+### Q: Do I have to use a fixed model?
 
-No. Claude Code uses Anthropic's official Claude models by default, but accessing them from mainland China requires a relay service. GLM is a highly cost-effective alternative, and you can also configure other domestic models such as Minimax, Doubao, and Qwen.
-
-
+No. Select a model appropriate for your tool, task and budget from the [model list](https://aicodewith.ai/en/models).
 
 ### Q: I already installed Node.js separately. Can I still install nvm?
 

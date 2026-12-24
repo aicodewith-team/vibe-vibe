@@ -137,6 +137,13 @@ AI coding tools usually show the Token count and cost for each call. You can als
 
 **If your quota runs out, just top up**—like mobile data usage, there’s no need to stress too much, but you should consciously avoid waste.
 
+
+::: tip AICodeWith model configuration
+When using AICodeWith with Codex or Claude Code, check actual usage in the [dashboard](https://aicodewith.ai/en) and compare [current model pricing](https://aicodewith.ai/en/models). Evaluate the total cost of successful tasks, not just token prices.
+:::
+
+**Model recommendations:** Claude Sonnet 5.5 for routine coding; GPT-6.2 Sol for multi-step work; Gemini 3 Flash Preview for lightweight tasks. Recommendations are for reference only; check the [current model list and prices](https://aicodewith.ai/en/models) or [ask AICodeWith support](https://aicodewith.ai/en/contact) if you need help.
+
 ### Cost-awareness checklist
 
 - Specify file/folder paths

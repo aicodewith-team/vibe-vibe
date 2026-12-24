@@ -1,8 +1,8 @@
 import DefaultTheme from 'vitepress/theme'
-import { onMounted, watch, nextTick, h, type VNode, defineComponent, ref, computed } from 'vue'
+import { onMounted, watch, nextTick, h, defineComponent, ref, computed } from 'vue'
 import { useRoute, useData } from 'vitepress'
 import mediumZoom from 'medium-zoom'
-import Giscus from '@giscus/vue'
+import AcwHomePanel from './components/AcwHomePanel.vue'
 import LocaleSwitch from './components/LocaleSwitch.vue'
 // Chapter 01: Environment Setup (flat naming: 01-0 for preface, 01-1 for main content)
 import InteractiveDemo from './components/01-0-InteractiveDemo.vue'
@@ -226,130 +226,40 @@ const SiteLayout = defineComponent({
   name: 'SiteLayout',
   setup() {
     const route = useRoute()
-    const { frontmatter, isDark, site } = useData()
-    const giscusTheme = computed(() => {
-      const builtinTheme = isDark.value ? 'dark_dimmed' : 'light'
-
-      // giscus custom themes require a publicly reachable HTTPS URL.
-      if (typeof window === 'undefined' || window.location.protocol !== 'https:') {
-        return builtinTheme
-      }
-
-      const themeFile = isDark.value ? 'vibevibe-dark.css' : 'vibevibe-light.css'
-      return new URL(`${site.value.base}giscus/${themeFile}`, window.location.origin).toString()
-    })
-    const copy = computed(() =>
-      route.path.startsWith('/en/')
-        ? {
-            homeGuideText: 'Click below to start your AI creation journey',
-            previewLabel: 'Alpha Preview:',
-            previewText:
-              'This is an early internal build. Some chapters are still incomplete and issues may exist. Feedback is very welcome on ',
-            feedbackLabel: 'Feedback & Suggestions:',
-            feedbackText:
-              'Found something inaccurate or want to add more context? Leave a comment below, or open an issue on ',
-            issueLink: 'GitHub',
-            starText: 'Give us a Star:'
-          }
-        : {
-            homeGuideText: '点击下方按钮，开始你的 AI 创造之旅',
-            previewLabel: 'Alpha内测提示：',
-            previewText:
-              '当前为早期内部构建版本，部分章节仍在完善中，也可能存在问题，欢迎到 ',
-            feedbackLabel: '反馈与建议：',
-            feedbackText: '发现内容有误或想补充？欢迎在下方评论区留言，或到 ',
-            issueLink: 'GitHub 提 Issue',
-            starText: '点我给个 Star 吧：'
-          }
-    )
-
+    const { frontmatter } = useData()
+    const english = computed(() => route.path.startsWith('/en/'))
     const isHomeLayout = computed(() => frontmatter.value.layout === 'home')
     const showReadingProgress = computed(
       () => !isHomeLayout.value && frontmatter.value.readingProgress !== false
     )
-
-    const renderPreviewNotice = () =>
-      h('div', { class: 'preview-notice' }, [
-        h('strong', null, copy.value.previewLabel),
-        copy.value.previewText,
-        h(
-          'a',
-          {
-            href: 'https://github.com/datawhalechina/vibe-vibe/issues',
-            target: '_blank',
-            rel: 'noopener noreferrer'
-          },
-          copy.value.issueLink
-        ),
-        '.'
-      ])
+    const link = (href: string, label: string) =>
+      h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, label)
 
     return () =>
       h(DefaultTheme.Layout, null, {
         'home-hero-info-after': () =>
           isHomeLayout.value
-            ? h('p', { class: 'home-guide-text' }, copy.value.homeGuideText)
+            ? h('p', { class: 'home-guide-text' }, english.value
+                ? 'Click above to start your AI creation journey'
+                : '选择上方学习路径，开启你的 AI 创造之旅')
             : null,
-        'page-bottom': () =>
-          h('div', { class: 'preview-notice-wrap' }, [renderPreviewNotice()]),
         'layout-bottom': () =>
           showReadingProgress.value ? h(ReadingProgress) : null,
         'doc-after': () => {
           if (isHomeLayout.value) return null
-
-          const children: VNode[] = [
-            renderPreviewNotice(),
-            h('div', { class: 'feedback-tip' }, [
-              h('strong', null, copy.value.feedbackLabel),
-              copy.value.feedbackText,
-              h(
-                'a',
-                {
-                  href: 'https://github.com/datawhalechina/vibe-vibe/issues',
-                  target: '_blank',
-                  rel: 'noopener noreferrer'
-                },
-                copy.value.issueLink
-              ),
-              h('div', { class: 'feedback-actions' }, [
-                h('span', { class: 'github-star-text' }, copy.value.starText),
-                h('span', { class: 'github-star-wrap' }, [
-                  h('iframe', {
-                    class: 'github-star-btn',
-                    src: 'https://ghbtns.com/github-btn.html?user=datawhalechina&repo=vibe-vibe&type=star&count=false&size=large',
-                    title: 'GitHub',
-                    height: '30',
-                    width: '120',
-                    scrolling: '0',
-                    frameborder: '0'
-                  })
-                ]),
-                h(PwaInstallButton)
-              ])
+          const lang = english.value ? 'en' : 'zh'
+          return h('div', { class: 'feedback-tip acw-course-support' }, [
+            h('strong', null, english.value ? 'Need help connecting a model?' : '遇到模型或工具配置问题？'),
+            h('p', null, english.value
+              ? 'Connect your preferred coding tools with AICodeWith, choose a model, and continue learning.'
+              : '跟着 AICodeWith 配置 Codex、Claude Code 等工具，选好适合的模型，继续完成你的项目。'),
+            h('div', { class: 'feedback-actions' }, [
+              link('https://docs.aicodewith.ai/' + lang + '/docs/quickstart', english.value ? 'Setup guide' : '查看接入教程'),
+              link('https://aicodewith.ai/' + lang + '/models', english.value ? 'Models & prices' : '查看模型与价格'),
+              link('https://aicodewith.ai/' + lang + '/contact', english.value ? 'Contact support' : '联系 AICodeWith 客服'),
+              h(PwaInstallButton)
             ])
-          ]
-
-          if (frontmatter.value.comment !== false) {
-            children.push(
-              h(Giscus, {
-                key: `${route.path}::${isDark.value ? 'dark' : 'light'}::${giscusTheme.value}`,
-                repo: "datawhalechina/vibe-vibe",
-                repoId: "R_kgDOQerM_g",
-                category: "General",
-                categoryId: "DIC_kwDOQerM_s4CzzOf",
-                mapping: "pathname",
-                strict: "0",
-                reactionsEnabled: "1",
-                emitMetadata: "1",
-                inputPosition: "bottom",
-                theme: giscusTheme.value,
-                lang: route.path.startsWith('/en/') ? 'en' : 'zh-CN',
-                loading: "lazy"
-              })
-            )
-          }
-
-          return h('div', null, children)
+          ])
         }
       })
   }
@@ -484,9 +394,10 @@ export default {
     app.component('InterviewQuestions', InterviewQuestions)
     app.component('BasicEditionUpdateBox', BasicEditionUpdateBox)
     app.component('LocaleSwitch', LocaleSwitch)
+    app.component('AcwHomePanel', AcwHomePanel)
   },
   
-  // 1. 布局扩展：注入 Giscus 评论
+  // 1. 布局扩展：课程底部接入支持
   Layout: SiteLayout,
 
   // 2. 增强功能：图片放大

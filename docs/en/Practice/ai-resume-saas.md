@@ -107,12 +107,9 @@ Rules:
 
 ### Choosing the Model
 
-For this project, we'll use the **Moonshot v1-8k** model (via Kimi K2), but the architecture supports swapping to any OpenAI-compatible API. Key considerations:
+Use Kimi K2.6 through AICodeWith's Chat Completions-compatible API. Select a model that supports long text and streaming; keep resume experience factual.
 
-- **Context window**: 8K tokens is sufficient for most resumes + job descriptions
-- **JSON output**: The model reliably produces structured JSON when instructed
-- **Cost**: Significantly cheaper than GPT-4 for high-volume usage
-- **Speed**: Fast enough for streaming responses
+**Model recommendations:** Kimi K2.6 for long resumes and Chinese expression; Claude Sonnet 5.5 for complex editing and structure. Recommendations are for reference only; check the [current model list and prices](https://aicodewith.ai/en/models) or [ask AICodeWith support](https://aicodewith.ai/en/contact) if you need help.
 
 ### Testing the Prompt
 
@@ -135,7 +132,7 @@ Prompt iteration is cheap. Ship the prompt when it works reliably across at leas
 | UI | Shadcn UI + Tailwind CSS | Professional components, fast styling |
 | AI Integration | Vercel AI SDK (`streamText`) | First-class streaming support |
 | API Route | `/api/optimize` | Server-side API key protection |
-| Model | moonshot-v1-8k | Cost-effective, reliable JSON output |
+| Model | kimi-k2.6 | Long-text resume analysis |
 | Deployment | Vercel | Zero-config Next.js hosting |
 
 ### Project Setup
@@ -145,7 +142,7 @@ npx create-next-app@latest ai-resume-optimizer
 cd ai-resume-optimizer
 
 # Install dependencies
-npm install ai @ai-sdk/openai
+npm install ai @ai-sdk/openai-compatible
 npx shadcn-ui@latest init
 ```
 
@@ -185,26 +182,24 @@ The page should have:
    - Missing keywords as badges
    - Section feedback in cards
    - The optimized resume in a copyable block
-5. Use Vercel AI SDK's useChat or useCompletion for streaming
+5. Use Vercel AI SDK's useCompletion with the text stream protocol (or useChat with its matching UI-message stream)
 ```
 
 ### Building the API Route
 
-The backend is a single API route that orchestrates the AI call:
+Sign in to [AICodeWith](https://aicodewith.ai/en/dashboard/api-keys), create an API key in the dashboard and copy it privately. Use your own key; never paste it into public code, screenshots or a repository.
 
+![Create an API key in the AICodeWith dashboard](/images/AICodeWith/step3-create-key.webp)
+
+Create `.env.local` on the server:
+
+```bash
+AI_API_KEY=YOUR_AICODEWITH_API_KEY
+AI_BASE_URL=https://api.aicodewith.ai/v1
+AI_MODEL=kimi-k2.6
 ```
-Create src/app/api/optimize/route.ts that:
 
-1. Accepts POST with { resume: string, jobDescription: string }
-2. Validates both fields are non-empty
-3. Constructs the system prompt for resume analysis
-4. Uses Vercel AI SDK's streamText() to stream the response
-5. Uses the moonshot-v1-8k model (OpenAI-compatible API)
-6. Returns the streaming response
-
-The API key should come from process.env.MOONSHOT_API_KEY.
-Include rate limiting: max 5 requests per minute per IP.
-```
+Prompt your AI to create `src/app/api/optimize/route.ts`: accept a POST with resume and jobDescription, validate input, reuse the system prompt and use Vercel AI SDK's `createOpenAICompatible` and `streamText` with the server-side env variables. Return a streaming response compatible with your SDK version; handle cancellation, errors and rate limits. Never invent experience, and use fictitious resumes for testing. See the [AICodeWith API guide](https://docs.aicodewith.ai/en/docs/developer-chat-completions).
 
 ### Handling the Streaming Response
 
@@ -215,20 +210,22 @@ The Vercel AI SDK makes this straightforward:
 ```typescript
 // Simplified example of the streaming pattern
 import { streamText } from 'ai';
-import { createOpenAI } from '@ai-sdk/openai';
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 
-const moonshot = createOpenAI({
-  baseURL: 'https://api.moonshot.cn/v1',
-  apiKey: process.env.MOONSHOT_API_KEY,
+const client = createOpenAICompatible({
+  name: 'aicodewith',
+  baseURL: process.env.AI_BASE_URL!,
+  apiKey: process.env.AI_API_KEY!,
 });
 
 const result = streamText({
-  model: moonshot('moonshot-v1-8k'),
+  model: client.chatModel(process.env.AI_MODEL!),
   system: SYSTEM_PROMPT,
   prompt: `Resume:\n${resume}\n\nJob Description:\n${jobDescription}`,
 });
 
-return result.toDataStreamResponse();
+// For current AI SDK versions; use the matching client hook.
+return result.toTextStreamResponse();
 ```
 
 ### Rendering Markdown Output
@@ -317,7 +314,7 @@ Raw AI output looks terrible in a web UI. Always render through a markdown proce
 A classic beginner mistake: your app works locally but crashes in production because the API key isn't set.
 
 **Checklist before deploying:**
-- [ ] Add `MOONSHOT_API_KEY` (or your chosen provider's key) in Vercel environment variables
+- [ ] Add `AI_API_KEY`, `AI_BASE_URL` and `AI_MODEL` in Vercel environment variables
 - [ ] Verify the API key works in production (not just locally)
 - [ ] Set up error handling for missing/invalid API keys
 - [ ] Test the full flow on the deployed URL

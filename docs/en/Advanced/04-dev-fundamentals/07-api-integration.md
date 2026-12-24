@@ -62,25 +62,14 @@ The modern API ecosystem is already very rich, from basic data storage to cuttin
 
 ### Step 1: Obtain Credentials
 
-Just like you need an ID to check into a hotel, using an API requires proving your identity. This proof of identity is your **API Key**.
+An API key identifies your application when it calls a model.
 
-The process of obtaining an API Key is usually straightforward:
+Sign in to [AICodeWith](https://aicodewith.ai/en/dashboard/api-keys), create an API key in the dashboard and copy it privately. Use your own key; never paste it into public code, screenshots or a repository.
 
-1. Find the official developer platform or documentation
-2. Register a developer account
-3. Create an application or project (fill in some basic information)
-4. Generate an API Key
-
-![image-20260226235253923](/images/Advanced/image-20260226235253923.png)
+![Create an API key in the AICodeWith dashboard](/images/AICodeWith/step3-create-key.webp)
 
 ::: warning Security First
-
-An API Key is like your bank card password—once leaked, others can impersonate you to use the service and even exhaust your quota. So:
-
-- **Don't** commit it to Git repositories
-- **Don't** write it in frontend code (users can see it)
-- **Don't** publish it in public places
-
+Keep keys in server-side environment variables, not Git or the browser.
 :::
 
 ### Step 2: Choose Your Technical Approach
@@ -106,30 +95,17 @@ For AI applications, we recommend the **Vercel AI SDK**. It provides the `@ai-sd
 
 ### Step 3: Configure Environment Variables
 
-You have your API Key, and now you need to store it securely in your code. Writing the Key directly in your code is a big no-no—anyone who can see the code can take it.
-
-The correct approach is to use **environment variables**:
+Create a server-side `.env` file (Next.js uses `.env.local`):
 
 ```bash
-# .env file
-AI_API_KEY=sk-xxx                   # API key
-AI_BASE_URL=https://api.openai.com/v1  # API base URL
-AI_MODEL=your-model-name             # Model name (e.g., gpt-4o-mini, glm-4-plus, etc.)
+AI_API_KEY=YOUR_AICODEWITH_API_KEY
+AI_BASE_URL=https://api.aicodewith.ai/v1
+AI_MODEL=kimi-k2.6
 ```
 
-Environment variables act like a "firewall" between your code and your secrets:
+Ignore the env file in Git. Configure the same variables in your deployment platform, using separate keys for different environments. The base URL already includes /v1. Check the [Chat Completions documentation](https://docs.aicodewith.ai/en/docs/developer-chat-completions).
 
-- The program automatically reads configuration at runtime
-- The `.env` file is not committed to Git
-- Different environments use different keys
-
-::: tip The .env File
-
-In Next.js projects, the `.env.local` file stores environment variables for local development. When deploying to production, configure the same environment variables in your deployment platform's settings.
-
-:::
-
-![image-20260226235337240](/images/Advanced/image-20260226235337240.png)
+**Model recommendations:** Kimi K2.6 for Chinese dialogue and long text; Claude Sonnet 5.5 for complex text and coding. Recommendations are for reference only; check the [current model list and prices](https://aicodewith.ai/en/models) or [ask AICodeWith support](https://aicodewith.ai/en/contact) if you need help.
 
 ### Step 4: Write a Minimal Test
 
@@ -148,7 +124,7 @@ import { generateText } from 'ai';
 
 // Create client instance
 const client = createOpenAICompatible({
-  name: 'my-provider',
+  name: 'aicodewith',
   apiKey: process.env.AI_API_KEY,
   baseURL: process.env.AI_BASE_URL,
 });
@@ -217,7 +193,7 @@ docs/
 - AI_MODEL
 
 ## Official Documentation Links
-- [OpenAI API](https://platform.openai.com/docs)
+- [AICodeWith API](https://docs.aicodewith.ai/en/docs/developer-chat-completions)
 - [Alibaba Cloud Tongyi Qianwen](https://help.aliyun.com/zh/model-studio/)
 ```
 

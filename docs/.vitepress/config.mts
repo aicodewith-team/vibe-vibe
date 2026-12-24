@@ -41,7 +41,7 @@ declare global {
 const SITE_TITLE = "VibeVibe"
 const SITE_TITLE_FRIENDLY = "Vibe Vibe"  // 用于显示的友好名称
 const SITE_DESCRIPTION = "Vibe Coding 全栈实战教程 - 从 Next.js 到 AI 辅助开发，用 Vibe Coding 的方式重塑你的编程工作流。涵盖零基础入门、全栈开发、数据库、部署运维等核心主题。"
-const SITE_URL_FALLBACK = 'https://www.vibevibe.cn'
+const SITE_URL_FALLBACK = 'https://vibe.aicodewith.ai'
 
 function normalizeSiteUrl(url: string): string {
   return url.trim().replace(/\/+$/, '');
@@ -133,6 +133,14 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
             text: '实践案例篇',
             link: '/Practice/'
           },
+          {
+            text: 'AICodeWith',
+            items: [
+              { text: '模型平台', link: 'https://aicodewith.ai/zh' },
+              { text: '工具配置教程', link: 'https://docs.aicodewith.ai/zh/docs/quickstart' },
+              { text: '模型与价格', link: 'https://aicodewith.ai/zh/models' }
+            ]
+          },
           { component: 'LocaleSwitch' },
         ],
         docFooter: {
@@ -221,6 +229,14 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
             text: 'Practice',
             link: '/en/Practice/'
           },
+          {
+            text: 'AICodeWith',
+            items: [
+              { text: 'Model Platform', link: 'https://aicodewith.ai/en' },
+              { text: 'Setup Guide', link: 'https://docs.aicodewith.ai/en/docs/quickstart' },
+              { text: 'Models & Pricing', link: 'https://aicodewith.ai/en/models' }
+            ]
+          },
           { component: 'LocaleSwitch' },
         ],
         docFooter: {
@@ -249,9 +265,6 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
   
   head: [
     // 搜索引擎验证
-    ['meta', { name: 'baidu-site-verification', content: 'codeva-DyDGMBlEJg' }],
-    ['meta', { name: 'google-site-verification', content: 'your-google-verification-code' }],
-    ['meta', { name: 'msvalidate.01', content: 'your-bing-verification-code' }],
 
     // SEO 基础标签
     ['meta', { name: 'keywords', content: 'Vibe Coding, 全栈开发, Next.js, TypeScript, React, Prisma, AI编程, Cursor, Claude' }],
@@ -285,29 +298,9 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
     ['link', { rel: 'alternate', hreflang: 'en-US', href: `${SITE_URL}/en/` }],
     ['link', { rel: 'alternate', hreflang: 'zh-CN', href: `${SITE_URL}/zh/` }],
     ['link', { rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/` }],
-    ['link', { rel: 'author', href: 'https://github.com/datawhalechina/vibe-vibe/graphs/contributors' }],
 
-    // DNS 预解析 - 提前解析外部域名
-    ['link', { rel: 'dns-prefetch', href: '//u.vibevibe.cn' }],
-    ['link', { rel: 'dns-prefetch', href: '//github.com' }],
-    ['link', { rel: 'dns-prefetch', href: '//www.googletagmanager.com' }],
-
-    // Preconnect - 比 DNS预解析更强，建立 TCP+TLS 连接
-    ['link', { rel: 'preconnect', href: 'https://u.vibevibe.cn' }],
-    ['link', { rel: 'preconnect', href: 'https://github.com', crossorigin: 'anonymous' }],
-
-    // Preload 关键资源 - 优先加载重要资源
+    // 仅预加载本站关键资源。待配置本站自己的统计服务后再启用统计脚本。
     ['link', { rel: 'preload', href: '/logo.png', as: 'image' }],
-
-    // 统计脚本
-    [
-      'script',
-      {
-        defer: '',
-        src: 'https://u.vibevibe.cn/script.js',
-        'data-website-id': 'a1b0c652-8f34-4bc2-8c42-40fcaf521c9d'
-      }
-    ],
   ],
 
   ...(SITE_URL ? { sitemap: { hostname: SITE_URL } } : {}),
@@ -375,8 +368,8 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
         publisher: {
           '@type': 'Organization',
           '@id': `${SITE_URL}/#organization`,
-          name: 'Datawhale',
-          url: 'https://github.com/datawhalechina',
+          name: 'AICodeWith',
+          url: 'https://aicodewith.ai',
           logo: {
             '@type': 'ImageObject',
             url: `${SITE_URL}/logo.png`,
@@ -384,8 +377,8 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
             height: 512
           },
           sameAs: [
-            'https://github.com/datawhalechina',
-            'https://github.com/datawhalechina/vibe-vibe'
+            'https://aicodewith.ai',
+            'https://github.com/aicodewith-team/vibe-vibe'
           ]
         },
         // 站内搜索框
@@ -402,36 +395,17 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
       {
         '@type': 'Organization',
         '@id': `${SITE_URL}/#organization`,
-        name: 'Datawhale',
+        name: 'AICodeWith',
         url: SITE_URL,
         logo: {
           '@type': 'ImageObject',
           url: `${SITE_URL}/logo.png`
         },
-        description: '让每个人都能成为 Builder - AI 时代的开源学习社区',
+        description: 'AICodeWith 模型接入与 AI 学习实践平台',
         sameAs: [
-          'https://github.com/datawhalechina',
-          'https://github.com/datawhalechina/vibe-vibe'
+          'https://aicodewith.ai',
+          'https://github.com/aicodewith-team/vibe-vibe'
         ]
-      },
-      // 作者 Profile Schema
-      {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#author`,
-        name: 'Eyre',
-        url: SITE_URL,
-        description: 'Vibe Vibe 项目发起人 & 核心贡献者',
-        knowsAbout: [
-          'Vibe Coding',
-          'AI Programming',
-          'Next.js',
-          'TypeScript',
-          'Full-stack Development'
-        ],
-        worksFor: {
-          '@type': 'Organization',
-          name: 'Datawhale'
-        }
       },
       {
         '@type': 'WebPage',
@@ -468,7 +442,7 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
         },
         publisher: {
           '@type': 'Organization',
-          name: 'Datawhale',
+          name: 'AICodeWith',
           logo: {
             '@type': 'ImageObject',
             url: `${SITE_URL}/logo.png`
@@ -523,8 +497,6 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
 
       // Twitter Card
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-      ['meta', { name: 'twitter:site', content: '@datawhalechina' }],
-      ['meta', { name: 'twitter:creator', content: '@eyre' }],
       ['meta', { name: 'twitter:title', content: title }],
       ['meta', { name: 'twitter:description', content: description }],
       ['meta', { name: 'twitter:image', content: image }],
@@ -742,8 +714,8 @@ Allow: /security.txt
         const channelDescription = safeCdata(SITE_DESCRIPTION);
         const channelLanguage = 'zh-CN';
         const channelLastBuildDate = escapeXml(lastBuildDate.toUTCString());
-        const channelManagingEditor = 'Eyre (contact@vibevibe.cn)';
-        const channelWebMaster = 'Eyre (contact@vibevibe.cn)';
+        const channelManagingEditor = 'support@aicodewith.ai (AICodeWith)';
+        const channelWebMaster = 'support@aicodewith.ai (AICodeWith)';
         const channelCategory = '编程教程';
 
         const rssXml = [
@@ -976,9 +948,7 @@ Allow: /security.txt
       }
     },
 
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/datawhalechina/vibe-vibe' }
-    ],
+    socialLinks: [],
 
     // footer: {
     //   message: '',

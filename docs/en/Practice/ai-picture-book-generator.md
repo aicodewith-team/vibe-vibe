@@ -214,62 +214,46 @@ This is the exciting part — making the AI generate actual illustrations.
 
 ### Step 8: Choose an Image Generation API
 
-Several AI services can generate images from text. Here are popular options:
-
-| Service | Pros | Cons |
-|---|---|---|
-| OpenAI DALL·E 3 | High quality, consistent style | Costs per image |
-| Stability AI | Open source, flexible | Requires more prompt engineering |
-| Replicate | Many model choices | Pay per generation |
-| Midjourney API | Excellent aesthetics | Limited API access |
-
-For this tutorial, we'll use **OpenAI's DALL·E** because the API is straightforward and the results are consistently good for illustration-style images.
+For this project, use AICodeWith's Nano Banana Pro to create picture-book illustrations. The API is asynchronous; use a server-side route for task creation and polling.
 
 ### Step 9: Get Your API Key
 
-1. Go to [platform.openai.com](https://platform.openai.com)
-2. Sign up or log in
-3. Navigate to API Keys in your account settings
-4. Create a new API key
-5. Copy it somewhere safe — you'll only see it once
+Sign in to [AICodeWith](https://aicodewith.ai/en/dashboard/api-keys), create an API key in the dashboard and copy it privately. Use your own key; never paste it into public code, screenshots or a repository.
 
-Now create a `.env.local` file in your project root:
+![Create an API key in the AICodeWith dashboard](/images/AICodeWith/step3-create-key.webp)
 
+In your project root, create a server-side `.env.local` file:
+
+```bash
+AI_API_KEY=YOUR_AICODEWITH_API_KEY
+AI_BASE_URL=https://api.aicodewith.ai/v1
+AI_MODEL=kimi-k2.6
+IMAGE_MODEL=nano-banana-pro
 ```
-OPENAI_API_KEY=sk-your-key-here
-```
 
-::: warning Keep Your API Key Secret
-Never share your API key or commit it to version control. The `.env.local` file is already in `.gitignore` by default, so it won't be uploaded to GitHub.
-:::
+Keep the file out of Git and never expose the key in frontend code.
 
 ### Step 10: Build the Story-to-Image Pipeline
 
-This is the core logic. We need to:
+Use the text model to split the story into scenes, then generate an illustration for each scene. Copy this prompt to your coding assistant:
 
-1. Take the user's story
-2. Split it into scenes (one per page)
-3. Generate an illustration prompt for each scene
-4. Call the image generation API
-5. Return the results
-
-Prompt the AI:
-
+```text
+Create a server-side Next.js route at src/app/api/generate/route.ts.
+Accept a story, validate it, use AI_MODEL via AI_BASE_URL/chat/completions
+with Authorization: Bearer <AI_API_KEY> to split it into 4-6 scenes.
+For each scene POST {base}/images/generations with JSON containing
+model (IMAGE_MODEL), prompt, size ("16:9"), resolution ("2K"), output_format ("png").
+Read the returned id and poll GET {base}/tasks/{id} every 3-5 seconds until
+completed, failed or cancelled, with a total timeout. On completed,
+read result_data[].url and save the image promptly. Return {pageNumber,text,imageUrl}
+and stream progress using the project's existing response format.
+Handle errors, timeouts, cancellation and prevent duplicate task creation.
+Keep the API key on the server and do not write it to logs or source code.
 ```
-Create an API route at src/app/api/generate/route.ts that:
 
-1. Accepts a POST request with a story (string) in the body
-2. Uses OpenAI's API to split the story into 4-6 scenes, each with:
-   - A page number
-   - The story text for that page
-   - A detailed image generation prompt describing the illustration
-3. For each scene, calls DALL-E 3 to generate an illustration
-4. Returns an array of objects: { pageNumber, text, imageUrl }
+See the [Nano Banana Pro documentation](https://docs.aicodewith.ai/en/docs/models/nano-banana-pro) and [Chat Completions documentation](https://docs.aicodewith.ai/en/docs/developer-chat-completions). You can first test a prompt in the [image workspace](https://aicodewith.ai/en/dashboard/text-to-image).
 
-Use the OPENAI_API_KEY from environment variables.
-Include proper error handling and input validation.
-Use streaming to send progress updates as each image is generated.
-```
+**Model recommendations:** Nano Banana Pro for consistent characters and details; Nano Banana 2 for multi-page illustrations. Recommendations are for reference only; check the [current model list and prices](https://aicodewith.ai/en/models) or [ask AICodeWith support](https://aicodewith.ai/en/contact) if you need help.
 
 ### Step 11: Connect Frontend to Backend
 
@@ -316,7 +300,7 @@ Run through the complete experience:
 ::: tip Troubleshooting Common Issues
 **"API key not found" error**: Make sure your `.env.local` file is in the project root (same level as `package.json`) and restart the dev server after creating it.
 
-**Images take too long**: DALL·E 3 can take 10-20 seconds per image. For a 5-page book, expect 1-2 minutes total. The progress indicator helps users stay patient.
+**Images take too long**: Asynchronous generation may take time depending on the model and queue. Show meaningful progress and set a timeout instead of repeatedly submitting new tasks.
 
 **Inconsistent art style**: Add style keywords to your image prompts like "children's book illustration, watercolor style, consistent character design" to improve visual coherence across pages.
 :::
@@ -387,13 +371,13 @@ git push -u origin main
 5. Click "Import Project" and select your repository
 6. **Important**: Add your environment variable
    - Click "Environment Variables"
-   - Add `OPENAI_API_KEY` with your API key value
+   - Add `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL` and `IMAGE_MODEL` using the server-side values
 7. Click "Deploy"
 
 In about a minute, your app will be live at `https://ai-picture-book.vercel.app` (or similar).
 
 ::: warning Environment Variables in Production
-Your `.env.local` file does NOT get uploaded to Vercel automatically. You must manually add the `OPENAI_API_KEY` in the Vercel dashboard under Project Settings → Environment Variables.
+Your `.env.local` file does NOT get uploaded to Vercel automatically. You must manually add all four environment variables in the Vercel dashboard under Project Settings → Environment Variables.
 :::
 
 ## Tips for Beginners Working with AI Coding Tools

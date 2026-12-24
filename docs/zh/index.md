@@ -129,26 +129,16 @@ features:
 
 </div>
 
+<AcwHomePanel kind="guide" />
+
 ## 项目状态
 
-::: warning 内部预览版本
-- 当前版本为**内部预览版**，不代表最终品质
-- 章节内容正在持续优化完善中
-- 如发现问题欢迎通过 [GitHub Issues](https://github.com/datawhalechina/vibe-vibe/issues) 反馈
+::: warning 课程持续完善
+部分章节仍在持续完善中。模型接入或配置遇到问题，可查看 [AICodeWith 接入教程](https://docs.aicodewith.ai/zh/docs/quickstart) 或 [联系 AICodeWith 客服](https://aicodewith.ai/zh/contact)。
 :::
 
-::: tip 🎯 Claude Code 全特性速览
-想全面了解 Claude Code 有哪些能力？访问 **[cclog.vibevibe.cn](https://cclog.vibevibe.cn)** 查看从 v0.2 到 v2.1 的完整功能梳理，涵盖 220+ 个版本、1000+ 项更新，包括 AI 模型、多 Agent 协作、MCP 生态、终端体验、安全沙箱等所有核心能力。
-:::
-
-::: tip 在线 IDE + Skills
-我们推出**在线开发环境**，无需本地配置环境，打开浏览器即可开始学习：
-
-- **云端 IDE** —— 内置完整的 Node.js 24、Python、Docker 等开发环境
-- **50+ AI Skills** —— 预装丰富的 AI 辅助技能包，覆盖开发全流程
-- **开箱即用** —— 无需安装任何软件，登录即可开始编程实践
-
-让学习门槛降到最低！
+::: tip 浏览器里的开发环境
+如果暂时不方便安装本地环境，可参阅 [云开发环境教程](/Advanced/web-ide.html)。云开发环境由对应工具服务商提供。
 :::
 
 ## 什么是 Vibe Coding？
@@ -191,44 +181,6 @@ features:
 | 想提升效率的开发者 | 基础篇 + 进阶篇 | 系统学习 AI 辅助开发工作流 |
 
 
-了解更多项目信息，请前往 [GitHub 仓库](https://github.com/datawhalechina/vibe-vibe)。
-
 需要私有化部署？查看 [部署指南](/deployment/) →
 
-[![vibe-vibe stats](https://mv.datawhale.cc/badges/vibe-vibe.png)](https://mv.datawhale.cc/repo-badge?repo=vibe-vibe)
-
-
-
-<!-- 
-
-## 贡献者名单
-
-感谢以下成员为本项目做出的贡献：
-
-| 姓名 | 职责 | 简介 |
-| :----| :---- | :---- |
-| [符航康](https://www.hangkangfu.cn) | 项目负责人 & 核心贡献者 | 一位 AI 时代的原住民，湖南大学24级本科生|
-| [齐国皓](https://www.guohaoqi.cn) | 项目负责人 & 核心贡献者 | 现就读于新加坡国立大学计算机学院, 湖南大学金融科技协会创始人|
-| 刘磊 | 「文章、实践篇」贡献者、图像贡献者 | 中国科学院大学，一枚在职后端 Coder，热爱 Vibe，崇尚分享。 |
-| 陈俊希 | 「优质文章篇」板块贡献者 | 湖南大学金融科技协会现任会长，湖南大学金融与统计学院24级本科生 |
-| 金龙   |「实践篇」板块贡献者  | 北京大学学生创新学社AI俱乐部副部长，北京大学24级研究生| 
-| 舒璐璐 | 「实践篇」板块贡献者 | 湖南大学「麓山人文+」创始人，湖南大学岳麓书院23级本科生 |
-
-## 如何贡献
-
-本项目欢迎社区贡献：
-
-- 在页面底部评论区反馈问题
-- 提交 [GitHub Issues](https://github.com/datawhalechina/vibe-vibe/issues)
-- 提交 Pull Request 完善内容
--->
-
----
-
-<div style="text-align: center; color: var(--vp-c-text-2); font-size: 0.85rem; padding: 2rem 0; white-space: nowrap;">
-  <a href="https://beian.miit.gov.cn/" target="_blank" style="color: inherit; text-decoration: none;">蜀ICP备2024097797号-3</a>
-  <span style="margin: 0 8px;">|</span>
-  <a href="https://beian.mps.gov.cn/#/query/webSearch?code=51170202000484" target="_blank" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
-    <img src="/gonganbeian.png" style="width: 15px; margin-right: 4px; vertical-align: middle;"/>川公网安备51170202000484号
-  </a>
-</div>
+<AcwHomePanel kind="source" />
