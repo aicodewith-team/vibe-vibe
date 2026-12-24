@@ -10,7 +10,7 @@ chapter: "第一章"
 >
 > - 理解 AI 模型、CLI 工具和 IDE 工具的区别
 > - 了解如何根据需求选择合适的工具
-> - 掌握 GLM 模型的配置方法
+> - 掌握 AICodeWith 模型的配置方法
 
 ::: tip 还没安装 Claude Code？
 
@@ -105,36 +105,35 @@ chapter: "第一章"
 
 :::
 
-## 配置 GLM 模型
+## 配置 AICodeWith 模型 {#配置-glm-模型}
 
-如果你已经按照 [1.0 快速开始](./00-quick-start.md) 配置好了 GLM 模型，可以跳过本节。
+已按 [1.0 快速开始](./00-quick-start.md#config-glm) 配置成功的同学可跳过。
 
-### 步骤 1：购买编码套餐
+**步骤 1：创建 API Key**
 
-访问 [智谱 AI 开放平台](https://open.bigmodel.cn/)，购买官方编码套餐，获取 API Key。
+访问 [AICodeWith 控制台](https://aicodewith.ai/zh/dashboard/api-keys)，注册或登录后创建 API Key，复制保存自己的密钥。不要将密钥发给他人或提交到 Git。
 
-::: tip 什么是 API Key
+![AICodeWith 控制台：创建 API Key](/images/AICodeWith/step3-create-key.webp)
 
-API Key 是调用大模型服务的"通行证"，是你与智谱 AI 服务器通信的身份凭证。
+**步骤 2：配置 Claude Code**
 
-:::
+如果已经安装 CC Switch，打开 Claude Code 标签 → 添加供应商 → 搜索 AICodeWith → 填写自己的 Key → 添加并启用。没有安装 CC Switch 的同学可按 [Claude Code 接入 AICodeWith](https://docs.aicodewith.ai/zh/docs/claude-code-cli) 手动配置；覆盖原有配置之前请备份。
 
-### 步骤 2：自动配置
+![在 CC Switch 搜索 AICodeWith](/images/AICodeWith/step2-search-aicodewith.webp)
+![Claude Code：填写 API Key](/images/AICodeWith/step4-paste-key.webp)
 
-```bash
-npx @z_ai/coding-helper
-# 输入获取到的 API Key，工具会自动完成所有配置
-```
+**步骤 3：验证配置**
 
-### 成本对比
+重开终端输入 `claude`，发送一句测试消息；再查看 AICodeWith 控制台的使用记录确认实际调用。Claude Code 的请求地址是 `https://api.aicodewith.ai`，不要额外拼接 `/v1`。
 
-| 对比项 | Claude 官方 | GLM 编码套餐 |
-|--------|-------------|------------------|
-| 价格 | 约 ¥110/¥540 每 1M Token | 约 API 价格的 0.1 折 |
-| 单次调用 | ~¥0.22 | ~¥0.02 |
-| 网络环境 | 需要中转 | 国内直连 |
+完整图文：[CC Switch 接入 AICodeWith](https://docs.aicodewith.ai/zh/docs/cc-switch)。
 
-**结论**：对于日常开发，GLM 编码套餐的性价比极高。
+### 成本怎么选
+
+不用为本节预先购买特定厂商的编码套餐。先在 [模型与价格](https://aicodewith.ai/zh/models) 查看当前渠道和计费，再根据预算选择；以实际调用记录为准。
+
+
+**模型推荐：** Claude Sonnet 5.5（常规开发、排错），Codex 中的 GPT-6.2 Sol（多步骤编码）。仅供参考，实际可用模型与价格见 [AICodeWith 模型列表](https://aicodewith.ai/zh/models)，配置不清楚可咨询 AICodeWith 客服。
 
 ## 其他开发工具
 

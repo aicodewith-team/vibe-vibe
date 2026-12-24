@@ -133,15 +133,12 @@ $:
       services:
         - vscode
         - docker
-      env:
-        CNB_WELCOME_CMD: |
-          npx @z_ai/coding-helper
       stages:
         - name: start 1P
           script: 1pctl start all
 ```
 
-![img](/images/Advanced/1773077481667-11.jpeg)![img](/images/Advanced/1773077481667-12.jpeg)![img](/images/Advanced/1773077481667-13.png)
+保存 YAML 文件后启动云开发环境。原有 GLM 配置助手已移除，模型将在下一步手动接入。
 
 ## Step 3：进入开发环境
 
@@ -149,19 +146,32 @@ $:
 
 ![img](/images/Advanced/1773077481667-14.jpeg)![img](/images/Advanced/1773077481667-15.png)![img](/images/Advanced/1773077481668-16.jpeg)
 
-1. 启动claude code
+2. 配置 Claude Code
 
-![img](/images/Advanced/1773077481668-17.png)![img](/images/Advanced/1773077481668-18.png)
+访问 [AICodeWith 控制台](https://aicodewith.ai/zh/dashboard/api-keys)，注册或登录后创建 API Key，复制保存自己的密钥。不要将密钥发给他人或提交到 Git。
 
-> https://bigmodel.cn/usercenter/proj-mgmt/apikeys在此获取GLM的API Key~
->
-> 也可以在咸鱼上搜索GLM API Key
->
-> 注意要保存保护好你的API Key哦
+![在 AICodeWith 控制台创建 API Key](/images/AICodeWith/step3-create-key.webp)
 
-进入后选择claude code，按步骤进行需要的配置，启动claude code就可以开始正式的后端构建了~
+在云开发环境内打开终端。若预装的 GLM 引导允许跳过，先跳过；不要把 AICodeWith Key 填进 GLM 专属配置表单。然后在 Linux 终端运行：
 
-![img](/images/Advanced/1773077481668-19.png)
+```bash
+read -rsp "AICodeWith API Key: " ANTHROPIC_AUTH_TOKEN
+echo
+export ANTHROPIC_AUTH_TOKEN
+unset ANTHROPIC_API_KEY
+export ANTHROPIC_BASE_URL=https://api.aicodewith.ai
+claude
+```
+
+这只在当前终端设置密钥；重开终端需重新配置。若云环境有预置的供应商配置，先备份并确认不会覆盖；需要长期使用时参考 [Claude Code 接入 AICodeWith](https://docs.aicodewith.ai/zh/docs/claude-code-cli) 的 Linux 配置说明。在共享环境中不要把 Key 写到仓库或镜像，项目结束后清理密钥。CNB 的账号、仓库权限及原有 MCP 仍按其自身说明配置，不需要 GLM 编码套餐专属 MCP。
+
+发一句测试消息，通过 AICodeWith 后台核对使用记录。
+
+
+**模型推荐：** Claude Sonnet 5.5（常规开发、排错），Codex 中的 GPT-6.2 Sol（多步骤编码）。仅供参考，实际可用模型与价格见 [AICodeWith 模型列表](https://aicodewith.ai/zh/models)，配置不清楚可咨询 AICodeWith 客服。
+
+
+配置好后，可以开始正式的后端构建。
 
 ## Step 4：后端开发
 

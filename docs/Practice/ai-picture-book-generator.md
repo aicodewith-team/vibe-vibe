@@ -68,76 +68,61 @@ AI 会告诉你：
 
 ### Step 5：接入 Nano Banana Pro API
 
-Nano Banana Pro 是一个强大的 AI 图片生成服务，用于生成绘本插图。
+通过 AICodeWith 调用 Nano Banana Pro，生成绘本插图。
 
 #### 1. 申请 API Key
 
-1. 打开 [https://grsai.com](https://grsai.com) (注: 这个网站目前是我用着相对性价比感觉比较高的nano banana pro模型服务商, 如果有其他更好的模型服务商, 欢迎在评论区分享)
+访问 [AICodeWith 控制台](https://aicodewith.ai/zh/dashboard/api-keys)，注册或登录后创建 API Key，复制保存自己的密钥。不要将密钥发给他人或提交到 Git。
 
-![alt text](/images/Practice/11.01-image-20.png)
-
-
-2. 注册账号并登录
-3. 进入控制台，创建 API Key(按需购买积分, 按照我的经验来说, 10 元以内对于测试项目是完全够用的, 非广告推销, 只是为了测试与接入nano banana pro做图片生成功能使用)
-![alt text](/images/Practice/11.01-image-21.png)
-4. **重要**：妥善保存你的 API Key，不要泄露！
+![AICodeWith 控制台：创建 API Key](/images/AICodeWith/step3-create-key.webp)
 
 #### 2. 配置环境变量
 
-在项目根目录创建 `.env` 文件（如果没有的话），添加以下配置：
+在服务端项目根目录新建 `.env`，填写自己的 Key。
 
 ```bash
-# Nano Banana Pro API（用于 AI 图片生成）
-NANO_BANANA_API_KEY=sk-7832cba5ad4e4119bbd1bf756ea721ab(这里提供一个可直接用来做测试的 api_key, 有额度限制, 建议实践的同学后续换成自己的 api_key，注意不要泄露，避免被他人使用)
-NANO_BANANA_API_BASE=https://grsai.com
+NANO_BANANA_API_KEY=YOUR_AICODEWITH_API_KEY
+NANO_BANANA_API_BASE=https://api.aicodewith.ai/v1
 NANO_BANANA_MODEL=nano-banana-pro
 ```
 
-| 配置项 | 说明 | 默认值 |
-|--------|------|--------|
-| `NANO_BANANA_API_KEY` | 你的 API 密钥 | 必填 |
-| `NANO_BANANA_API_BASE` | API 服务地址 | `https://grsai.com` |
-| `NANO_BANANA_MODEL` | 使用的模型 | `nano-banana-pro` |
-
-**可选模型：**
-- `nano-banana-fast` - 快速生成，质量一般
-- `nano-banana-pro` - 专业版（推荐）
-
+| 配置项 | 说明 |
+|---|---|
+| `NANO_BANANA_API_KEY` | 个人 API Key，仅服务端读取 |
+| `NANO_BANANA_API_BASE` | 网关基础地址，包含 /v1 |
+| `NANO_BANANA_MODEL` | 可用生图模型 ID |
 
 #### 3. 让 AI 帮你接入
 
-把下面这段话复制给 AI：
+把下面这段提示词复制给 AI：
 
-```
-请帮我接入 Nano Banana Pro 图片生成 API。
+```text
+请帮我实现 AICodeWith Nano Banana Pro 图片生成服务。
+读取 NANO_BANANA_API_KEY、NANO_BANANA_API_BASE、
+NANO_BANANA_MODEL 环境变量，不在前端暴露 Key。
 
-API 信息：
-- 基础 URL: https://grsai.com
-- 绘画接口: POST /v1/draw/nano-banana
-- 结果查询: POST /v1/draw/result
-- 认证方式: Bearer Token (放在 Authorization header)
-
-请求参数：
-- model: 模型名称，如 "nano-banana-pro"
-- prompt: 图片描述
-- aspectRatio: 图片比例，如 "16:9"
-- imageSize: 图片大小，如 "2k"
-
-返回结果是异步的，需要轮询 /v1/draw/result 接口获取生成结果。
-
-请帮我：
-1. 创建一个 image_service.py 服务类
-2. 从 .env 读取 API Key
-3. 实现生成图片和等待结果的逻辑
-
-
+创建任务：POST {base}/images/generations
+Header: Authorization: Bearer <API_KEY>
+Content-Type: application/json
+model 读取环境变量，下面以 nano-banana-pro 为例：
+请求体：{"model":"nano-banana-pro","prompt":"绘本插图描述",
+         "size":"16:9","resolution":"2K","output_format":"png"}
+首次响应读取 id，随后每 3–5 秒 GET {base}/tasks/{id}。
+直到 completed、failed 或 cancelled；设置总等待超时。
+completed 时读取 result_data[].url 并及时保存图片；
+失败时显示 error.message，不盲目重复创建任务。
+如需参考图，通过 images 字段提供受支持的 HTTPS URL 或 data URI。
+请将服务封装到 image_service.py，并接入原有绘本生成流程。
+按官方文档实现最小测试、异常处理和进度反馈。
 ```
 
-AI 会帮你生成完整的接入代码！
+[Nano Banana Pro 接口文档](https://docs.aicodewith.ai/zh/docs/models/nano-banana-pro)。可先在 [AI 生图工作台](https://aicodewith.ai/zh/dashboard/text-to-image) 用同类提示词检查插图风格，再接入项目。实际调用会消耗模型额度。
 
-如果AI生成的代码有错误, 可以打开接入文档:https://grsai.com/dashboard/documents/nano-banana, 然后把所有的 api 调用信息copy 过来, 让AI帮你实现具体的接入逻辑, 而你只需要配置下 Token 就可以了。
-![alt text](/images/Practice/11.01-image-22.png)
 
+**模型推荐：** Nano Banana Pro（角色一致性与细节），Nano Banana 2（连续多页插图与多种比例）。仅供参考，实际可用模型与价格见 [AICodeWith 模型列表](https://aicodewith.ai/zh/models)，配置不清楚可咨询 AICodeWith 客服。
+
+
+---
 
 ### Step 6：运行看效果！
 

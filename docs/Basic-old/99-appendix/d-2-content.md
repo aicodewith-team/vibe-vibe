@@ -124,6 +124,12 @@ IDE 集成式工具把 AI 能力直接嵌入代码编辑器，可以在写代码
 - 不适合完全新手
 
 
+::: tip AICodeWith 模型配置
+Cline 支持自带 API Key。打开模型供应商设置，选择 OpenAI Compatible，Base URL 填 `https://api.aicodewith.ai/v1`，填入 [自己的 AICodeWith Key](https://aicodewith.ai/zh/dashboard/api-keys) 与 [实际模型 ID](https://aicodewith.ai/zh/models)。如版本界面不同，参考 [第三方工具接入](https://docs.aicodewith.ai/zh/docs/editor-setup)；开启工具调用前用最小任务测试。
+:::
+
+**模型推荐：** Claude Sonnet 5.5（代码理解与修改），Kimi K2.7 Code（中文代码辅助）。仅供参考，实际可用模型与价格见 [AICodeWith 模型列表](https://aicodewith.ai/zh/models)，配置不清楚可咨询 AICodeWith 客服。
+
 ### Trae
 
 **官网**：trae.ai

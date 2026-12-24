@@ -102,23 +102,29 @@ Fork 到自己的仓库之后，点击"云原生开发"按钮，稍等片刻，�
 
 ## 4. 配置 Claude Code
 
-环境自动安装了开发必要的依赖，打开时会提示配置 GLM KEY 以使用 Claude Code。
+云环境已经安装了必要的开发工具，接下来配置模型即可。
 
-| 配置密钥 | 剪贴板权限 |
-|----------|-----------|
-| ![配置密钥](../public/images/Advanced/image-20260203200258701.png) | ![剪贴板权限](../public/images/Advanced/image-20260203200406122.png) |
+访问 [AICodeWith 控制台](https://aicodewith.ai/zh/dashboard/api-keys)，注册或登录后创建 API Key，复制保存自己的密钥。不要将密钥发给他人或提交到 Git。
 
-粘贴密钥时会提示调用电脑的剪贴板，同意即可。
+![在 AICodeWith 控制台创建 API Key](/images/AICodeWith/step3-create-key.webp)
 
-一键配置 GLM 编码套餐专属 MCP：
+在云开发环境内打开终端。若预装的 GLM 引导允许跳过，先跳过；不要把 AICodeWith Key 填进 GLM 专属配置表单。然后在 Linux 终端运行：
 
-| 配置 MCP | 配置完成 |
-|----------|----------|
-| ![配置 MCP](../public/images/Advanced/image-20260203200450374.png) | ![MCP 配置完成](../public/images/Advanced/image-20260203200500173.png) |
+```bash
+read -rsp "AICodeWith API Key: " ANTHROPIC_AUTH_TOKEN
+echo
+export ANTHROPIC_AUTH_TOKEN
+unset ANTHROPIC_API_KEY
+export ANTHROPIC_BASE_URL=https://api.aicodewith.ai
+claude
+```
 
-配置完成后输入 `claude` 即可开启编程之旅：
+这只在当前终端设置密钥；重开终端需重新配置。若云环境有预置的供应商配置，先备份并确认不会覆盖；需要长期使用时参考 [Claude Code 接入 AICodeWith](https://docs.aicodewith.ai/zh/docs/claude-code-cli) 的 Linux 配置说明。在共享环境中不要把 Key 写到仓库或镜像，项目结束后清理密钥。CNB 的账号、仓库权限及原有 MCP 仍按其自身说明配置，不需要 GLM 编码套餐专属 MCP。
 
-![启动 Claude](../public/images/Advanced/image-20260203200538588.png)
+发一句测试消息，通过 AICodeWith 后台核对使用记录。
+
+
+**模型推荐：** Claude Sonnet 5.5（常规开发、排错），Codex 中的 GPT-6.2 Sol（多步骤编码）。仅供参考，实际可用模型与价格见 [AICodeWith 模型列表](https://aicodewith.ai/zh/models)，配置不清楚可咨询 AICodeWith 客服。
 
 ## 5. 本地连接 CNB 仓库
 

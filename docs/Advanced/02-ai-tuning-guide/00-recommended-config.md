@@ -64,20 +64,44 @@ brew install --cask cc-switch
 
 ## 3. 基本配置
 
-下载安装后打开 CC-SWITCH，点击右上角加号可以管理供应商。导入不同模型后，选择供应商并填写对应的 API Key 即可使用。
+下载安装后打开 CC Switch，通过 AICodeWith 统一管理模型。Claude Code 与 Codex 的供应商配置分别建立。
 
-| 主界面                                                       | 添加供应商                                                   |
-| ------------------------------------------------------------ | ------------------------------------------------------------ |
-| [![主界面](https://github.com/farion1231/cc-switch/raw/main/assets/screenshots/main-zh.png)](https://github.com/farion1231/cc-switch/blob/main/assets/screenshots/main-zh.png) | [![添加供应商](/images/Advanced/add-zh.png)](https://github.com/farion1231/cc-switch/blob/main/assets/screenshots/add-zh.png) |
+### 步骤 1：创建 API Key
+
+访问 [AICodeWith 控制台](https://aicodewith.ai/zh/dashboard/api-keys)，注册或登录后创建 API Key，复制保存自己的密钥。不要将密钥发给他人或提交到 Git。
+
+![控制台创建密钥](/images/AICodeWith/step3-create-key.webp)
+
+### 步骤 2：添加 AICodeWith 供应商
+
+在 Claude Code 标签添加供应商，搜索 AICodeWith。
+
+![点击添加供应商](/images/AICodeWith/step1-add-provider.webp)
+![搜索 AICodeWith](/images/AICodeWith/step2-search-aicodewith.webp)
+
+### 步骤 3：填写 Key
+
+选择 AICodeWith 后填入自己的 Key，检查预设请求地址，点击添加。
+
+![Claude Code 配置](/images/AICodeWith/step4-paste-key.webp)
+
+如果使用 Codex，切换到 Codex 标签后重复添加操作，选择 AICodeWith 预设。不要把 Claude Code 的请求地址复制给 Codex；按 [Codex 接入 AICodeWith](https://docs.aicodewith.ai/zh/docs/codex-cli) 或 [CC Switch 接入 AICodeWith](https://docs.aicodewith.ai/zh/docs/cc-switch) 的当前说明配置。
+
+![Codex 配置](/images/AICodeWith/codex-fill-key.webp)
 
 ### 切换供应商
 
-- **主界面**：选择供应商 → 点击"启用"
-- **系统托盘**：直接点击供应商名称（立即生效）
+- 主界面：选择供应商并启用。
+- 系统托盘：选择对应供应商。切换前请确认当前工具。
+
+![选择 AICodeWith 配置](/images/AICodeWith/step6-switch-config.webp)
 
 ### 重启应用
 
-重启终端或 Claude Code / Codex / Gemini 客户端以应用更改。
+重开终端输入 `claude` 或 `codex` 测试，并在控制台确认使用记录。保留原供应商，日后可以切回。
+
+
+**模型推荐：** Claude Sonnet 5.5（常规开发、排错），Codex 中的 GPT-6.2 Sol（多步骤编码）。仅供参考，实际可用模型与价格见 [AICodeWith 模型列表](https://aicodewith.ai/zh/models)，配置不清楚可咨询 AICodeWith 客服。
 
 ## 4. MCP 管理
 

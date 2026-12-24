@@ -62,25 +62,14 @@ API 通常返回 **JSON** 格式的数据（参见 4.6 配置文件格式）。J
 
 ### 第一步：获取凭证
 
-就像你需要身份证才能入住酒店一样，使用 API 也需要证明你的身份。这个身份证明就是 **API Key**。
+API Key 是应用访问大模型时的身份凭证。
 
-获取 API Key 的过程通常很简单：
+访问 [AICodeWith 控制台](https://aicodewith.ai/zh/dashboard/api-keys)，注册或登录后创建 API Key，复制保存自己的密钥。不要将密钥发给他人或提交到 Git。
 
-1. 找到官方开放平台或开发者文档
-2. 注册开发者账号
-3. 创建应用或项目（填写一些基本信息）
-4. 生成 API Key
-
-![image-20260226235253923](/images/Advanced/image-20260226235253923.png)
+![创建 API Key](/images/AICodeWith/step3-create-key.webp)
 
 ::: warning 安全第一
-
-API Key 就像你的银行卡密码——一旦泄露，别人就能冒充你使用服务，甚至花光你的额度。所以：
-
-- **不要**提交到 Git 仓库
-- **不要**写在前端代码中（用户能看到）
-- **不要**发布在公开场合
-
+密钥仅保存在服务端环境变量中，不提交到 Git、不放在浏览器前端，也不要上传含密钥的截图。
 :::
 
 ### 第二步：选择技术路线
@@ -106,30 +95,20 @@ SDK（Software Development Kit，软件开发工具包）是官方提供的封�
 
 ### 第三步：配置环境变量
 
-你拿到了 API Key，现在需要把它安全地存放在代码中。直接把 Key 写在代码里是大忌——任何能看到代码的人都能拿走它。
-
-正确的做法是使用**环境变量**：
+在项目根目录创建 `.env` 文件（Next.js 使用 `.env.local`），填入你自己的 API Key，使用 AICodeWith 的 OpenAI Chat Completions 兼容入口。
 
 ```bash
-# .env 文件
-AI_API_KEY=sk-xxx                   # API 密钥
-AI_BASE_URL=https://api.openai.com/v1  # API 基础地址
-AI_MODEL=your-model-name             # 模型名称（如 gpt-4o-mini、glm-4-plus 等）
+AI_API_KEY=YOUR_AICODEWITH_API_KEY
+AI_BASE_URL=https://api.aicodewith.ai/v1
+AI_MODEL=kimi-k2.6
 ```
 
-环境变量就像是代码和密钥之间的"防火墙"：
+记得把 `.env`、`.env.local` 加入 Git 忽略规则。不同环境使用不同 Key；上线时将相同变量添加到部署平台的服务端配置中。
 
-- 程序运行时自动读取配置
-- `.env` 文件不提交到 Git
-- 不同环境使用不同密钥
+[Chat Completions 接口说明](https://docs.aicodewith.ai/zh/docs/developer-chat-completions)。模型名称从 [模型列表](https://aicodewith.ai/zh/models) 复制，不要自行拼接额外的 `/v1`。
 
-::: tip .env 文件
 
-Next.js 项目中，`.env.local` 文件用于存储本地开发的环境变量。部署到生产环境时，在部署平台的设置中配置相同的环境变量即可。
-
-:::
-
-![image-20260226235337240](/images/Advanced/image-20260226235337240.png)
+**模型推荐：** Kimi K2.6（中文对话与长文本），Claude Sonnet 5.5（复杂文本和代码任务）。仅供参考，实际可用模型与价格见 [AICodeWith 模型列表](https://aicodewith.ai/zh/models)，配置不清楚可咨询 AICodeWith 客服。
 
 ### 第四步：编写最小测试
 
@@ -148,7 +127,7 @@ import { generateText } from 'ai';
 
 // 创建客户端实例
 const client = createOpenAICompatible({
-  name: 'my-provider',
+  name: 'aicodewith',
   apiKey: process.env.AI_API_KEY,
   baseURL: process.env.AI_BASE_URL,
 });
@@ -217,7 +196,7 @@ docs/
 - AI_MODEL
 
 ## 官方文档链接
-- [OpenAI API](https://platform.openai.com/docs)
+- [AICodeWith API 文档](https://docs.aicodewith.ai/zh/docs/developer-chat-completions)
 - [阿里云通义千问](https://help.aliyun.com/zh/model-studio/)
 ```
 

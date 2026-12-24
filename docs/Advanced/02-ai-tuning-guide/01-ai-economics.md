@@ -137,6 +137,12 @@ AI 编程工具通常会显示每次调用的 Token 数和花费。你也可以�
 
 **额度用完就充值**——就像话费流量一样，不需要过度焦虑，但要有意识地避免浪费。
 
+::: tip AICodeWith 模型配置
+如果通过 AICodeWith 接入 Claude Code 或 Codex，可在 [AICodeWith 控制台](https://aicodewith.ai/zh) 查看使用记录，按 [模型与价格](https://aicodewith.ai/zh/models) 选择适合预算的模型；用实际请求记录核对成本，不只比较单价。
+:::
+
+**模型推荐：** Claude Sonnet 5.5（日常编码），GPT-6.2 Sol（多步骤开发），Gemini 3 Flash Preview（轻量任务）。仅供参考，实际可用模型与价格见 [AICodeWith 模型列表](https://aicodewith.ai/zh/models)，配置不清楚可咨询 AICodeWith 客服。
+
 ### 成本意识检查清单
 
 - 指定文件/文件夹路径
