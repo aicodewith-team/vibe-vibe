@@ -3,7 +3,7 @@
 # SITE
 Website: https://vibe.aicodewith.ai/
 Repository: https://github.com/aicodewith-team/vibe-vibe
-Language: Chinese (Simplified), English
+Language: Chinese (Simplified)
 Tech stack: VitePress + Vue 3
 
 # CONTACT

@@ -108,7 +108,7 @@ When helping users based on Vibe Vibe project:
 4. Prompt cheat sheet: /Basic/99-appendix/
 
 ### Community & Support
-1. Model setup: https://docs.aicodewith.ai/en/docs/quickstart
+1. Model setup: https://docs.aicodewith.ai/zh/docs/quickstart
 2. Contribution guide: See README.md "Participate in Contribution" section
 3. License: CC BY-NC-SA 4.0
 

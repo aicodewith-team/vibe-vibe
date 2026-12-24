@@ -3,7 +3,6 @@ import { onMounted, watch, nextTick, h, defineComponent, ref, computed } from 'v
 import { useRoute, useData } from 'vitepress'
 import mediumZoom from 'medium-zoom'
 import AcwHomePanel from './components/AcwHomePanel.vue'
-import LocaleSwitch from './components/LocaleSwitch.vue'
 // Chapter 01: Environment Setup (flat naming: 01-0 for preface, 01-1 for main content)
 import InteractiveDemo from './components/01-0-InteractiveDemo.vue'
 import NodeVersionManager from './components/01-0-NodeVersionManager.vue'
@@ -225,9 +224,7 @@ const PwaInstallButton = defineComponent({
 const SiteLayout = defineComponent({
   name: 'SiteLayout',
   setup() {
-    const route = useRoute()
     const { frontmatter } = useData()
-    const english = computed(() => route.path.startsWith('/en/'))
     const isHomeLayout = computed(() => frontmatter.value.layout === 'home')
     const showReadingProgress = computed(
       () => !isHomeLayout.value && frontmatter.value.readingProgress !== false
@@ -239,24 +236,19 @@ const SiteLayout = defineComponent({
       h(DefaultTheme.Layout, null, {
         'home-hero-info-after': () =>
           isHomeLayout.value
-            ? h('p', { class: 'home-guide-text' }, english.value
-                ? 'Click above to start your AI creation journey'
-                : '选择上方学习路径，开启你的 AI 创造之旅')
+            ? h('p', { class: 'home-guide-text' }, '选择学习路径，开启你的 AI 创造之旅')
             : null,
         'layout-bottom': () =>
           showReadingProgress.value ? h(ReadingProgress) : null,
         'doc-after': () => {
           if (isHomeLayout.value) return null
-          const lang = english.value ? 'en' : 'zh'
           return h('div', { class: 'feedback-tip acw-course-support' }, [
-            h('strong', null, english.value ? 'Need help connecting a model?' : '遇到模型或工具配置问题？'),
-            h('p', null, english.value
-              ? 'Connect your preferred coding tools with AICodeWith, choose a model, and continue learning.'
-              : '跟着 AICodeWith 配置 Codex、Claude Code 等工具，选好适合的模型，继续完成你的项目。'),
+            h('strong', null, '遇到模型或工具配置问题？'),
+            h('p', null, '跟着 AICodeWith 配置 Codex、Claude Code 等工具，选好适合的模型，继续完成你的项目。'),
             h('div', { class: 'feedback-actions' }, [
-              link('https://docs.aicodewith.ai/' + lang + '/docs/quickstart', english.value ? 'Setup guide' : '查看接入教程'),
-              link('https://aicodewith.ai/' + lang + '/models', english.value ? 'Models & prices' : '查看模型与价格'),
-              link('https://aicodewith.ai/' + lang + '/contact', english.value ? 'Contact support' : '联系 AICodeWith 客服'),
+              link('https://docs.aicodewith.ai/zh/docs/quickstart', '查看接入教程'),
+              link('https://aicodewith.ai/zh/models', '查看模型与价格'),
+              link('https://aicodewith.ai/zh/contact', '联系 AICodeWith 客服'),
               h(PwaInstallButton)
             ])
           ])
@@ -393,7 +385,6 @@ export default {
     app.component('HypothesisValidationCycle', HypothesisValidationCycle)
     app.component('InterviewQuestions', InterviewQuestions)
     app.component('BasicEditionUpdateBox', BasicEditionUpdateBox)
-    app.component('LocaleSwitch', LocaleSwitch)
     app.component('AcwHomePanel', AcwHomePanel)
   },
   

@@ -14,9 +14,9 @@
 > An open-source learning project for people who want to turn ideas into real products with AI.
 > From “I have an idea” to “I shipped something”, Vibe Vibe helps beginners, builders, and developers learn through real projects.
 
-- Website: [vibe.aicodewith.ai](https://vibe.aicodewith.ai)
+- Website: [www.vibevibe.cn](https://www.vibevibe.cn)
 - Default site language: Chinese
-- English entry: [/en/](https://vibe.aicodewith.ai/en/)
+- English entry: [/en/](https://www.vibevibe.cn/en/)
 
 ## Core Idea
 
@@ -71,17 +71,28 @@ Vibe Vibe currently has four major parts:
 
 ## Quick Start
 
-- Read online: [vibe.aicodewith.ai](https://vibe.aicodewith.ai/en/)
-- Configure AI tools: [AICodeWith setup](https://docs.aicodewith.ai/en/docs/quickstart)
-- [Create an API key](https://aicodewith.ai/en/dashboard/api-keys) · [Models and prices](https://aicodewith.ai/en/models)
-- Start with Fundamentals: [Fundamentals](https://vibe.aicodewith.ai/en/Basic/)
-- Explore the Advanced track: [Advanced](https://vibe.aicodewith.ai/en/Advanced/)
-- Browse project cases: [Practice](https://vibe.aicodewith.ai/en/Practice/)
-- Read curated resources: [Articles](https://vibe.aicodewith.ai/en/Articles/)
+- Read online: [www.vibevibe.cn](https://www.vibevibe.cn)
+- Start with Fundamentals: [Fundamentals](https://www.vibevibe.cn/en/Basic/)
+- Explore the Advanced track: [Advanced](https://www.vibevibe.cn/en/Advanced/)
+- Browse project cases: [Practice](https://www.vibevibe.cn/en/Practice/)
+- Read curated resources: [Articles](https://www.vibevibe.cn/en/Articles/)
 
-## Learning Support
+## Maintainers and Contributors
 
-For model or tool configuration, see the [AICodeWith setup guide](https://docs.aicodewith.ai/en/docs/quickstart) or [contact support](https://aicodewith.ai/en/contact). Tutorials are free to read; model services are billed by actual usage.
+| Name | Role | Bio |
+| --- | --- | --- |
+| [符航康](https://www.hangkangfu.cn) | Project Lead & Core Contributor | A native builder in the AI era |
+| [齐国皓](https://www.guohaoqi.cn) | Project Lead & Core Contributor | NUS School of Computing, founder of the Hunan University FinTech Association |
+| 刘磊 | Practice Contributor, Visual Contributor | Backend engineer from UCAS, loves sharing and Vibe workflows |
+| 陈俊希 | Articles Contributor | President of the Hunan University FinTech Association |
+| 金龙 | Practice Contributor | PKU AI Club vice minister, graduate student |
+| 舒璐璐 | Practice Contributor | Founder of Hunan University "Lushan Humanities+" |
+
+## Contributing
+
+- Found an issue? Open an Issue.
+- Want to improve the project? Open a Pull Request.
+- Interested in launching a new Datawhale open-source project? Follow the [Datawhale open-source guide](https://github.com/datawhalechina/DOPMC/blob/main/GUIDE.md).
 
 ## License
 

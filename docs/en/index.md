@@ -129,16 +129,30 @@ features:
 
 </div>
 
-<AcwHomePanel kind="guide" />
-
 ## Project Status
 
-::: warning Learning preview
-Some chapters are still being refined. For questions about model configuration, see [AICodeWith documentation](https://docs.aicodewith.ai/en/docs/quickstart) or [contact support](https://aicodewith.ai/en/contact).
+::: tip Official Development Resumed
+VibeVibe tutorial officially resumed development on **January 25, 2026**, with continuous updates.
 :::
 
-::: tip Browser-based development
-If you prefer to work without a local installation, see the [cloud development tutorial](/en/Advanced/web-ide.html). The cloud environment is operated by its own provider.
+::: warning Internal Preview Version
+- Current version is an **internal preview**, not representative of final quality
+- Chapter content is being continuously optimized and refined
+- If you find issues, please provide feedback via [GitHub Issues](https://github.com/datawhalechina/vibe-vibe/issues)
+:::
+
+::: tip 🎯 Claude Code Full Feature Overview
+Want a comprehensive understanding of Claude Code capabilities? Visit **[cclog.vibevibe.cn](https://cclog.vibevibe.cn)** to see the complete feature breakdown from v0.2 to v2.1, covering 220+ versions, 1000+ updates, including AI models, multi-agent collaboration, MCP ecosystem, terminal experience, security sandbox, and all core capabilities.
+:::
+
+::: tip Advanced Edition Preview: Online IDE + Skills
+We're launching an **online development environment** soon - no local setup required, just open your browser to start learning:
+
+- **Cloud IDE** — Built-in complete Node.js 24, Python, Docker development environment
+- **50+ AI Skills** — Pre-installed rich AI assistance skill packages covering the entire development workflow
+- **Ready to Use** — No software installation needed, login and start coding practice immediately
+
+Lowering the learning barrier to the minimum, stay tuned!
 :::
 
 ## What is Vibe Coding?
@@ -180,6 +194,42 @@ That is a different goal, but it is an extremely practical one.
 | Entrepreneur / Indie Developer | Both | Quickly build MVPs, complete products independently |
 | Developers Seeking Efficiency | Fundamentals + Advanced | Systematically learn AI-assisted development workflow |
 
+[![vibe-vibe stats](https://mv.datawhale.cc/badges/vibe-vibe.png)](https://mv.datawhale.cc/repo-badge?repo=vibe-vibe)
+
+
+For more project information, visit the [GitHub Repository](https://github.com/datawhalechina/vibe-vibe).
+
 Need private deployment? Check out the [Deployment Guide](/deployment/) →
 
-<AcwHomePanel kind="source" />
+<!--
+## Contributors List
+
+Thanks to the following members for their contributions to this project:
+
+| Name | Role | Bio |
+| :----| :---- | :---- |
+| [Fu Hangkang](https://www.hangkangfu.cn) | Project Lead & Core Contributor | An AI era native, Hunan University Class of 2024 undergraduate |
+| [Qi Guohao](https://www.guohaoqi.cn) | Project Lead & Core Contributor | Currently studying at National University of Singapore School of Computing, founder of Hunan University FinTech Association |
+| Liu Lei | "Articles, Practice" Contributor, Image Contributor | University of Chinese Academy of Sciences, a working backend coder, passionate about Vibe, advocates sharing. |
+| Chen Junxi | "Quality Articles" Section Contributor | Current president of Hunan University FinTech Association, Hunan University School of Finance and Statistics Class of 2024 undergraduate |
+| Jin Long | "Practice" Section Contributor | Deputy director of Peking University Student Innovation Society AI Club, Peking University Class of 2024 graduate student |
+| Shu Lulu | "Practice" Section Contributor | Founder of Hunan University "Lushan Humanities+", Hunan University Yuelu Academy Class of 2023 undergraduate |
+
+## How to Contribute
+
+This project welcomes community contributions:
+
+- Provide feedback in the comment section at the bottom of pages
+- Submit [GitHub Issues](https://github.com/datawhalechina/vibe-vibe/issues)
+- Submit Pull Requests to improve content
+-->
+
+---
+
+<div style="text-align: center; color: var(--vp-c-text-2); font-size: 0.85rem; padding: 2rem 0; white-space: nowrap;">
+  <a href="https://beian.miit.gov.cn/" target="_blank" style="color: inherit; text-decoration: none;">蜀ICP备2024097797号-3</a>
+  <span style="margin: 0 8px;">|</span>
+  <a href="https://beian.mps.gov.cn/#/query/webSearch?code=51170202000484" target="_blank" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
+    <img src="/gonganbeian.png" style="width: 15px; margin-right: 4px; vertical-align: middle;"/>川公网安备51170202000484号
+  </a>
+</div>

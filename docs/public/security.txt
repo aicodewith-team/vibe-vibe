@@ -1,6 +1,6 @@
 # VIBE VIBE - SECURITY CONTACT
 
-Contact: https://aicodewith.ai/en/contact
-Preferred-Languages: zh, en
+Contact: https://aicodewith.ai/zh/contact
+Preferred-Languages: zh
 
 For security-related issues on https://vibe.aicodewith.ai/, please contact AICodeWith support with a description, affected URL and reproduction steps. Do not send API keys or personal data in a public report.

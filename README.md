@@ -1,9 +1,4 @@
 <p align="center">
-  <a href="./README.en.md">English</a> |
-  <a href="./README.md"><strong>简体中文</strong></a>
-</p>
-
-<p align="center">
   <img src="./docs/public/logo.png" width="100" alt="Vibe Vibe"/>
 </p>
 

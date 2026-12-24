@@ -64,37 +64,20 @@ Please refer to [cc-switch/README_ZH.md](https://github.com/farion1231/cc-switch
 
 ## 3. Basic Configuration
 
-Manage Claude Code and Codex as separate providers in CC Switch.
+After downloading and installing, open CC-SWITCH. Click the plus sign in the upper-right corner to manage providers. After importing different models, select a provider and enter the corresponding API Key to start using it.
 
-Sign in to [AICodeWith](https://aicodewith.ai/en/dashboard/api-keys), create an API key in the dashboard and copy it privately. Use your own key; never paste it into public code, screenshots or a repository.
-
-![Create an API key in the AICodeWith dashboard](/images/AICodeWith/step3-create-key.webp)
-
-### Add AICodeWith as a provider
-
-Select Claude Code, add a provider, search for AICodeWith, paste your own key, add and enable the provider. Retain the original provider so you can switch back later.
-
-![Add a provider](/images/AICodeWith/step1-add-provider.webp)
-
-![Search for AICodeWith](/images/AICodeWith/step2-search-aicodewith.webp)
-
-![Fill in the API key for Claude Code](/images/AICodeWith/step4-paste-key.webp)
-
-For Codex, switch to its own tab and choose its AICodeWith preset. Do not copy Claude Code's base URL into Codex. See the [Codex setup guide](https://docs.aicodewith.ai/en/docs/codex-cli) and [CC Switch guide](https://docs.aicodewith.ai/en/docs/cc-switch).
-
-![Configure Codex separately](/images/AICodeWith/codex-fill-key.webp)
+| Main Interface                                                       | Add Provider                                                   |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| [![Main Interface](https://github.com/farion1231/cc-switch/raw/main/assets/screenshots/main-zh.png)](https://github.com/farion1231/cc-switch/blob/main/assets/screenshots/main-zh.png) | [![Add Provider](/images/Advanced/add-zh.png)](https://github.com/farion1231/cc-switch/blob/main/assets/screenshots/add-zh.png) |
 
 ### Switch Providers
 
-Select the provider and enable it; verify which client tab is active.
-
-![Enable the AICodeWith provider](/images/AICodeWith/step6-switch-config.webp)
+- **Main Interface**: Select a provider → Click "Enable"
+- **System Tray**: Click the provider name directly (takes effect immediately)
 
 ### Restart the Application
 
-Open a new terminal, run `claude` or `codex`, send a short test and verify the actual request in AICodeWith usage history.
-
-**Model recommendations:** Claude Sonnet 5.5 for everyday coding and debugging; GPT-6.2 Sol in Codex for multi-step development. Recommendations are for reference only; check the [current model list and prices](https://aicodewith.ai/en/models) or [ask AICodeWith support](https://aicodewith.ai/en/contact) if you need help.
+Restart your terminal or the Claude Code / Codex / Gemini client to apply the changes.
 
 ## 4. MCP Management
 

@@ -10,7 +10,7 @@ chapter: "Chapter 1"
 >
 > - An understanding of the differences between AI models, CLI tools, and IDE tools
 > - How to choose the right tools based on your needs
-> - How to configure AICodeWith models
+> - How to configure the GLM model
 
 ::: tip Haven't installed Claude Code yet?
 
@@ -105,34 +105,36 @@ Most AI IDEs are built on **VS Code** (such as Cursor, Windsurf, and Trae), so t
 
 :::
 
-## Configuring AICodeWith Models {#configuring-the-glm-model}
+## Configuring the GLM Model
 
-If you completed [Quick Start](./00-quick-start.md#config-glm), you can skip this section.
+If you have already configured the GLM model by following [1.0 Quick Start](./00-quick-start.md), you can skip this section.
 
-### Step 1: Create an API key
+### Step 1: Purchase a Coding Package
 
-Sign in to [AICodeWith](https://aicodewith.ai/en/dashboard/api-keys), create an API key in the dashboard and copy it privately. Use your own key; never paste it into public code, screenshots or a repository.
+Visit the [Zhipu AI Open Platform](https://open.bigmodel.cn/) to purchase an official coding package and obtain your API Key.
 
-![Create an API key in the AICodeWith dashboard](/images/AICodeWith/step3-create-key.webp)
+::: tip What is an API Key
 
-### Step 2: Connect Claude Code
+An API Key is the "pass" for calling large-model services. It serves as your identity credential when communicating with Zhipu AI servers.
 
-If you use CC Switch, select the Claude Code tab, add a provider, search for AICodeWith, paste your own key and enable the provider. Otherwise, follow the [Claude Code setup guide](https://docs.aicodewith.ai/en/docs/claude-code-cli); back up existing settings before overwriting them.
+:::
 
-![Find AICodeWith in CC Switch](/images/AICodeWith/step2-search-aicodewith.webp)
+### Step 2: Automatic Configuration
 
-![Set the API key for Claude Code](/images/AICodeWith/step4-paste-key.webp)
+```bash
+npx @z_ai/coding-helper
+# Enter the API Key you obtained; the tool will auto-complete all configuration
+```
 
-### Step 3: Verify the connection
+### Cost Comparison
 
-Open a new terminal, run `claude`, send a short test message and verify the corresponding request in your AICodeWith usage history. Claude Code uses `https://api.aicodewith.ai` (without an added /v1). See the [complete CC Switch guide](https://docs.aicodewith.ai/en/docs/cc-switch).
+| Comparison Item | Official Claude | GLM Coding Package |
+|--------|-------------|------------------|
+| Price | About ¥110/¥540 per 1M tokens | About 10% of standard API pricing |
+| Single call | ~¥0.22 | ~¥0.02 |
+| Network environment | Requires a relay | Direct connection within China |
 
-### Cost considerations
-
-You need not purchase a specific vendor's coding package. Check the [current model list and pricing](https://aicodewith.ai/en/models) and actual usage records to choose for your budget.
-
-
-**Model recommendations:** Claude Sonnet 5.5 for everyday coding and debugging; GPT-6.2 Sol in Codex for multi-step development. Recommendations are for reference only; check the [current model list and prices](https://aicodewith.ai/en/models) or [ask AICodeWith support](https://aicodewith.ai/en/contact) if you need help.
+**Conclusion**: For day-to-day development, the GLM coding package offers excellent value for money.
 
 ## Other Development Tools
 

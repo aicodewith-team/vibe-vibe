@@ -65,7 +65,7 @@ const SITE_URL = resolveSiteUrl();
 
 export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
   // 排除 docs/docs 目录不构建
-  srcExclude: ['**/docs/**'],
+  srcExclude: ['**/docs/**', 'en/**', '**/en/**'],
 
   // i18n 配置
   locales: {
@@ -141,7 +141,6 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
               { text: '模型与价格', link: 'https://aicodewith.ai/zh/models' }
             ]
           },
-          { component: 'LocaleSwitch' },
         ],
         docFooter: {
           prev: '上一篇',
@@ -165,102 +164,6 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
         darkModeSwitchTitle: '切换到深色模式',
       }
     },
-    en: {
-      label: 'English',
-      lang: 'en-US',
-      title: 'VibeVibe',
-      description: 'Vibe Coding Full-Stack Tutorial - From Next.js to AI-Assisted Development. Reshape your programming workflow with Vibe Coding. Covers zero-to-hero basics, full-stack development, databases, deployment, and more.',
-      link: '/en/',
-      themeConfig: {
-        nav: [
-          { text: 'Home', link: '/en/' },
-          {
-            text: 'Fundamentals',
-            items: [
-              { text: 'Welcome to Fundamentals', link: '/en/Basic/' },
-              { text: '0. Before You Start: What You\'ll Build, How to Learn, What to Do When Stuck', link: '/en/Basic/00-preface/' },
-              { text: '1. Your First Version: Build Your Personal Homepage + Digital Twin in 2 Hours', link: '/en/Basic/01-awakening/' },
-              { text: '2. Bring It to Your Workbench: From Platform to Local', link: '/en/Basic/02-mindset/' },
-              { text: '3. Make a Great First Impression: Interface, Style & Effective Requirements', link: '/en/Basic/03-technique/' },
-              { text: '4. Make Your Homepage Complete: Content, Guidance & Basic Storage', link: '/en/Basic/04-practice-0-to-1/' },
-              { text: '5. Make Your Digital Twin More Like You: Persona, Answers & Debugging', link: '/en/Basic/05-advanced/' },
-              { text: '6. Official Launch: Deploy, Share & First Real Feedback', link: '/en/Basic/06-launch/' },
-              { text: 'Appendix', link: '/en/Basic/99-appendix/' },
-              { text: 'Epilogue', link: '/en/Basic/100-epilogue/' },
-              { text: 'Next Part Preview', link: '/en/Basic/101-next-part/' },
-            ]
-          },
-          {
-            text: 'Advanced',
-            items: [
-              { text: 'Preface - 100 Hours from Idea to Product', link: '/en/Advanced/' },
-              { text: '01-Environment Setup', link: '/en/Advanced/01-environment-setup/' },
-              { text: '02-How to Use AI', link: '/en/Advanced/02-ai-tuning-guide/' },
-              { text: '03-From Requirements to Documentation', link: '/en/Advanced/03-prd-doc-driven/' },
-              { text: '04-Essential Development Knowledge', link: '/en/Advanced/04-dev-fundamentals/' },
-              { text: '05-Beautiful and Usable Interfaces', link: '/en/Advanced/05-ui-ux/' },
-              { text: '06-Where to Store Data', link: '/en/Advanced/06-data-persistence-database/' },
-              { text: '07-Connecting Frontend and Backend', link: '/en/Advanced/07-backend-api/' },
-              { text: '08-Who Can Access My Data', link: '/en/Advanced/08-auth-security/' },
-              { text: '09-Feature Testing', link: '/en/Advanced/09-testing-automation/' },
-              { text: '10-Public Network Access', link: '/en/Advanced/10-localhost-public-access/' },
-              { text: '11-Collaborative Development', link: '/en/Advanced/11-git-collaboration/' },
-              { text: '12-Serverless Auto Deployment', link: '/en/Advanced/12-serverless-deploy-cicd/' },
-              { text: '13-Domain Resolution & Integration', link: '/en/Advanced/13-domain-dns/' },
-              { text: '14-Deploy to Server', link: '/en/Advanced/14-vps-ops-deploy/' },
-              { text: '15-SEO, Sharing & Analytics', link: '/en/Advanced/15-seo-analytics/' },
-              { text: '16-User Feedback & Product Iteration', link: '/en/Advanced/16-user-feedback-iteration/' },
-              { text: 'Next Level', link: '/en/Advanced/99-next-level/' },
-            ]
-          },
-          {
-            text: 'Articles',
-            items: [
-              { text: 'Overview', link: '/en/Articles/' },
-              { text: 'Core Concepts & Paradigm Evolution', link: '/en/Articles/01-core-concepts/' },
-              { text: 'Technical Architecture & Design', link: '/en/Articles/02-technical-architecture/' },
-              { text: 'Toolchain & Development Frameworks', link: '/en/Articles/03-toolchain-frameworks/' },
-              { text: 'Engineering Practices & Quality Assurance', link: '/en/Articles/04-engineering-practices/' },
-              { text: 'Security, Compliance & Limitations', link: '/en/Articles/05-security-compliance/' },
-              { text: 'Business Applications & Industry Trends', link: '/en/Articles/06-business-trends/' },
-            ]
-          },
-          {
-            text: 'Practice',
-            link: '/en/Practice/'
-          },
-          {
-            text: 'AICodeWith',
-            items: [
-              { text: 'Model Platform', link: 'https://aicodewith.ai/en' },
-              { text: 'Setup Guide', link: 'https://docs.aicodewith.ai/en/docs/quickstart' },
-              { text: 'Models & Pricing', link: 'https://aicodewith.ai/en/models' }
-            ]
-          },
-          { component: 'LocaleSwitch' },
-        ],
-        docFooter: {
-          prev: 'Previous',
-          next: 'Next'
-        },
-        outline: {
-          label: 'On this page',
-          level: [2, 3]
-        },
-        lastUpdated: {
-          text: 'Last updated',
-          formatOptions: {
-            dateStyle: 'short',
-            timeStyle: 'short'
-          }
-        },
-        returnToTopLabel: 'Return to top',
-        sidebarMenuLabel: 'Menu',
-        darkModeSwitchLabel: 'Theme',
-        lightModeSwitchTitle: 'Switch to light mode',
-        darkModeSwitchTitle: 'Switch to dark mode',
-      }
-    }
   },
   
   head: [
@@ -295,7 +198,6 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
     ['link', { rel: 'manifest', href: '/manifest.webmanifest' }],
 
     // 语言和作者链接（SEO增强）
-    ['link', { rel: 'alternate', hreflang: 'en-US', href: `${SITE_URL}/en/` }],
     ['link', { rel: 'alternate', hreflang: 'zh-CN', href: `${SITE_URL}/zh/` }],
     ['link', { rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/` }],
 
@@ -871,36 +773,7 @@ Allow: /security.txt
         collapsed: true,
           excludePattern: ['public', 'assets', 'docs', 'en', 'zh'],
       },
-      {
-        documentRootPath: 'docs',
-        scanStartPath: 'en',
-        resolvePath: '/en/',
-        useTitleFromFrontmatter: true,
-        useTitleFromFileHeading: true,
-        useFolderTitleFromIndexFile: true,
-        useFolderLinkFromIndexFile: true,
-        hyphenToSpace: true,
-        sortMenusByFrontmatterOrder: true,
-        frontmatterOrderDefaultValue: 9999,
 
-        manualSortFileNameByPriority: [
-          'Basic', 'Advanced', 'Practice', 'Articles',
-          'Basic/00-preface', 'Basic/01-awakening', 'Basic/02-mindset', 'Basic/03-technique',
-          'Basic/04-practice-0-to-1', 'Basic/05-advanced', 'Basic/06-learning-paths',
-          'Basic/99-appendix', 'Basic/100-epilogue', 'Basic/101-next-part',
-          'Advanced/01-environment-setup', 'Advanced/02-ai-tuning-guide', 'Advanced/03-prd-doc-driven',
-          'Advanced/04-dev-fundamentals', 'Advanced/05-ui-ux', 'Advanced/06-data-persistence-database',
-          'Advanced/07-backend-api', 'Advanced/08-auth-security', 'Advanced/09-testing-automation',
-          'Advanced/10-localhost-public-access', 'Advanced/11-git-collaboration', 'Advanced/12-serverless-deploy-cicd',
-          'Advanced/13-domain-dns', 'Advanced/14-vps-ops-deploy', 'Advanced/15-seo-analytics', 'Advanced/16-user-feedback-iteration',
-          'Advanced/99-next-level',
-          'Articles/01-core-concepts', 'Articles/02-technical-architecture', 'Articles/03-toolchain-frameworks',
-          'Articles/04-engineering-practices', 'Articles/05-security-compliance', 'Articles/06-business-trends',
-        ],
-
-        collapsed: true,
-        excludePattern: ['public', 'assets', 'docs'],
-      }
     ]),
 
     // editLink: {
@@ -928,22 +801,7 @@ Allow: /security.txt
               }
             }
           },
-          en: {
-            translations: {
-              button: {
-                buttonText: 'Search',
-                buttonAriaLabel: 'Search'
-              },
-              modal: {
-                noResultsText: 'No results found',
-                resetButtonTitle: 'Clear search query',
-                footer: {
-                  selectText: 'Select',
-                  navigateText: 'Navigate'
-                }
-              }
-            }
-          }
+
         }
       }
     },
