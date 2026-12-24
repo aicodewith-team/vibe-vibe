@@ -1,5 +1,5 @@
 import DefaultTheme from 'vitepress/theme'
-import { onMounted, watch, nextTick, h, defineComponent, ref, computed } from 'vue'
+import { onMounted, watch, nextTick, h, defineComponent, computed } from 'vue'
 import { useRoute, useData } from 'vitepress'
 import mediumZoom from 'medium-zoom'
 import AcwHomePanel from './components/AcwHomePanel.vue'
@@ -140,87 +140,6 @@ import BasicEditionUpdateBox from './components/BasicEditionUpdateBox.vue'
 import "vitepress-markdown-timeline/dist/theme/index.css";
 import './custom.css' // 稍后创建这个文件，用于微调样式
 
-type BeforeInstallPromptUserChoice = {
-  outcome: 'accepted' | 'dismissed'
-  platform: string
-}
-
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>
-  userChoice: Promise<BeforeInstallPromptUserChoice>
-}
-
-const PwaInstallButton = defineComponent({
-  name: 'PwaInstallButton',
-  setup() {
-    const route = useRoute()
-    const canInstall = ref(false)
-    const deferredPrompt = ref<BeforeInstallPromptEvent | null>(null)
-    const isStandalone = ref(false)
-    const isPwaSupported = ref(false)
-    const installLabel = computed(() =>
-      route.path.startsWith('/en/') ? 'Install App' : '安装到桌面'
-    )
-
-    const updateStandalone = () => {
-      const navigatorWithStandalone = window.navigator as Navigator & { standalone?: boolean }
-      isStandalone.value =
-        window.matchMedia('(display-mode: standalone)').matches ||
-        navigatorWithStandalone.standalone === true
-    }
-
-    onMounted(() => {
-      isPwaSupported.value =
-        window.isSecureContext &&
-        'serviceWorker' in navigator
-
-      if (isPwaSupported.value) {
-        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => null)
-      }
-
-      updateStandalone()
-
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault()
-        deferredPrompt.value = e as BeforeInstallPromptEvent
-        canInstall.value = true
-      })
-
-      window.addEventListener('appinstalled', () => {
-        canInstall.value = false
-        deferredPrompt.value = null
-        updateStandalone()
-      })
-    })
-
-    const onClick = async () => {
-      const promptEvent = deferredPrompt.value
-      if (!promptEvent) return
-
-      await promptEvent.prompt()
-      try {
-        await promptEvent.userChoice
-      } finally {
-        canInstall.value = false
-        deferredPrompt.value = null
-      }
-    }
-
-    return () => {
-      if (isStandalone.value || !isPwaSupported.value) return null
-      return h(
-        'button',
-        {
-          type: 'button',
-          class: 'pwa-install-button',
-          onClick
-        },
-        installLabel.value
-      )
-    }
-  }
-})
-
 const SiteLayout = defineComponent({
   name: 'SiteLayout',
   setup() {
@@ -248,8 +167,7 @@ const SiteLayout = defineComponent({
             h('div', { class: 'feedback-actions' }, [
               link('https://docs.aicodewith.ai/zh/docs/quickstart', '查看接入教程'),
               link('https://aicodewith.ai/zh/models', '查看模型与价格'),
-              link('https://aicodewith.ai/zh/contact', '联系 AICodeWith 客服'),
-              h(PwaInstallButton)
+              link('https://aicodewith.ai/zh/contact', '联系 AICodeWith 客服')
             ])
           ])
         }
