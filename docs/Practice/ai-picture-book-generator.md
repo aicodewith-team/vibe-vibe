@@ -260,6 +260,57 @@ mineru当前每天支持 10000 次的免费调用，基本可以满足我们的�
 - 封底不要用"谢谢观看"，要有设计感的结束语
 ```
 
+#### AICodeWith 文本模型配置
+
+上面的 Prompt 负责规定绘本大纲的内容和结构；要让应用在每次上传文档后自动生成大纲，还需在 Flask 后端接入一个文本模型。这里用 AICodeWith 的 OpenAI 兼容接口，和第一阶段的 Nano Banana Pro 生图服务分别调用。
+
+**1. 创建密钥**
+
+打开 [AICodeWith API Key 管理](https://aicodewith.ai/zh/dashboard/api-keys)，创建或使用已有的、允许调用文本模型的密钥。不要把密钥填进前端代码、上传到 GitHub 或公开聊天。
+
+**2. 配置后端环境变量**
+
+在 Flask 后端根目录的 `.env` 中增加以下配置（不覆盖原有 MinerU 和生图变量）：
+
+```dotenv
+AI_API_KEY=YOUR_AICODEWITH_API_KEY
+AI_BASE_URL=https://api.aicodewith.ai/v1
+AI_MODEL=claude-sonnet-5-5
+```
+
+Key 换成你自己的密钥，模型 ID 可从 [AICodeWith 模型列表](https://aicodewith.ai/zh/models) 复制，并确认该模型允许通过 Chat Completions 接口调用。
+
+**3. 让 AI 帮你实现大纲生成**
+
+把下面的提示词复制到正在开发绘本项目的 AI 编程工具中：
+
+```text
+请在现有 Flask 后端的 TextProvider / AIService 中，
+接入 AICodeWith 的 OpenAI Chat Completions 接口，
+用于 Stage 2 绘本大纲生成（不要改 MinerU 或图片服务）。
+
+使用 openai SDK，服务端读取 .env 中的
+AI_API_KEY、AI_BASE_URL、AI_MODEL。
+通过 client.chat.completions.create 调用文本模型，
+把解析后的文档内容、风格、目标读者和上面的
+大纲 Prompt 作为输入。要求只返回 JSON，不加 Markdown。
+按现有大纲 schema 校验标题、章节和各页字段：
+title、narrative_goal、content、visual_description、
+layout、embedded_images（如有）。
+解析失败、无内容、超时或鉴权失败时返回明确错误，
+不要盲目重复付费请求。用模拟数据验证结构，
+再让我确认是否发起一次最小真实模型测试。
+生成成功后，把大纲继续传给角色参考图和插图阶段。
+```
+
+**4. 验证接入**
+
+上传一小段不含敏感信息的故事，确认返回的大纲能被前端编辑和后续生图流程读取；在 [使用记录](https://aicodewith.ai/zh/dashboard/usage-records) 中检查本次文本请求。实际调用会消耗额度。
+
+**模型推荐：** Claude Sonnet 5.5（故事结构、文案润色），Kimi K3.1 Pro（长文本材料整理）。仅供参考，具体可用模型与价格以 [AICodeWith 模型列表](https://aicodewith.ai/zh/models) 为准，不懂配置可咨询 [AICodeWith 客服](https://aicodewith.ai/zh/contact)。
+
+[文本模型 API 文档](https://docs.aicodewith.ai/zh/docs/developer-chat-completions)
+
 ### 第四轮对话：解决角色一致性问题
 
 **我发现的问题：**
@@ -556,7 +607,7 @@ JSON 格式，便于程序解析
 - **后端**：Python Flask
 - **数据库**：SQLite（开发）/ PostgreSQL（生产）
 - **文档解析**：MinerU OCR
-- **AI 模型**：GPT-4o（文本）+ GPT-Image-1 / Gemini（图片）
+- **AI 模型接入方案**：AICodeWith 文本模型（绘本大纲）+ Nano Banana Pro（绘本插图）；原案例的模型调用通过可插拔适配层实现。
 - **动画生成**：可灵 AI / 通义万象
 
 ---
@@ -609,7 +660,7 @@ JSON 格式，便于程序解析
 | **Services 层** | FileParser / AIService / ExportSvc / FileService | 核心业务逻辑 + TaskManager 异步任务队列 |
 | **AI Providers** | TextProvider / ImageProvider | 可插拔的 AI 模型适配层 |
 | **数据库** | SQLAlchemy + SQLite | Storybook / StorybookPage / Task / CharacterReference |
-| **外部服务** | MinerU / Qwen / Gemini / WebSearch / Nano Banana Pro | PDF 解析、内容分析、联网搜索、图像生成 |
+| **外部服务** | MinerU / AICodeWith 文本与图片接口 / WebSearch | PDF 解析、内容分析、图像生成、联网搜索（原案例中的独立服务） |
 
 ---
 

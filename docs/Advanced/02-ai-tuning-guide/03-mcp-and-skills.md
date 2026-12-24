@@ -563,7 +563,7 @@ my-plugin/
 | **部署托管** | [Vercel MCP](https://vercel.com/docs/mcp) | 自动部署前端应用并生成预览环境 |
 | | [Cloudflare MCP](https://github.com/cloudflare/mcp-server-cloudflare) | 管理边缘计算资源（Workers、KV、R2） |
 | **设计与媒体** | [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) | 读取和修改 Figma 设计稿，实现设计到代码自动化 |
-| | [Replicate MCP](https://mcp.replicate.com/) | 调用图片生成接口，生成配图 |
+| | [AICodeWith 生图生视频 MCP](https://docs.aicodewith.ai/zh/docs/mcp) | 生成配图、编辑图片与制作视频 |
 | **文档与上下文** | [Context7 MCP](https://context7.com/docs/overview) | 将官方实时最新文档转化为可靠上下文 |
 | | [Ref MCP](https://ref.tools/mcp) | 类似 Context7，减少 AI 幻觉 |
 | **支付** | [Stripe MCP](https://docs.stripe.com/mcp) | 自动化创建支付、订阅及 Webhook |
@@ -573,6 +573,41 @@ my-plugin/
 :::
 由于 MCP 服务器更新频繁，建议点击上方链接或搜索官网查询最新使用方式。
 :::
+
+### AICodeWith 生图生视频 MCP 配置
+
+如果你想给项目制作封面、插图、产品展示图或短视频，可以把 AICodeWith 的媒体生成工具接入编程智能体。它通过浏览器 OAuth 授权，**无需另外填写 API Key**，与数据库、搜索等 MCP 分开使用。
+
+**Codex 接入方式**（两条命令分别执行）：
+
+```bash
+codex mcp add aicodewith --url https://mcp.aicodewith.ai/mcp
+codex mcp login aicodewith
+```
+
+按浏览器提示登录并授权，运行 `codex mcp list` 检查连接。
+
+**Claude Code 接入方式**：
+
+```bash
+claude mcp add --transport http aicodewith https://mcp.aicodewith.ai/mcp
+```
+
+打开 Claude Code，输入 `/mcp`，选择 `aicodewith` 完成授权。
+
+新开会话后，让 AI 调用 `list_models` 查看模型；返回列表后，按实际任务使用 `generate_image` 或 `generate_video`，需要等待的任务用 `job_status` 查询结果。
+
+例如，直接对 AI 说：
+
+```text
+用 AICodeWith MCP 先查询可用生图模型，
+为我的项目生成一张 16:9 的产品介绍封面。
+生成前告诉我所选模型和预估费用，确认后再生成。
+```
+
+**模型推荐：** Nano Banana Pro（精细配图、参考图编辑）；Seedance 2.5（短视频）。仅供参考，实际可选模型以 `list_models` 和 [AICodeWith 模型列表](https://aicodewith.ai/zh/models) 为准。调用媒体模型可能产生费用，不懂配置可咨询 [AICodeWith 客服](https://aicodewith.ai/zh/contact)。
+
+详见 [AICodeWith MCP 接入教程](https://docs.aicodewith.ai/zh/docs/mcp)。
 
 ### 使用 MCP
 
