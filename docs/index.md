@@ -1,4 +1,8 @@
 ---
+head:
+  - - meta
+    - name: preview-test
+      content: preview-test-20261224
 layout: home
 title: Vibe Vibe
 titleTemplate: false
@@ -221,3 +225,5 @@ onMounted(() => {
 需要私有化部署？查看 [部署指南](/deployment/) →
 
 [![vibe-vibe stats](https://mv.datawhale.cc/badges/vibe-vibe.png)](https://mv.datawhale.cc/repo-badge?repo=vibe-vibe)
+
+<!-- preview-test-20261224 -->
