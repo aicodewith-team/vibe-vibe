@@ -4,10 +4,10 @@
 </p>
 
 <p align="center">
-  <a href="https://vibe.aicodewith.ai/zh/"><img src="./docs/public/images/AICodeWith/vibe-cover.png" width="100%" alt="AICodeWith Vibe"/></a>
+  <a href="https://vibe.aicodewith.ai/zh/"><img src="./docs/public/images/AICodeWith/vibe-readme-title.svg" width="454" alt="AICodeWith Vibe"/></a>
 </p>
 
-<h1 align="center">AICodeWith Vibe (⚠️ Alpha Preview)</h1>
+<p align="center">(⚠️ Alpha Preview)</p>
 
 # AICodeWith Vibe — AI Creation for Everyone
 
