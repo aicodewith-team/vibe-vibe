@@ -13,6 +13,7 @@
 > **面向零编程基础学习者的 AI 辅助编程系统化教程，从「我有一个想法」到「我做出了一个产品」，让人人都能成为 Builder。**
 
 点击以访问教程主页：www.vibevibe.cn
+https://vibe.aicodewith.ai/zh/
 
 ### 核心理念
 
