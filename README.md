@@ -1,12 +1,18 @@
 <p align="center">
-  <a href="https://vibe.aicodewith.ai/zh/"><img src="./docs/public/images/AICodeWith/vibe-cover.png" width="100%" alt="AICodeWith Vibe — 从一个想法，到第一个作品。"/></a>
+  <a href="./README.en.md">English</a> |
+  <a href="./README.md"><strong>简体中文</strong></a>
 </p>
 
-# AICodeWith Vibe —— 人人都能学会的 AI 编程（Vibe Coding）指南
+<p align="center">
+  <img src="./docs/public/logo.png" width="100" alt="Vibe Vibe"/>
+</p>
 
+<h1 align="center">AICodeWith Vibe </h1>
+
+# AICodeWith Vibe —— 人人都能学会的 AI 编程（Vibe Coding）指南
 > **面向零编程基础学习者的 AI 辅助编程系统化教程，从「我有一个想法」到「我做出了一个产品」，让人人都能成为 Builder。**
 
-点击访问：[AICodeWith Vibe 学习站](https://vibe.aicodewith.ai/zh/)
+点击以访问教程主页：https://vibe.aicodewith.ai/zh/
 
 ### 核心理念
 
@@ -17,8 +23,6 @@
 ### 快速开始
 
 📖 **在线阅读**：[vibe.aicodewith.ai/zh/](https://vibe.aicodewith.ai/zh/)
-
-**开始实战**：[工具配置](https://vibe.aicodewith.ai/Advanced/01-environment-setup/00-quick-start.html) · [获取 API Key](https://aicodewith.ai/zh/dashboard/api-keys) · [模型与价格](https://aicodewith.ai/zh/models)
 
 | 你是谁 | 推荐起点 |
 |-------|---------|
@@ -55,9 +59,15 @@ docker compose up -d --build
 
 - **适合人群**：编程零基础者、大学生、创业者、传统程序员、职场人士，任何想用 AI 快速实现想法、提升工作效率或学习新范式的人。
 
-### 配置 AI 编程工具
+### 进阶版预告：在线 IDE + Skills
 
-可通过 [AICodeWith](https://aicodewith.ai/zh) 获取 API Key，按 [接入教程](https://docs.aicodewith.ai/zh/docs/quickstart) 配置 Codex、Claude Code 等工具。课程免费学习，模型服务按实际用量计费。
+我们即将推出**在线开发环境**，无需本地配置环境，打开浏览器即可开始学习：
+
+- **云端 IDE** —— 内置完整的 Node.js 24、Python、Docker 等开发环境
+- **50+ AI Skills** —— 预装丰富的 AI 辅助技能包，覆盖开发全流程
+- **开箱即用** —— 无需安装任何软件，登录即可开始编程实践
+
+让学习门槛降到最低，敬请期待！
 
 ### 学习产出
 
@@ -65,6 +75,17 @@ docker compose up -d --build
 |-----|---------|
 | **基础篇** | 掌握 Vibe Coding 心法 · 用自然语言指挥 AI · 独立完成项目 · 部署上线能力 |
 | **进阶篇** | 现代全栈技术栈 · 前后端架构 · 用户系统开发 · 生产级部署 · 工程化思维 |
+
+## 贡献者名单
+
+| 姓名 | 职责 | 简介 |
+| :----| :---- | :---- |
+| [符航康](https://www.hangkangfu.cn) | 项目负责人 & 核心贡献者 | 一位 AI 时代的原住民|
+| [齐国皓](https://www.guohaoqi.cn) | 项目负责人 & 核心贡献者 | 现就读于新加坡国立大学计算机学院, 湖南大学金融科技协会创始人|
+| 刘磊 | 「实践篇」贡献者、图像贡献者 | 中国科学院大学，一枚在职后端 Coder，热爱 Vibe，崇尚分享。 |
+| 陈俊希 | 「优质文章篇」板块贡献者 | 湖南大学金融科技协会会长，湖南大学金融与统计学院24级本科生 |
+| 金龙   |「实践篇」板块贡献者  | 北京大学学生创新学社AI俱乐部副部长，北京大学24级研究生|
+| 舒璐璐 | 「实践篇」板块贡献者 | 湖南大学「麓山人文+」创始人，湖南大学岳麓书院23级本科生 |
 
 ## 目录
 
@@ -192,14 +213,24 @@ docker compose up -d --build
 
 </details>
 
-## 学习支持
+## 参与贡献
 
-遇到模型或工具配置问题：[接入教程](https://docs.aicodewith.ai/zh/docs/quickstart) · [联系 AICodeWith 客服](https://aicodewith.ai/zh/contact)
+- 如果你发现了一些问题，可以提Issue进行反馈，如果提完没有人回复你可以联系[保姆团队](https://github.com/datawhalechina/DOPMC/blob/main/OP.md)的同学进行反馈跟进~
+- 如果你想参与贡献本项目，可以提Pull request，如果提完没有人回复你可以联系[保姆团队](https://github.com/datawhalechina/DOPMC/blob/main/OP.md)的同学进行反馈跟进~
+- 如果你对 Datawhale 很感兴趣并想要发起一个新的项目，请按照[Datawhale开源项目指南](https://github.com/datawhalechina/DOPMC/blob/main/GUIDE.md)进行操作即可~
+
+## 关注我们
+
+<div align=center>
+<p>扫描下方二维码关注公众号：Datawhale</p>
+<img src="https://raw.githubusercontent.com/datawhalechina/pumpkin-book/master/res/qrcode.jpeg" width = "180" height = "180">
+</div>
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=datawhalechina/vibe-vibe&type=Date)](https://star-history.com/#datawhalechina/vibe-vibe&Date)
 
 ## LICENSE
-
-本教程基于 [Datawhale / Vibe Vibe](https://github.com/datawhalechina/vibe-vibe) 开源项目，由 AICodeWith 补充模型接入与实践配置；原项目作者与许可保留。
-
 
 <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="知识共享许可协议" style="border-width:0" src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey" /></a><br />本作品采用<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>进行许可。
 
