@@ -1192,8 +1192,6 @@ html[lang="zh-CN"] .VPContent.is-home .VPHome > :is(.VPFeatures, .vp-doc) {
   --acw-home-warning-text: #465a79;
   --acw-home-warning-title: #263f68;
   --acw-home-warning-accent: #7893d0;
-  --acw-home-tip-fill: #eef3f8;
-  --acw-home-tip-border: #d5e0ed;
 
   /* 原有 Markdown 和 AcwHomePanel 的主题变量也采用同一套色值。 */
   --vp-c-bg: var(--acw-home-surface);
@@ -1216,13 +1214,14 @@ html[lang="zh-CN"] .VPContent.is-home .VPHome > :is(.VPFeatures, .vp-doc) {
   --vp-c-warning-soft: var(--acw-home-warning-fill);
   --vp-c-tip-1: var(--acw-home-link);
   --vp-c-tip-2: var(--acw-home-link-hover);
-  --vp-c-tip-soft: var(--acw-home-tip-fill);
+  --vp-c-tip-soft: var(--acw-home-warning-fill);
   --vp-custom-block-warning-bg: var(--acw-home-warning-fill);
   --vp-custom-block-warning-border: var(--acw-home-warning-border);
   --vp-custom-block-warning-text: var(--acw-home-warning-text);
   --vp-custom-block-warning-code-bg: var(--acw-home-surface);
-  --vp-custom-block-tip-bg: var(--acw-home-tip-fill);
-  --vp-custom-block-tip-border: var(--acw-home-tip-border);
+  --vp-custom-block-tip-bg: var(--acw-home-warning-fill);
+  --vp-custom-block-tip-border: var(--acw-home-warning-border);
+  --vp-custom-block-tip-text: var(--acw-home-warning-text);
   --vp-custom-block-tip-code-bg: var(--acw-home-surface);
 }
 
@@ -1253,8 +1252,6 @@ html.dark[lang="zh-CN"] .VPContent.is-home .VPHome > :is(.VPFeatures, .vp-doc) {
   --acw-home-warning-text: #c7d4e8;
   --acw-home-warning-title: #e7efff;
   --acw-home-warning-accent: #829bda;
-  --acw-home-tip-fill: #223047;
-  --acw-home-tip-border: #3b4e6d;
 }
 
 /* 六张特色卡是介绍内容而非按钮：保留静态、平整的 Bento 风格。 */
@@ -1342,28 +1339,18 @@ html[lang="zh-CN"] .VPContent.is-home .vp-doc :is(.paths-container a, .acw-card,
   outline-offset: 3px;
 }
 
-/* “课程持续完善”是首页状态信息，并非危险警告：完整去掉暖黄/棕色。
- * 以更明显的蓝灰边框和左侧色线区分状态提示与普通工具提示。
+/* 首页项目状态中的两个信息提示统一使用原淡蓝提示框。
+ * 保留 Markdown 的 warning/tip 语义，课程正文的警告颜色不受影响。
  */
-html[lang="zh-CN"] .VPContent.is-home .vp-doc .custom-block.warning {
+html[lang="zh-CN"] .VPContent.is-home .vp-doc :is(.custom-block.warning, .custom-block.tip) {
   background: var(--acw-home-warning-fill);
   border-color: var(--acw-home-warning-border);
   color: var(--acw-home-warning-text);
   box-shadow: inset 3px 0 0 var(--acw-home-warning-accent);
 }
 
-html[lang="zh-CN"] .VPContent.is-home .vp-doc .custom-block.warning .custom-block-title {
+html[lang="zh-CN"] .VPContent.is-home .vp-doc :is(.custom-block.warning, .custom-block.tip) .custom-block-title {
   color: var(--acw-home-warning-title);
-}
-
-html[lang="zh-CN"] .VPContent.is-home .vp-doc .custom-block.tip {
-  background: var(--acw-home-tip-fill);
-  border-color: var(--acw-home-tip-border);
-  color: var(--acw-home-copy);
-}
-
-html[lang="zh-CN"] .VPContent.is-home .vp-doc .custom-block.tip .custom-block-title {
-  color: var(--acw-home-title);
 }
 
 html[lang="zh-CN"] .VPContent.is-home .vp-doc :is(.custom-block.warning, .custom-block.tip) :is(a, code) {
