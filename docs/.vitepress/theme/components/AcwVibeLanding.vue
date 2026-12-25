@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useData, withBase } from 'vitepress'
 
-const { isDark } = useData()
+const { isDark, frontmatter } = useData()
+const features = computed(() => (frontmatter.value.features ?? []) as Array<{ title: string; details: string }>)
 const ASSETS = '/images/AICodeWith/'
 const paths = [
   { title: '零基础入门', description: '用 AI 做出第一个可运行的网页。', action: '阅读基础篇', href: '/Basic/', icon: 'M3 5.5c4-1.6 6.7-1.1 9 1.2 2.3-2.3 5-2.8 9-1.2v13c-3.4-1.4-6.4-1.1-9 1.2-2.6-2.3-5.6-2.6-9-1.2zM12 7v12.7' },
@@ -61,7 +62,7 @@ onMounted(() => {
         <p class="vibe-label"><span aria-hidden="true"></span>学习路径</p>
         <div class="vibe-path-heading">
           <h2 id="vibe-paths-heading">选择适合你的起点</h2>
-          <p>第一次接触 AI 编程？从「零基础入门」开始。</p>
+          <p>选择学习路径，开启你的 AI 创造之旅。<br />第一次接触 AI 编程？从「零基础入门」开始。</p>
         </div>
         <div class="vibe-cards">
           <a v-for="(path, index) in paths" :key="path.href" :href="withBase(path.href)" class="vibe-card" :class="{ 'vibe-card-first': index === 0 }">
@@ -76,32 +77,26 @@ onMounted(() => {
         </div>
       </section>
 
-      <section class="vibe-config" aria-labelledby="vibe-config-heading">
-        <div>
-          <p class="vibe-config-label">AICodeWith 工具与模型</p>
-          <h2 id="vibe-config-heading">准备好你的开发环境</h2>
-          <p class="vibe-cost">课程免费学习，模型服务按实际用量计费。</p>
-        </div>
-        <div class="vibe-config-links">
-          <a :href="withBase('/Advanced/01-environment-setup/00-quick-start.html#config-glm')">工具配置 <span aria-hidden="true">↗</span></a>
-          <a href="https://aicodewith.ai/zh/dashboard/api-keys" target="_blank" rel="noopener noreferrer">获取 API Key <span aria-hidden="true">↗</span></a>
-          <a href="https://aicodewith.ai/zh/models" target="_blank" rel="noopener noreferrer">选择模型 <span aria-hidden="true">↗</span></a>
-          <a class="vibe-config-button" href="https://aicodewith.ai/zh" target="_blank" rel="noopener noreferrer">体验 AICodeWith <span aria-hidden="true">↗</span></a>
-        </div>
+      <!-- 保持原教程六项特色及正文顺序。正文由 Markdown 原文渲染，不在组件内重写或删减。 -->
+      <section class="vibe-features" aria-label="课程特色">
+        <article v-for="feature in features" :key="feature.title" class="vibe-feature-card">
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.details }}</p>
+        </article>
       </section>
-      <div class="vibe-extra">
-        <a :href="withBase('/Basic/00-preface/')">了解课程</a>
-        <a :href="withBase('/deployment/')">私有化部署指南</a>
-        <a href="https://aicodewith.ai/zh/contact" target="_blank" rel="noopener noreferrer">模型与配置问题？联系客服 <span aria-hidden="true">↗</span></a>
-        <button type="button" class="vibe-theme" :aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'" @click="isDark = !isDark">{{ isDark ? '浅色模式' : '深色模式' }}</button>
+
+      <div class="vibe-original-body vp-doc">
+        <Content />
       </div>
     </main>
 
     <footer class="vibe-footer">
       <div class="vibe-shell vibe-footer-inner">
-        <div>
-          <strong>开源出处</strong>
-          <p>基于 <a href="https://github.com/datawhalechina/vibe-vibe" target="_blank" rel="noopener noreferrer">Datawhale / Vibe Vibe</a> 开源教程（<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>），由 AICodeWith 补充模型接入与实践配置。</p>
+        <div class="vibe-extra">
+          <a :href="withBase('/Basic/00-preface/')">了解课程</a>
+          <a :href="withBase('/deployment/')">私有化部署指南</a>
+          <a href="https://aicodewith.ai/zh/contact" target="_blank" rel="noopener noreferrer">模型与配置问题？联系客服 <span aria-hidden="true">↗</span></a>
+          <button type="button" class="vibe-theme" :aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'" @click="isDark = !isDark">{{ isDark ? '浅色模式' : '深色模式' }}</button>
         </div>
         <a class="vibe-address" href="https://vibe.aicodewith.ai/zh/">vibe.aicodewith.ai/zh/ <span aria-hidden="true">↗</span></a>
       </div>
@@ -147,12 +142,12 @@ onMounted(() => {
 .vibe-art img{position:absolute;inset:-1% 5% auto;height:106%;width:90%;object-fit:contain;filter:drop-shadow(0 8px 5px #1a325124)}
 .vibe-index{position:absolute;top:44px;left:26px;font:12px/1.2 ui-monospace,monospace;letter-spacing:1px;color:var(--muted)}
 .vibe-art figcaption{position:absolute;bottom:24px;right:13px;font-size:12px;color:var(--muted);background:var(--plate);padding:2px 6px}
-.vibe-paths{padding:32px 0 34px;scroll-margin-top:24px}
+.vibe-paths{padding:32px 0 24px;scroll-margin-top:24px}
 .vibe-label{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:1.5px;font-weight:700;color:var(--accent);margin:0 0 9px}
 .vibe-label span{width:8px;height:8px;display:block;background:#ff7043}
 .vibe-path-heading{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px}
 .vibe-path-heading h2{margin:0;font-size:34px;letter-spacing:-.035em;font-weight:750;line-height:1.4}
-.vibe-path-heading p{margin:0;color:var(--muted);font-size:15px}
+.vibe-path-heading p{margin:0;color:var(--muted);font-size:15px;text-align:right}
 .vibe-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .vibe-card{min-height:180px;padding:18px 20px;display:flex;flex-direction:column;align-items:stretch;border:1px solid var(--card-line);border-top:3px solid #aeb9c4;border-radius:4px 4px 8px 8px;background:var(--card);transition:border-color .15s,transform .15s}
 .vibe-card-first{background:var(--card-highlight);border-color:#a9bceb;border-top-color:var(--accent)}
@@ -163,15 +158,16 @@ onMounted(() => {
 .vibe-card h3{margin:16px 0 4px;font-size:21px;font-weight:700;letter-spacing:-.02em}
 .vibe-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.7;flex:1}
 .vibe-card-link{display:block;color:var(--accent);margin-top:12px;font-size:14px;font-weight:700}
-.vibe-config{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap;background:#132b46;color:#fff;padding:22px 27px;border-radius:5px}
-.vibe-config-label{font-size:13px;color:#b1c9e6;letter-spacing:.05em;margin:0 0 4px}
-.vibe-config h2{font-size:27px;line-height:1.4;letter-spacing:-.02em;margin:0;font-weight:700}
-.vibe-cost{font-size:12px;line-height:1.5;color:#b1c9e6;margin:4px 0 0}
-.vibe-config-links{display:flex;justify-content:flex-end;align-items:center;gap:25px;flex-wrap:wrap}
-.vibe-config-links a{font-size:15px;font-weight:650;color:#e5eefe;display:inline-flex;align-items:center;min-height:42px;gap:4px;white-space:nowrap}
-.vibe-config-links a:hover{text-decoration:underline}
-.vibe-config-button{border:1px solid #8199c0;border-radius:5px;padding:7px 12px}
-.vibe-extra{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 22px;color:var(--muted);font-size:12px;padding:14px 0 24px}
+.vibe-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 44px}
+.vibe-feature-card{padding:25px 24px 24px;border:1px solid var(--card-line);border-radius:11px;background:var(--card);min-height:145px}
+.vibe-feature-card h3{margin:0 0 9px;font-size:17px;font-weight:700;line-height:1.55;color:var(--ink)}
+.vibe-feature-card p{margin:0;font-size:15px;line-height:1.8;color:var(--muted)}
+.vibe-original-body{max-width:1152px;margin:0 auto 30px;color:var(--ink);line-height:1.7;min-width:0}
+.vibe-original-body :deep(a){color:var(--vp-c-brand-1)}
+.vibe-original-body :deep(.paths-container > div){min-width:0!important;flex-basis:320px!important}
+.vibe-original-body :deep(table){max-width:100%;overflow-x:auto}
+.vibe-original-body :deep(.acw-source-footer){margin-top:42px}
+.vibe-extra{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px 22px;color:var(--muted);font-size:12px}
 .vibe-extra a:hover,.vibe-theme:hover{text-decoration:underline;color:var(--accent)}
 .vibe-theme{display:inline-block;font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:0}
 .vibe-footer{padding:19px 0 24px;background:var(--footer);border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
@@ -180,8 +176,8 @@ onMounted(() => {
 .vibe-footer p{margin:4px 0 0;line-height:1.8}
 .vibe-footer p a{font-weight:650;text-decoration:underline;text-underline-offset:2px}
 .vibe-footer .vibe-address{flex:none;font:14px ui-monospace,monospace;color:var(--accent)}
-@media(max-width:1050px){.vibe-header-inner{flex-wrap:wrap;justify-content:center;gap:10px}.vibe-nav{flex-wrap:wrap;justify-content:center}.vibe-copy h1{font-size:clamp(34px,4.6vw,57px)}.vibe-config-links{justify-content:flex-start}.vibe-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:767px){.vibe-header-inner{justify-content:flex-start;min-height:0;padding-top:14px;padding-bottom:12px;gap:12px}.vibe-brand img{width:126px}.vibe-brand span{font-size:29px}.vibe-nav{width:100%;justify-content:flex-start;gap:4px 17px;font-size:13px;white-space:normal}.vibe-nav .vibe-out{font-size:12px;padding:5px 9px;min-height:34px}.vibe-hero{min-height:0;padding-top:39px;padding-bottom:25px;grid-template-columns:1fr;gap:10px}.vibe-kicker{font-size:12px;line-height:1.5}.vibe-copy h1{font-size:clamp(31px,8vw,52px)}.vibe-intro{font-size:16px}.desktop-break{display:none}.vibe-actions{gap:16px}.vibe-actions a{font-size:15px}.vibe-art{width:min(100%,450px);margin:0 auto}.vibe-path-heading{display:block}.vibe-path-heading h2{font-size:28px;margin-bottom:4px}.vibe-path-heading p{font-size:14px}.vibe-cards{gap:10px}.vibe-card{padding:15px;min-height:170px}.vibe-card h3{font-size:18px}.vibe-card p{font-size:13px}.vibe-config{padding:20px 19px;gap:12px}.vibe-config h2{font-size:24px}.vibe-config-links{gap:5px 18px}.vibe-config-links a{font-size:14px}.vibe-extra{justify-content:flex-start}.vibe-footer-inner{flex-wrap:wrap;gap:10px}}
+@media(max-width:1050px){.vibe-header-inner{flex-wrap:wrap;justify-content:center;gap:10px}.vibe-nav{flex-wrap:wrap;justify-content:center}.vibe-copy h1{font-size:clamp(34px,4.6vw,57px)}.vibe-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.vibe-features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.vibe-header-inner{justify-content:flex-start;min-height:0;padding-top:14px;padding-bottom:12px;gap:12px}.vibe-brand img{width:126px}.vibe-brand span{font-size:29px}.vibe-nav{width:100%;justify-content:flex-start;gap:4px 17px;font-size:13px;white-space:normal}.vibe-nav .vibe-out{font-size:12px;padding:5px 9px;min-height:34px}.vibe-hero{min-height:0;padding-top:39px;padding-bottom:25px;grid-template-columns:1fr;gap:10px}.vibe-kicker{font-size:12px;line-height:1.5}.vibe-copy h1{font-size:clamp(31px,8vw,52px)}.vibe-intro{font-size:16px}.desktop-break{display:none}.vibe-actions{gap:16px}.vibe-actions a{font-size:15px}.vibe-art{width:min(100%,450px);margin:0 auto}.vibe-path-heading{display:block}.vibe-path-heading h2{font-size:28px;margin-bottom:4px}.vibe-path-heading p{font-size:14px;text-align:left}.vibe-cards{gap:10px}.vibe-card{padding:15px;min-height:170px}.vibe-card h3{font-size:18px}.vibe-card p{font-size:13px}.vibe-features{grid-template-columns:1fr;gap:12px}.vibe-feature-card{min-height:0;padding:19px}.vibe-original-body :deep(.paths-container){gap:1rem!important}.vibe-original-body :deep(.paths-container > div){flex-basis:100%!important}.vibe-extra{justify-content:flex-start}.vibe-footer-inner{flex-wrap:wrap;gap:10px}}
 @media(max-width:370px){.vibe-shell{padding-inline:16px}.vibe-cards{grid-template-columns:1fr}.vibe-copy h1{font-size:29px}.vibe-card{min-height:145px}}
 @media(prefers-reduced-motion:reduce){.vibe-card{transition:none}.vibe-card:hover{transform:none}}
 </style>
