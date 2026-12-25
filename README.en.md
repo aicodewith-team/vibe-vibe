@@ -77,16 +77,6 @@ AICodeWith Vibe currently has four major parts:
 - Browse project cases: [Practice](https://vibe.aicodewith.ai/Practice/)
 - Read curated resources: [Articles](https://vibe.aicodewith.ai/Articles/)
 
-## Original Project Maintainers and Contributors
-
-| Name | Role | Bio |
-| --- | --- | --- |
-| [符航康](https://www.hangkangfu.cn) | Project Lead & Core Contributor | A native builder in the AI era |
-| [齐国皓](https://www.guohaoqi.cn) | Project Lead & Core Contributor | NUS School of Computing, founder of the Hunan University FinTech Association |
-| 刘磊 | Practice Contributor, Visual Contributor | Backend engineer from UCAS, loves sharing and Vibe workflows |
-| 陈俊希 | Articles Contributor | President of the Hunan University FinTech Association |
-| 金龙 | Practice Contributor | PKU AI Club vice minister, graduate student |
-| 舒璐璐 | Practice Contributor | Founder of Hunan University "Lushan Humanities+" |
 
 ## Contributing
 
