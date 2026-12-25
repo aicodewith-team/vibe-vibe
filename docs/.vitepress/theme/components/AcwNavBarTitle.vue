@@ -81,7 +81,7 @@ watch(() => route.path, close)
         <VPImage v-if="theme.logo" class="logo" :image="theme.logo" />
       </a>
 
-      <!-- The brand menu is a sibling of both home links, never inside an anchor. -->
+      <!-- The brand dropdown is separate from the logo's home link. -->
       <div
         ref="dropdown"
         class="brand-dropdown"
@@ -100,7 +100,7 @@ watch(() => route.path, close)
           @click="toggle"
           @keydown.down.prevent="focusFirst"
         >
-          <span class="brand-text">AICodeWith<span class="vpi-chevron-down text-icon" aria-hidden="true" /></span>
+          <span class="brand-text">AICodeWith Vibe<span class="vpi-chevron-down text-icon" aria-hidden="true" /></span>
         </button>
         <div
           id="acw-brand-menu"
@@ -114,7 +114,6 @@ watch(() => route.path, close)
         </div>
       </div>
 
-      <a class="brand-home brand-vibe" :href="home" aria-label="Vibe 首页">Vibe</a>
       <slot name="nav-bar-title-after" />
     </div>
   </div>
@@ -201,9 +200,6 @@ watch(() => route.path, close)
   font-size: 14px;
 }
 
-.brand-vibe {
-  margin-left: 5px;
-}
 
 /* Left alignment keeps all three existing links inside mobile viewports. */
 .brand-popup {
