@@ -34,6 +34,13 @@ https://mp.weixin.qq.com/s/IG8cITKAESi-vomyQiobZg
 
 接上面，更改了工作方式后，我逐渐增加了不少功能，实现了OpenAI 格式的文本和图片生成api调用，于是我开始尝试增加nanobanana生图的api，结果发现不行（后面我了解到，OpenAI 的 API比较兼容，许多api平台调用也是兼容了这个格式协议，但是Gemini它不一样！首先是它的url就写了模型（唯一指向性），然后官方和中转站的格式可能也有不一样于是折腾到了12.14下午（我把所有报错发给了一个api平台的技术），它告诉我它家gemini生图是base64格式的并给了我请求命令示例，于是和ai聊了几轮，才搞了一个比较兼容的方案
 
+::: tip AICodeWith 模型配置
+如果现在复刻这个项目，文本模型走 [Chat Completions 兼容接口](https://docs.aicodewith.ai/zh/docs/developer-chat-completions)；生图走 [Nano Banana Pro 异步 API](https://docs.aicodewith.ai/zh/docs/models/nano-banana-pro)，不要把 Gemini 原生格式直接套用到生图接口。公开部署时由服务端代理保存 Key；避免在纯前端源码、浏览器存储或公开 HTML 里保存平台密钥。可先进入 [AICodeWith 生图工具](https://aicodewith.ai/zh/dashboard/text-to-image) 验证绘图提示词。
+:::
+
+**模型推荐：** Gemini 3 Flash Preview（提示词与文本），Nano Banana Pro（参考图编辑）。仅供参考，实际可用模型与价格见 [AICodeWith 模型列表](https://aicodewith.ai/zh/models)，配置不清楚可咨询 AICodeWith 客服。
+
+
  
 
 4.设计理念

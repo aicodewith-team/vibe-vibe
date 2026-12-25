@@ -82,7 +82,7 @@
 
 打开你的ai官网，我们先调试核心逻辑，**强烈推荐使用 Kimi K2 模型**，它在长文本理解和中文语境下表现出色。
 
-官方地址：kimi.com
+可以直接在 Kimi 官方网页调试，也可通过 [Codex 接入 AICodeWith](https://docs.aicodewith.ai/zh/docs/codex-cli) 调试文本 Prompt；最终项目走下方 AICodeWith API。
 
 **常见的错误 Prompt:**
 > "帮我修改这份简历，让它更好。"
@@ -170,36 +170,44 @@ Kimi K2 的一大杀手锏是 **超长上下文 (Long Context)**。普通的模�
 请先帮我创建这些页面组件，暂时不需要连接 API。
 ```
 
-### 3.2 接入 Kimi K2 API
+### 3.2 接入 Kimi 模型 API {#_3-2-接入-kimi-k2-api}
 
-这是最关键的一步。我们需要明确告诉 AI 如何调用 Kimi K2。
-**把下面这段 API 文档信息复制给 AI：**
+先在 AICodeWith 接入中文长文本模型，再保留原有 Vercel AI SDK 流式生成方案。
 
-```markdown
-请帮我实现 /api/optimize 接口。
+#### 1. 创建 API Key
 
-我们要使用 Kimi K2 (Moonshot AI) 模型。
-注意：虽然是 Kimi 模型，但它的 API 是**完全兼容 OpenAI 接口规范**的。这意味着我们可以直接使用成熟的 OpenAI SDK 来调用它，而不需要专门去学一套新的 API 写法。
+访问 [AICodeWith 控制台](https://aicodewith.ai/zh/dashboard/api-keys)，注册或登录后创建 API Key，复制保存自己的密钥。不要将密钥发给他人或提交到 Git。
 
-配置信息：
-- Base URL: https://api.moonshot.cn/v1
-- Model Name: moonshot-v1-8k
-- API Key: 从环境变量 MOONSHOT_API_KEY 读取
+![创建 AICodeWith API Key](/images/AICodeWith/step3-create-key.webp)
 
-> **为什么一定要用 SDK？**
-> 你可以用原生 `fetch` 吗？当然可以。但是简历优化通常需要 10-20 秒生成。如果用 fetch，用户需要等 20 秒白屏。
-> 为了实现 **“打字机效果” (Streaming)**，我们需要处理复杂的二进制流。而 **Vercel AI SDK** 把这复杂的几十行代码封装成了一行 `streamText`。这就是我们用它的原因——**为了更少、更简单的代码。**
+#### 2. 配置环境变量
 
-具体逻辑：
-1. 使用 Vercel AI SDK 的 `createOpenAI` 创建实例，指向 Moonshot 的 Base URL。
-2. 使用 `streamText` 方法进行流式生成。
-3. System Prompt: "你是一位资深招聘专家..." (复用我们在 Phase 2 验证好的 Prompt)。
-4. 前端使用 `useCompletion` 或 `useChat` 钩子来连接这个 API。
-
-请写出完整的后端 API Route 代码和前端调用逻辑。
+```bash
+# .env.local（Next.js 服务端）
+AI_API_KEY=YOUR_AICODEWITH_API_KEY
+AI_BASE_URL=https://api.aicodewith.ai/v1
+AI_MODEL=kimi-k2.6
 ```
 
-> **注意**：Kimi K2 的长文本能力非常强，非常适合处理简历这种可能包含大量文字的场景。通过 Vercel AI SDK 的 `streamText`，我们可以实现类似 ChatGPT 的打字机效果，极大缓解用户的等待焦虑。
+#### 3. 复制给 AI 实现接口
+
+```text
+请实现 Next.js 的 /api/optimize 接口。
+接入 AICodeWith 的 OpenAI Chat Completions 兼容 API。
+从服务端环境变量读取 AI_API_KEY、AI_BASE_URL、AI_MODEL。
+使用 @ai-sdk/openai-compatible 的 createOpenAICompatible，
+使用 client.chatModel(AI_MODEL) 和 ai 包的 streamText，向前端流式返回。
+复用 Phase 2 中的 System Prompt，不编造候选人经历。
+前端使用与项目 AI SDK 版本匹配的 useCompletion 或 useChat。
+兼容取消请求、流式错误和超时；密钥不得暴露到前端。
+先用虚构简历测试，不要上传不必要的真实个人信息。
+```
+
+[Chat Completions 接口说明](https://docs.aicodewith.ai/zh/docs/developer-chat-completions)。保留“打字机”式体验，不必重写页面结构。
+
+
+**模型推荐：** Kimi K2.6（长文本简历、中文表达），Claude Sonnet 5.5（结构梳理和复杂润色）。仅供参考，实际可用模型与价格见 [AICodeWith 模型列表](https://aicodewith.ai/zh/models)，配置不清楚可咨询 AICodeWith 客服。
+
 
 ---
 
@@ -261,14 +269,14 @@ AI 可能会为了匹配 JD 而编造候选人没有的经历。
 * **坑**：本地运行好好的，部署到 Vercel 后报错 `500` 或 `API Key not found`。
 * **解**：本地的 `.env` 文件不会上传到 GitHub。
   * 一定要去 Vercel 控制台 -> Settings -> **Environment Variables**。
-  * 添加 `MOONSHOT_API_KEY`，把你的密钥填进去。
+  * 添加 `AI_API_KEY`、`AI_BASE_URL`、`AI_MODEL`，值与本地保持一致。
   * 重新 Deploy 才会生效。
 
 ---
 
 ## 总结
 
-做一个 AI 简历优化产品，**最不重要**的是"怎么调用 Kimi K2 API"（因为这在文档里都有）。
+做一个 AI 简历优化产品，**最不重要**的是"怎么调用模型 API"（因为这在文档里都有）。
 
 **最重要**的是：
 

@@ -4,23 +4,23 @@
 </p>
 
 <p align="center">
-  <img src="./docs/public/logo.png" width="100" alt="Vibe Vibe"/>
+  <a href="https://vibe.aicodewith.ai/zh/"><img src="./docs/public/images/AICodeWith/vibe-cover.png" width="100%" alt="AICodeWith Vibe"/></a>
 </p>
 
-<h1 align="center">Vibe Vibe (⚠️ Alpha Preview)</h1>
+<h1 align="center">AICodeWith Vibe (⚠️ Alpha Preview)</h1>
 
-# Vibe Vibe — AI Creation for Everyone
+# AICodeWith Vibe — AI Creation for Everyone
 
 > An open-source learning project for people who want to turn ideas into real products with AI.
-> From “I have an idea” to “I shipped something”, Vibe Vibe helps beginners, builders, and developers learn through real projects.
+> From “I have an idea” to “I shipped something”, AICodeWith Vibe helps beginners, builders, and developers learn through real projects.
 
-- Website: [www.vibevibe.cn](https://www.vibevibe.cn)
+- Website: [vibe.aicodewith.ai/zh/](https://vibe.aicodewith.ai/zh/)
 - Default site language: Chinese
-- English entry: [/en/](https://www.vibevibe.cn/en/)
+- The current published site uses Chinese; English source material is retained in the repository.
 
 ## Core Idea
 
-Vibe Vibe is inspired by **Andrej Karpathy's** idea of Vibe Coding: moving from manually writing every line to collaborating with AI through clear goals, context, review, and iteration.
+AICodeWith Vibe is inspired by **Andrej Karpathy's** idea of Vibe Coding: moving from manually writing every line to collaborating with AI through clear goals, context, review, and iteration.
 
 In practice, this project is not only about "AI programming". It is about using AI to:
 
@@ -52,7 +52,7 @@ For full deployment options, static-file hosting, and offline-environment notes,
 
 ## Project Structure
 
-Vibe Vibe currently has four major parts:
+AICodeWith Vibe currently has four major parts:
 
 | Section | What it covers | Best for |
 | --- | --- | --- |
@@ -71,13 +71,13 @@ Vibe Vibe currently has four major parts:
 
 ## Quick Start
 
-- Read online: [www.vibevibe.cn](https://www.vibevibe.cn)
-- Start with Fundamentals: [Fundamentals](https://www.vibevibe.cn/en/Basic/)
-- Explore the Advanced track: [Advanced](https://www.vibevibe.cn/en/Advanced/)
-- Browse project cases: [Practice](https://www.vibevibe.cn/en/Practice/)
-- Read curated resources: [Articles](https://www.vibevibe.cn/en/Articles/)
+- Read online: [vibe.aicodewith.ai/zh/](https://vibe.aicodewith.ai/zh/)
+- Start with Fundamentals: [Fundamentals](https://vibe.aicodewith.ai/Basic/)
+- Explore the Advanced track: [Advanced](https://vibe.aicodewith.ai/Advanced/)
+- Browse project cases: [Practice](https://vibe.aicodewith.ai/Practice/)
+- Read curated resources: [Articles](https://vibe.aicodewith.ai/Articles/)
 
-## Maintainers and Contributors
+## Original Project Maintainers and Contributors
 
 | Name | Role | Bio |
 | --- | --- | --- |
@@ -96,4 +96,4 @@ Vibe Vibe currently has four major parts:
 
 ## License
 
-This project is released under the **CC BY-NC-SA 4.0** license.
+Based on [Datawhale / Vibe Vibe](https://github.com/datawhalechina/vibe-vibe), with model access and practice configuration added by AICodeWith. The original project is released under the **CC BY-NC-SA 4.0** license.

@@ -6,6 +6,7 @@ import taskLists from 'markdown-it-task-lists'
 import { VitePWA } from 'vite-plugin-pwa'
 import { readFile, stat, writeFile } from 'fs/promises'
 import { isAbsolute as isAbsolutePath, join as joinPath, relative as relativePath } from 'path'
+import { fileURLToPath } from 'node:url'
 
 // 导入模块化工具
 import {
@@ -38,10 +39,10 @@ declare global {
   }
 }
 
-const SITE_TITLE = "VibeVibe"
-const SITE_TITLE_FRIENDLY = "Vibe Vibe"  // 用于显示的友好名称
-const SITE_DESCRIPTION = "Vibe Coding 全栈实战教程 - 从 Next.js 到 AI 辅助开发，用 Vibe Coding 的方式重塑你的编程工作流。涵盖零基础入门、全栈开发、数据库、部署运维等核心主题。"
-const SITE_URL_FALLBACK = 'https://www.vibevibe.cn'
+const SITE_TITLE = "AICodeWith Vibe"
+const SITE_TITLE_FRIENDLY = "AICodeWith Vibe"  // 用于显示的友好名称
+const SITE_DESCRIPTION = "AICodeWith Vibe：从零基础入门到全栈实战，用 AI 把想法变成作品。涵盖 AI 编程、项目实践、数据库与部署上线。"
+const SITE_URL_FALLBACK = 'https://vibe.aicodewith.ai'
 
 function normalizeSiteUrl(url: string): string {
   return url.trim().replace(/\/+$/, '');
@@ -65,7 +66,7 @@ const SITE_URL = resolveSiteUrl();
 
 export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
   // 排除 docs/docs 目录不构建
-  srcExclude: ['**/docs/**'],
+  srcExclude: ['**/docs/**', 'en/**', '**/en/**'],
 
   // i18n 配置
   locales: {
@@ -133,7 +134,6 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
             text: '实践案例篇',
             link: '/Practice/'
           },
-          { component: 'LocaleSwitch' },
         ],
         docFooter: {
           prev: '上一篇',
@@ -157,101 +157,10 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
         darkModeSwitchTitle: '切换到深色模式',
       }
     },
-    en: {
-      label: 'English',
-      lang: 'en-US',
-      title: 'VibeVibe',
-      description: 'Vibe Coding Full-Stack Tutorial - From Next.js to AI-Assisted Development. Reshape your programming workflow with Vibe Coding. Covers zero-to-hero basics, full-stack development, databases, deployment, and more.',
-      link: '/en/',
-      themeConfig: {
-        nav: [
-          { text: 'Home', link: '/en/' },
-          {
-            text: 'Fundamentals',
-            items: [
-              { text: 'Welcome to Fundamentals', link: '/en/Basic/' },
-              { text: '0. Before You Start: What You\'ll Build, How to Learn, What to Do When Stuck', link: '/en/Basic/00-preface/' },
-              { text: '1. Your First Version: Build Your Personal Homepage + Digital Twin in 2 Hours', link: '/en/Basic/01-awakening/' },
-              { text: '2. Bring It to Your Workbench: From Platform to Local', link: '/en/Basic/02-mindset/' },
-              { text: '3. Make a Great First Impression: Interface, Style & Effective Requirements', link: '/en/Basic/03-technique/' },
-              { text: '4. Make Your Homepage Complete: Content, Guidance & Basic Storage', link: '/en/Basic/04-practice-0-to-1/' },
-              { text: '5. Make Your Digital Twin More Like You: Persona, Answers & Debugging', link: '/en/Basic/05-advanced/' },
-              { text: '6. Official Launch: Deploy, Share & First Real Feedback', link: '/en/Basic/06-launch/' },
-              { text: 'Appendix', link: '/en/Basic/99-appendix/' },
-              { text: 'Epilogue', link: '/en/Basic/100-epilogue/' },
-              { text: 'Next Part Preview', link: '/en/Basic/101-next-part/' },
-            ]
-          },
-          {
-            text: 'Advanced',
-            items: [
-              { text: 'Preface - 100 Hours from Idea to Product', link: '/en/Advanced/' },
-              { text: '01-Environment Setup', link: '/en/Advanced/01-environment-setup/' },
-              { text: '02-How to Use AI', link: '/en/Advanced/02-ai-tuning-guide/' },
-              { text: '03-From Requirements to Documentation', link: '/en/Advanced/03-prd-doc-driven/' },
-              { text: '04-Essential Development Knowledge', link: '/en/Advanced/04-dev-fundamentals/' },
-              { text: '05-Beautiful and Usable Interfaces', link: '/en/Advanced/05-ui-ux/' },
-              { text: '06-Where to Store Data', link: '/en/Advanced/06-data-persistence-database/' },
-              { text: '07-Connecting Frontend and Backend', link: '/en/Advanced/07-backend-api/' },
-              { text: '08-Who Can Access My Data', link: '/en/Advanced/08-auth-security/' },
-              { text: '09-Feature Testing', link: '/en/Advanced/09-testing-automation/' },
-              { text: '10-Public Network Access', link: '/en/Advanced/10-localhost-public-access/' },
-              { text: '11-Collaborative Development', link: '/en/Advanced/11-git-collaboration/' },
-              { text: '12-Serverless Auto Deployment', link: '/en/Advanced/12-serverless-deploy-cicd/' },
-              { text: '13-Domain Resolution & Integration', link: '/en/Advanced/13-domain-dns/' },
-              { text: '14-Deploy to Server', link: '/en/Advanced/14-vps-ops-deploy/' },
-              { text: '15-SEO, Sharing & Analytics', link: '/en/Advanced/15-seo-analytics/' },
-              { text: '16-User Feedback & Product Iteration', link: '/en/Advanced/16-user-feedback-iteration/' },
-              { text: 'Next Level', link: '/en/Advanced/99-next-level/' },
-            ]
-          },
-          {
-            text: 'Articles',
-            items: [
-              { text: 'Overview', link: '/en/Articles/' },
-              { text: 'Core Concepts & Paradigm Evolution', link: '/en/Articles/01-core-concepts/' },
-              { text: 'Technical Architecture & Design', link: '/en/Articles/02-technical-architecture/' },
-              { text: 'Toolchain & Development Frameworks', link: '/en/Articles/03-toolchain-frameworks/' },
-              { text: 'Engineering Practices & Quality Assurance', link: '/en/Articles/04-engineering-practices/' },
-              { text: 'Security, Compliance & Limitations', link: '/en/Articles/05-security-compliance/' },
-              { text: 'Business Applications & Industry Trends', link: '/en/Articles/06-business-trends/' },
-            ]
-          },
-          {
-            text: 'Practice',
-            link: '/en/Practice/'
-          },
-          { component: 'LocaleSwitch' },
-        ],
-        docFooter: {
-          prev: 'Previous',
-          next: 'Next'
-        },
-        outline: {
-          label: 'On this page',
-          level: [2, 3]
-        },
-        lastUpdated: {
-          text: 'Last updated',
-          formatOptions: {
-            dateStyle: 'short',
-            timeStyle: 'short'
-          }
-        },
-        returnToTopLabel: 'Return to top',
-        sidebarMenuLabel: 'Menu',
-        darkModeSwitchLabel: 'Theme',
-        lightModeSwitchTitle: 'Switch to light mode',
-        darkModeSwitchTitle: 'Switch to dark mode',
-      }
-    }
   },
   
   head: [
     // 搜索引擎验证
-    ['meta', { name: 'baidu-site-verification', content: 'codeva-DyDGMBlEJg' }],
-    ['meta', { name: 'google-site-verification', content: 'your-google-verification-code' }],
-    ['meta', { name: 'msvalidate.01', content: 'your-bing-verification-code' }],
 
     // SEO 基础标签
     ['meta', { name: 'keywords', content: 'Vibe Coding, 全栈开发, Next.js, TypeScript, React, Prisma, AI编程, Cursor, Claude' }],
@@ -273,41 +182,20 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
     ['meta', { name: 'weixin:description', content: SITE_DESCRIPTION }],
 
     // 图标
-    ['link', { rel: 'icon', href: '/logo.png', type: 'image/png' }],
-    ['link', { rel: 'shortcut icon', href: '/logo.png', type: 'image/png' }],
-    ['link', { rel: 'apple-touch-icon', href: '/logo.png' }],
+    ['link', { rel: 'icon', href: '/images/AICodeWith/vibe-favicon.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'shortcut icon', href: '/images/AICodeWith/vibe-mark-light.png', type: 'image/png' }],
+    ['link', { rel: 'apple-touch-icon', href: '/images/AICodeWith/vibe-mark-light.png' }],
 
     // RSS 和 Manifest
     ['link', { rel: 'alternate', type: 'application/rss+xml', title: SITE_TITLE, href: '/rss.xml' }],
     ['link', { rel: 'manifest', href: '/manifest.webmanifest' }],
 
     // 语言和作者链接（SEO增强）
-    ['link', { rel: 'alternate', hreflang: 'en-US', href: `${SITE_URL}/en/` }],
     ['link', { rel: 'alternate', hreflang: 'zh-CN', href: `${SITE_URL}/zh/` }],
     ['link', { rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/` }],
-    ['link', { rel: 'author', href: 'https://github.com/datawhalechina/vibe-vibe/graphs/contributors' }],
 
-    // DNS 预解析 - 提前解析外部域名
-    ['link', { rel: 'dns-prefetch', href: '//u.vibevibe.cn' }],
-    ['link', { rel: 'dns-prefetch', href: '//github.com' }],
-    ['link', { rel: 'dns-prefetch', href: '//www.googletagmanager.com' }],
-
-    // Preconnect - 比 DNS预解析更强，建立 TCP+TLS 连接
-    ['link', { rel: 'preconnect', href: 'https://u.vibevibe.cn' }],
-    ['link', { rel: 'preconnect', href: 'https://github.com', crossorigin: 'anonymous' }],
-
-    // Preload 关键资源 - 优先加载重要资源
-    ['link', { rel: 'preload', href: '/logo.png', as: 'image' }],
-
-    // 统计脚本
-    [
-      'script',
-      {
-        defer: '',
-        src: 'https://u.vibevibe.cn/script.js',
-        'data-website-id': 'a1b0c652-8f34-4bc2-8c42-40fcaf521c9d'
-      }
-    ],
+    // 仅预加载本站关键资源。待配置本站自己的统计服务后再启用统计脚本。
+    ['link', { rel: 'preload', href: '/images/AICodeWith/vibe-mark-light.png', as: 'image' }],
   ],
 
   ...(SITE_URL ? { sitemap: { hostname: SITE_URL } } : {}),
@@ -315,7 +203,7 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
   transformHead: ({ pageData }): HeadConfig[] | void => {
     if (!SITE_URL) return;
 
-    const url = `${SITE_URL}${urlPathForPage(pageData.relativePath)}`;
+    const url = `${SITE_URL}${pageData.relativePath === 'index.md' ? '/zh/' : urlPathForPage(pageData.relativePath)}`;
     const frontmatter = pageData.frontmatter;
     const frontmatterTitle = typeof frontmatter?.title === 'string' ? frontmatter.title : undefined;
     const frontmatterDescription =
@@ -326,7 +214,8 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
     const frontmatterImage = typeof frontmatter?.image === 'string' ? frontmatter.image : undefined;
     const image = frontmatterImage
       ? (/^https?:\/\//i.test(frontmatterImage) ? frontmatterImage : `${SITE_URL}${frontmatterImage.startsWith('/') ? '' : '/'}${frontmatterImage}`)
-      : `${SITE_URL}/logo.png`;
+      : `${SITE_URL}/images/AICodeWith/vibe-cover.png`;
+    const isVibeCover = !frontmatterImage || frontmatterImage === '/images/AICodeWith/vibe-cover.png';
 
     const urlPath = urlPathForPage(pageData.relativePath);
     const breadcrumbList = buildBreadcrumbList(urlPath, url);
@@ -375,17 +264,17 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
         publisher: {
           '@type': 'Organization',
           '@id': `${SITE_URL}/#organization`,
-          name: 'Datawhale',
-          url: 'https://github.com/datawhalechina',
+          name: 'AICodeWith',
+          url: 'https://aicodewith.ai',
           logo: {
             '@type': 'ImageObject',
-            url: `${SITE_URL}/logo.png`,
+            url: `${SITE_URL}/images/AICodeWith/vibe-mark-light.png`,
             width: 512,
             height: 512
           },
           sameAs: [
-            'https://github.com/datawhalechina',
-            'https://github.com/datawhalechina/vibe-vibe'
+            'https://aicodewith.ai',
+            'https://github.com/aicodewith-team/vibe-vibe'
           ]
         },
         // 站内搜索框
@@ -402,36 +291,17 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
       {
         '@type': 'Organization',
         '@id': `${SITE_URL}/#organization`,
-        name: 'Datawhale',
+        name: 'AICodeWith',
         url: SITE_URL,
         logo: {
           '@type': 'ImageObject',
-          url: `${SITE_URL}/logo.png`
+          url: `${SITE_URL}/images/AICodeWith/vibe-mark-light.png`
         },
-        description: '让每个人都能成为 Builder - AI 时代的开源学习社区',
+        description: 'AICodeWith 模型接入与 AI 学习实践平台',
         sameAs: [
-          'https://github.com/datawhalechina',
-          'https://github.com/datawhalechina/vibe-vibe'
+          'https://aicodewith.ai',
+          'https://github.com/aicodewith-team/vibe-vibe'
         ]
-      },
-      // 作者 Profile Schema
-      {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#author`,
-        name: 'Eyre',
-        url: SITE_URL,
-        description: 'Vibe Vibe 项目发起人 & 核心贡献者',
-        knowsAbout: [
-          'Vibe Coding',
-          'AI Programming',
-          'Next.js',
-          'TypeScript',
-          'Full-stack Development'
-        ],
-        worksFor: {
-          '@type': 'Organization',
-          name: 'Datawhale'
-        }
       },
       {
         '@type': 'WebPage',
@@ -468,10 +338,10 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
         },
         publisher: {
           '@type': 'Organization',
-          name: 'Datawhale',
+          name: 'AICodeWith',
           logo: {
             '@type': 'ImageObject',
-            url: `${SITE_URL}/logo.png`
+            url: `${SITE_URL}/images/AICodeWith/vibe-mark-light.png`
           }
         },
         mainEntityOfPage: {
@@ -509,8 +379,10 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
       ['meta', { property: 'og:title', content: title }],
       ['meta', { property: 'og:description', content: description }],
       ['meta', { property: 'og:image', content: image }],
-      ['meta', { property: 'og:image:width', content: '1200' }],
-      ['meta', { property: 'og:image:height', content: '630' }],
+      ...(isVibeCover ? [
+        ['meta', { property: 'og:image:width', content: '1280' }],
+        ['meta', { property: 'og:image:height', content: '640' }]
+      ] : []),
       ['meta', { property: 'og:image:alt', content: title }],
       ...(isArticle ? [
         ['meta', { property: 'og:type', content: 'article' }],
@@ -523,8 +395,6 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
 
       // Twitter Card
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-      ['meta', { name: 'twitter:site', content: '@datawhalechina' }],
-      ['meta', { name: 'twitter:creator', content: '@eyre' }],
       ['meta', { name: 'twitter:title', content: title }],
       ['meta', { name: 'twitter:description', content: description }],
       ['meta', { name: 'twitter:image', content: image }],
@@ -742,8 +612,8 @@ Allow: /security.txt
         const channelDescription = safeCdata(SITE_DESCRIPTION);
         const channelLanguage = 'zh-CN';
         const channelLastBuildDate = escapeXml(lastBuildDate.toUTCString());
-        const channelManagingEditor = 'Eyre (contact@vibevibe.cn)';
-        const channelWebMaster = 'Eyre (contact@vibevibe.cn)';
+        const channelManagingEditor = 'support@aicodewith.ai (AICodeWith)';
+        const channelWebMaster = 'support@aicodewith.ai (AICodeWith)';
         const channelCategory = '编程教程';
 
         const rssXml = [
@@ -759,7 +629,7 @@ Allow: /security.txt
           `<webMaster>${channelWebMaster}</webMaster>`,
           `<category>${channelCategory}</category>`,
           `<docs>https://www.rssboard.org/rss-specification</docs>`,
-          `<generator>VibeVibe RSS Generator</generator>`,
+          `<generator>AICodeWith Vibe RSS Generator</generator>`,
           `<ttl>60</ttl>`,  // 缓存时间（分钟）
           rssItemsXml,
           '</channel>',
@@ -809,13 +679,22 @@ Allow: /security.txt
   },
 
   vite: {
+    resolve: {
+      alias: [
+        {
+          // Replace only the brand-title component: keep Vue's native navbar and mobile menu.
+          find: /^.*\/VPNavBarTitle\.vue$/,
+          replacement: fileURLToPath(new URL('./theme/components/AcwNavBarTitle.vue', import.meta.url))
+        }
+      ]
+    },
     plugins: [
       
       VitePWA({
         registerType: 'autoUpdate',
         injectRegister: 'auto',
         manifestFilename: 'manifest.webmanifest',
-        includeAssets: ['logo.png', 'logo.svg'],
+        includeAssets: ['images/AICodeWith/vibe-mark-light.png', 'images/AICodeWith/vibe-favicon.svg'],
         devOptions: {
           enabled: false
         },
@@ -829,17 +708,17 @@ Allow: /security.txt
           theme_color: '#ffffff',
           background_color: '#ffffff',
           display: 'standalone',
-          start_url: '/',
+          start_url: '/zh/',
           scope: '/',
           icons: [
             {
-              src: '/logo.svg',
+              src: '/images/AICodeWith/vibe-favicon.svg',
               sizes: 'any',
               type: 'image/svg+xml',
               purpose: 'any'
             },
             {
-              src: '/logo.png',
+              src: '/images/AICodeWith/vibe-mark-light.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any'
@@ -861,7 +740,7 @@ Allow: /security.txt
   },
 
   themeConfig: {
-    logo: '/logo.png',
+    logo: { light: '/images/AICodeWith/vibe-mark-light.png', dark: '/images/AICodeWith/vibe-mark-dark.png' },
     siteTitle: SITE_TITLE_FRIENDLY,
 
     // 核心：自动生成侧边栏（多语言配置）
@@ -899,36 +778,7 @@ Allow: /security.txt
         collapsed: true,
           excludePattern: ['public', 'assets', 'docs', 'en', 'zh'],
       },
-      {
-        documentRootPath: 'docs',
-        scanStartPath: 'en',
-        resolvePath: '/en/',
-        useTitleFromFrontmatter: true,
-        useTitleFromFileHeading: true,
-        useFolderTitleFromIndexFile: true,
-        useFolderLinkFromIndexFile: true,
-        hyphenToSpace: true,
-        sortMenusByFrontmatterOrder: true,
-        frontmatterOrderDefaultValue: 9999,
 
-        manualSortFileNameByPriority: [
-          'Basic', 'Advanced', 'Practice', 'Articles',
-          'Basic/00-preface', 'Basic/01-awakening', 'Basic/02-mindset', 'Basic/03-technique',
-          'Basic/04-practice-0-to-1', 'Basic/05-advanced', 'Basic/06-learning-paths',
-          'Basic/99-appendix', 'Basic/100-epilogue', 'Basic/101-next-part',
-          'Advanced/01-environment-setup', 'Advanced/02-ai-tuning-guide', 'Advanced/03-prd-doc-driven',
-          'Advanced/04-dev-fundamentals', 'Advanced/05-ui-ux', 'Advanced/06-data-persistence-database',
-          'Advanced/07-backend-api', 'Advanced/08-auth-security', 'Advanced/09-testing-automation',
-          'Advanced/10-localhost-public-access', 'Advanced/11-git-collaboration', 'Advanced/12-serverless-deploy-cicd',
-          'Advanced/13-domain-dns', 'Advanced/14-vps-ops-deploy', 'Advanced/15-seo-analytics', 'Advanced/16-user-feedback-iteration',
-          'Advanced/99-next-level',
-          'Articles/01-core-concepts', 'Articles/02-technical-architecture', 'Articles/03-toolchain-frameworks',
-          'Articles/04-engineering-practices', 'Articles/05-security-compliance', 'Articles/06-business-trends',
-        ],
-
-        collapsed: true,
-        excludePattern: ['public', 'assets', 'docs'],
-      }
     ]),
 
     // editLink: {
@@ -956,29 +806,12 @@ Allow: /security.txt
               }
             }
           },
-          en: {
-            translations: {
-              button: {
-                buttonText: 'Search',
-                buttonAriaLabel: 'Search'
-              },
-              modal: {
-                noResultsText: 'No results found',
-                resetButtonTitle: 'Clear search query',
-                footer: {
-                  selectText: 'Select',
-                  navigateText: 'Navigate'
-                }
-              }
-            }
-          }
+
         }
       }
     },
 
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/datawhalechina/vibe-vibe' }
-    ],
+    socialLinks: [],
 
     // footer: {
     //   message: '',

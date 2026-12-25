@@ -68,76 +68,61 @@ AI 会告诉你：
 
 ### Step 5：接入 Nano Banana Pro API
 
-Nano Banana Pro 是一个强大的 AI 图片生成服务，用于生成绘本插图。
+通过 AICodeWith 调用 Nano Banana Pro，生成绘本插图。
 
 #### 1. 申请 API Key
 
-1. 打开 [https://grsai.com](https://grsai.com) (注: 这个网站目前是我用着相对性价比感觉比较高的nano banana pro模型服务商, 如果有其他更好的模型服务商, 欢迎在评论区分享)
+访问 [AICodeWith 控制台](https://aicodewith.ai/zh/dashboard/api-keys)，注册或登录后创建 API Key，复制保存自己的密钥。不要将密钥发给他人或提交到 Git。
 
-![alt text](/images/Practice/11.01-image-20.png)
-
-
-2. 注册账号并登录
-3. 进入控制台，创建 API Key(按需购买积分, 按照我的经验来说, 10 元以内对于测试项目是完全够用的, 非广告推销, 只是为了测试与接入nano banana pro做图片生成功能使用)
-![alt text](/images/Practice/11.01-image-21.png)
-4. **重要**：妥善保存你的 API Key，不要泄露！
+![AICodeWith 控制台：创建 API Key](/images/AICodeWith/step3-create-key.webp)
 
 #### 2. 配置环境变量
 
-在项目根目录创建 `.env` 文件（如果没有的话），添加以下配置：
+在服务端项目根目录新建 `.env`，填写自己的 Key。
 
 ```bash
-# Nano Banana Pro API（用于 AI 图片生成）
-NANO_BANANA_API_KEY=sk-7832cba5ad4e4119bbd1bf756ea721ab(这里提供一个可直接用来做测试的 api_key, 有额度限制, 建议实践的同学后续换成自己的 api_key，注意不要泄露，避免被他人使用)
-NANO_BANANA_API_BASE=https://grsai.com
+NANO_BANANA_API_KEY=YOUR_AICODEWITH_API_KEY
+NANO_BANANA_API_BASE=https://api.aicodewith.ai/v1
 NANO_BANANA_MODEL=nano-banana-pro
 ```
 
-| 配置项 | 说明 | 默认值 |
-|--------|------|--------|
-| `NANO_BANANA_API_KEY` | 你的 API 密钥 | 必填 |
-| `NANO_BANANA_API_BASE` | API 服务地址 | `https://grsai.com` |
-| `NANO_BANANA_MODEL` | 使用的模型 | `nano-banana-pro` |
-
-**可选模型：**
-- `nano-banana-fast` - 快速生成，质量一般
-- `nano-banana-pro` - 专业版（推荐）
-
+| 配置项 | 说明 |
+|---|---|
+| `NANO_BANANA_API_KEY` | 个人 API Key，仅服务端读取 |
+| `NANO_BANANA_API_BASE` | 网关基础地址，包含 /v1 |
+| `NANO_BANANA_MODEL` | 可用生图模型 ID |
 
 #### 3. 让 AI 帮你接入
 
-把下面这段话复制给 AI：
+把下面这段提示词复制给 AI：
 
-```
-请帮我接入 Nano Banana Pro 图片生成 API。
+```text
+请帮我实现 AICodeWith Nano Banana Pro 图片生成服务。
+读取 NANO_BANANA_API_KEY、NANO_BANANA_API_BASE、
+NANO_BANANA_MODEL 环境变量，不在前端暴露 Key。
 
-API 信息：
-- 基础 URL: https://grsai.com
-- 绘画接口: POST /v1/draw/nano-banana
-- 结果查询: POST /v1/draw/result
-- 认证方式: Bearer Token (放在 Authorization header)
-
-请求参数：
-- model: 模型名称，如 "nano-banana-pro"
-- prompt: 图片描述
-- aspectRatio: 图片比例，如 "16:9"
-- imageSize: 图片大小，如 "2k"
-
-返回结果是异步的，需要轮询 /v1/draw/result 接口获取生成结果。
-
-请帮我：
-1. 创建一个 image_service.py 服务类
-2. 从 .env 读取 API Key
-3. 实现生成图片和等待结果的逻辑
-
-
+创建任务：POST {base}/images/generations
+Header: Authorization: Bearer <API_KEY>
+Content-Type: application/json
+model 读取环境变量，下面以 nano-banana-pro 为例：
+请求体：{"model":"nano-banana-pro","prompt":"绘本插图描述",
+         "size":"16:9","resolution":"2K","output_format":"png"}
+首次响应读取 id，随后每 3–5 秒 GET {base}/tasks/{id}。
+直到 completed、failed 或 cancelled；设置总等待超时。
+completed 时读取 result_data[].url 并及时保存图片；
+失败时显示 error.message，不盲目重复创建任务。
+如需参考图，通过 images 字段提供受支持的 HTTPS URL 或 data URI。
+请将服务封装到 image_service.py，并接入原有绘本生成流程。
+按官方文档实现最小测试、异常处理和进度反馈。
 ```
 
-AI 会帮你生成完整的接入代码！
+[Nano Banana Pro 接口文档](https://docs.aicodewith.ai/zh/docs/models/nano-banana-pro)。可先在 [AI 生图工作台](https://aicodewith.ai/zh/dashboard/text-to-image) 用同类提示词检查插图风格，再接入项目。实际调用会消耗模型额度。
 
-如果AI生成的代码有错误, 可以打开接入文档:https://grsai.com/dashboard/documents/nano-banana, 然后把所有的 api 调用信息copy 过来, 让AI帮你实现具体的接入逻辑, 而你只需要配置下 Token 就可以了。
-![alt text](/images/Practice/11.01-image-22.png)
 
+**模型推荐：** Nano Banana Pro（角色一致性与细节），Nano Banana 2（连续多页插图与多种比例）。仅供参考，实际可用模型与价格见 [AICodeWith 模型列表](https://aicodewith.ai/zh/models)，配置不清楚可咨询 AICodeWith 客服。
+
+
+---
 
 ### Step 6：运行看效果！
 
@@ -274,6 +259,57 @@ mineru当前每天支持 10000 次的免费调用，基本可以满足我们的�
 - 禁止"不仅仅是 [X]，而是 [Y]"这种废话
 - 封底不要用"谢谢观看"，要有设计感的结束语
 ```
+
+#### AICodeWith 文本模型配置
+
+上面的 Prompt 负责规定绘本大纲的内容和结构；要让应用在每次上传文档后自动生成大纲，还需在 Flask 后端接入一个文本模型。这里用 AICodeWith 的 OpenAI 兼容接口，和第一阶段的 Nano Banana Pro 生图服务分别调用。
+
+**1. 创建密钥**
+
+打开 [AICodeWith API Key 管理](https://aicodewith.ai/zh/dashboard/api-keys)，创建或使用已有的、允许调用文本模型的密钥。不要把密钥填进前端代码、上传到 GitHub 或公开聊天。
+
+**2. 配置后端环境变量**
+
+在 Flask 后端根目录的 `.env` 中增加以下配置（不覆盖原有 MinerU 和生图变量）：
+
+```dotenv
+AI_API_KEY=YOUR_AICODEWITH_API_KEY
+AI_BASE_URL=https://api.aicodewith.ai/v1
+AI_MODEL=claude-sonnet-5-5
+```
+
+Key 换成你自己的密钥，模型 ID 可从 [AICodeWith 模型列表](https://aicodewith.ai/zh/models) 复制，并确认该模型允许通过 Chat Completions 接口调用。
+
+**3. 让 AI 帮你实现大纲生成**
+
+把下面的提示词复制到正在开发绘本项目的 AI 编程工具中：
+
+```text
+请在现有 Flask 后端的 TextProvider / AIService 中，
+接入 AICodeWith 的 OpenAI Chat Completions 接口，
+用于 Stage 2 绘本大纲生成（不要改 MinerU 或图片服务）。
+
+使用 openai SDK，服务端读取 .env 中的
+AI_API_KEY、AI_BASE_URL、AI_MODEL。
+通过 client.chat.completions.create 调用文本模型，
+把解析后的文档内容、风格、目标读者和上面的
+大纲 Prompt 作为输入。要求只返回 JSON，不加 Markdown。
+按现有大纲 schema 校验标题、章节和各页字段：
+title、narrative_goal、content、visual_description、
+layout、embedded_images（如有）。
+解析失败、无内容、超时或鉴权失败时返回明确错误，
+不要盲目重复付费请求。用模拟数据验证结构，
+再让我确认是否发起一次最小真实模型测试。
+生成成功后，把大纲继续传给角色参考图和插图阶段。
+```
+
+**4. 验证接入**
+
+上传一小段不含敏感信息的故事，确认返回的大纲能被前端编辑和后续生图流程读取；在 [使用记录](https://aicodewith.ai/zh/dashboard/usage-records) 中检查本次文本请求。实际调用会消耗额度。
+
+**模型推荐：** Claude Sonnet 5.5（故事结构、文案润色），Kimi K3.1 Pro（长文本材料整理）。仅供参考，具体可用模型与价格以 [AICodeWith 模型列表](https://aicodewith.ai/zh/models) 为准，不懂配置可咨询 [AICodeWith 客服](https://aicodewith.ai/zh/contact)。
+
+[文本模型 API 文档](https://docs.aicodewith.ai/zh/docs/developer-chat-completions)
 
 ### 第四轮对话：解决角色一致性问题
 
@@ -571,7 +607,7 @@ JSON 格式，便于程序解析
 - **后端**：Python Flask
 - **数据库**：SQLite（开发）/ PostgreSQL（生产）
 - **文档解析**：MinerU OCR
-- **AI 模型**：GPT-4o（文本）+ GPT-Image-1 / Gemini（图片）
+- **AI 模型接入方案**：AICodeWith 文本模型（绘本大纲）+ Nano Banana Pro（绘本插图）；原案例的模型调用通过可插拔适配层实现。
 - **动画生成**：可灵 AI / 通义万象
 
 ---
@@ -624,7 +660,7 @@ JSON 格式，便于程序解析
 | **Services 层** | FileParser / AIService / ExportSvc / FileService | 核心业务逻辑 + TaskManager 异步任务队列 |
 | **AI Providers** | TextProvider / ImageProvider | 可插拔的 AI 模型适配层 |
 | **数据库** | SQLAlchemy + SQLite | Storybook / StorybookPage / Task / CharacterReference |
-| **外部服务** | MinerU / Qwen / Gemini / WebSearch / Nano Banana Pro | PDF 解析、内容分析、联网搜索、图像生成 |
+| **外部服务** | MinerU / AICodeWith 文本与图片接口 / WebSearch | PDF 解析、内容分析、图像生成、联网搜索（原案例中的独立服务） |
 
 ---
 

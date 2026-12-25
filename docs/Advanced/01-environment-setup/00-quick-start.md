@@ -10,7 +10,7 @@ chapter: "第一章"
 >
 > - 完成 Git、Node.js 和 Claude Code 的安装
 > - 配置 pnpm 包管理器和国内镜像源，加速下载
-> - 配置 GLM 模型，开始 AI 编程
+> - 配置 AICodeWith 模型，开始 AI 编程
 
 本节提供最简单直接的安装方式，让你快速开始 AI 编程。
 
@@ -192,51 +192,32 @@ claude
 
 ---
 
-## 配置 GLM 模型 {#config-glm}
+## 配置 AICodeWith 模型 {#config-glm}
 
-Claude Code 默认使用 Claude 官方模型，但你可以配置国内模型（如 GLM），更便宜且访问快。
+Claude Code 安装完成以后，通过 AICodeWith 接入模型即可开始编程。
 
-**步骤 1：获取 API Key**
+**步骤 1：创建 API Key**
 
-访问 [智谱开放平台](https://open.bigmodel.cn/)，点击右上角的「注册/登录」按钮，按照提示完成账号注册流程。登录后，在个人中心页面，点击 [API Keys](https://bigmodel.cn/usercenter/proj-mgmt/apikeys)，创建一个新的 API Key。
+访问 [AICodeWith 控制台](https://aicodewith.ai/zh/dashboard/api-keys)，注册或登录后创建 API Key，复制保存自己的密钥。不要将密钥发给他人或提交到 Git。
 
-![image-20260203181347764](/images/Advanced/image-20260203181347764.png)
+![AICodeWith 控制台：创建 API Key](/images/AICodeWith/step3-create-key.webp)
 
-![image-20260203181406471](/images/Advanced/image-20260203181406471.png)
+**步骤 2：配置 Claude Code**
 
-**步骤 2：一键安装小助手-自动配置**
+如果已经安装 CC Switch，打开 Claude Code 标签 → 添加供应商 → 搜索 AICodeWith → 填写自己的 Key → 添加并启用。没有安装 CC Switch 的同学可按 [Claude Code 接入 AICodeWith](https://docs.aicodewith.ai/zh/docs/claude-code-cli) 手动配置；覆盖原有配置之前请备份。
 
-在终端/PowerShell 中执行：
-
-```bash
-npx @z_ai/coding-helper
-```
-
-![Description](/images/Advanced/1764741445765coding-tool-helper.gifattname=coding-tool-helper.gif)
-
-输入获取到的 API Key，工具会自动完成所有配置。
+![在 CC Switch 搜索 AICodeWith](/images/AICodeWith/step2-search-aicodewith.webp)
+![Claude Code：填写 API Key](/images/AICodeWith/step4-paste-key.webp)
 
 **步骤 3：验证配置**
 
-```bash
-claude
-```
+重开终端输入 `claude`，发送一句测试消息；再查看 AICodeWith 控制台的使用记录确认实际调用。Claude Code 的请求地址是 `https://api.aicodewith.ai`，不要额外拼接 `/v1`。
 
-现在 Claude Code 会使用 GLM 模型回答你的问题。
+完整图文：[CC Switch 接入 AICodeWith](https://docs.aicodewith.ai/zh/docs/cc-switch)。
 
-::: tip 官方文档
 
-更多配置详情可参考 [GLM 官方文档 - Claude Code 配置指南](https://docs.bigmodel.cn/cn/coding-plan/tool/claude)。
+**模型推荐：** Claude Sonnet 5.5（常规开发、排错），Codex 中的 GPT-6.2 Sol（多步骤编码）。仅供参考，实际可用模型与价格见 [AICodeWith 模型列表](https://aicodewith.ai/zh/models)，配置不清楚可咨询 AICodeWith 客服。
 
-:::
-
-::: tip 需要管理多个模型供应商？
-
-如果你需要频繁切换不同的 AI 模型供应商（如 GLM、DeepSeek、OpenAI 等），可以使用 [cc-switch](https://github.com/farion1231/cc-switch)——一个支持 Claude Code、Codex 和 Gemini CLI 的桌面 GUI 配置管理工具，可一键切换 API 配置、统一管理 MCP 服务器和 Skills，并支持速度测试和系统托盘快速切换。
-
-![主界面](/images/Advanced/main-zh.png)
-
-:::
 
 ---
 
@@ -283,11 +264,9 @@ nvm list             # 查看已安装版本
 
 把错误信息复制给 AI，它会帮你解决。
 
-### Q: 必须用 GLM 吗？
+### Q: 必须使用某个固定模型吗？
 
-不是。Claude Code 默认使用 Claude 官方模型，但国内访问需要中转。GLM 是性价比很高的替代方案，你也可以配置其他国内模型，如 Minimax 、 豆包、 千问等。
-
-
+不必。AICodeWith 支持多种模型，按当前工具协议、任务和预算从 [模型列表](https://aicodewith.ai/zh/models) 中选择。
 
 ### Q: 单独安装过 Node.js，还可以安装 nvm 吗？
 

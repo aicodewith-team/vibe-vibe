@@ -253,29 +253,52 @@ npm install -g @anthropic-ai/claude-code
 
 ### 1.4、模型获取
 
+Happy Coder 是远程控制工具，模型请求仍由电脑上运行的 Claude Code、Codex 等客户端发出。可以先通过 AICodeWith 完成模型接入，再继续后面的 Happy Coder 安装与配对。
+
+#### AICodeWith 模型配置
+
+1. 登录 [AICodeWith](https://aicodewith.ai/zh)，在 [API Key 管理](https://aicodewith.ai/zh/dashboard/api-keys) 创建密钥，确认额度和允许使用的模型。
+2. 在运行 Happy Coder 的同一台电脑（或云电脑）上，根据你安装的客户端选择接入教程。已有配置建议先备份。
+
+   | 终端工具 | 配置教程 | 本地验证 |
+   |---|---|---|
+   | Claude Code | [Claude Code 接入 AICodeWith](https://docs.aicodewith.ai/zh/docs/claude-code-cli) / [CC Switch 配置](https://docs.aicodewith.ai/zh/docs/cc-switch) | 终端输入 `claude` |
+   | Codex | [Codex 接入 AICodeWith](https://docs.aicodewith.ai/zh/docs/codex-cli) | 终端输入 `codex` |
+   | Gemini CLI | [Gemini CLI 接入 AICodeWith](https://docs.aicodewith.ai/zh/docs/gemini-cli) | 终端输入 `gemini` |
+
+3. 在对应终端发出一条简单请求，正常回复后到 [AICodeWith 使用记录](https://aicodewith.ai/zh/dashboard/usage-records) 核对模型和请求时间。再按下文启动 `happy claude` 或 `happy codex`，并核对一次使用记录，确保远程会话使用了期望的模型。
+
+::: tip 注意
+Happy 的认证、二维码配对和模型服务的 API Key 是两件事。不需要把 AICodeWith 密钥粘贴到 Happy 的配对页面或手机聊天窗口。Happy 版本可能影响自定义供应商的兼容性；最新版已将旧 `happy gemini` 标记为弃用，Gemini CLI 独立配置不代表一定能通过 Happy 远程使用，请按 [Happy 官方 CLI 说明](https://github.com/slopus/happy/tree/main/packages/happy-cli) 验证所用版本。
+:::
+
+**模型推荐：** Claude Sonnet 5.5（代码理解、日常修改），GPT-6.3 Astra（复杂编程与调试）。仅供参考；以对应客户端实际支持的模型和 [AICodeWith 模型列表](https://aicodewith.ai/zh/models) 为准。不懂配置可咨询 [AICodeWith 客服](https://aicodewith.ai/zh/contact)。
+
+下方列出常见模型家族；具体型号和供应情况以实时模型列表为准。
+
 国内模型用到最多的几大模型服务商
 
 | 模型名称             | 所属公司     | 主要特点和应用                                               | 获取地址                                                     |
 | :------------------- | :----------- | :----------------------------------------------------------- | :----------------------------------------------------------- |
-| **DeepSeek**         | **深度求索** | **性价比之王**：中国最强开源力量。DeepSeek-V3.2/R1 系列在数学逻辑和代码能力上惊艳全球，推理成本极低 | [DeepSeek](https://platform.deepseek.com)                    |
-| **GLM（智谱清言）**  | **智谱 AI**  | **学术背景/强推理**：源自清华。GLM-5 系列在复杂推理和智能体 Agent 调度上表现出色，是国内开源社区的核心 | [智普 AI](https://bigmodel.cn/glm-coding)                    |
+| **DeepSeek**         | **深度求索** | **性价比之王**：中国最强开源力量。DeepSeek-V3.2/R1 系列在数学逻辑和代码能力上惊艳全球，推理成本极低 | [AICodeWith 模型列表](https://aicodewith.ai/zh/models)                    |
+| **GLM（智谱清言）**  | **智谱 AI**  | **学术背景/强推理**：源自清华。GLM-5 系列在复杂推理和智能体 Agent 调度上表现出色，是国内开源社区的核心 | [AICodeWith 模型列表](https://aicodewith.ai/zh/models)                    |
 | **Qwen（通义千问）** | **阿里巴巴** | **全能型/商业生态**：支持超长上下文，在中文榜单和代码榜单常年领先，与阿里云深度绑定。 | [Qwen](https://bailian.console.aliyun.com/)                  |
-| **Kimi**             | **月之暗面** | **长文本专家**：国内率先攻克“长上下文”瓶颈。最新 Kimi 2.5 具备原生多模态架构，支持视觉理解与编程、智能体集群高效协作、办公自动化全流程处理。并且开源 | [Kimi](https://www.kimi.com/membership/pricing)              |
-| **MiniMax**          | **稀宇极智** | **情感交互/全模态**：旗下海螺 AI 在语音生成和视频生成（Hailuo 2.0）上处于国际领先水平，AI 社交属性强。 | [MiniMax](https://platform.minimaxi.com/docs/coding-plan/intro) |
+| **Kimi**             | **月之暗面** | **长文本专家**：国内率先攻克“长上下文”瓶颈。最新 Kimi 2.5 具备原生多模态架构，支持视觉理解与编程、智能体集群高效协作、办公自动化全流程处理。并且开源 | [AICodeWith 模型列表](https://aicodewith.ai/zh/models)              |
+| **MiniMax**          | **稀宇极智** | **情感交互/全模态**：旗下海螺 AI 在语音生成和视频生成（Hailuo 2.0）上处于国际领先水平，AI 社交属性强。 | [AICodeWith 模型列表](https://aicodewith.ai/zh/models) |
 
 国际模型用到最多的几大模型服务商
 
 | 模型名称   | 所属公司      | 主要特点和应用                                               | 获取地址       |
 | :--------- | :------------ | :----------------------------------------------------------- | :------------- |
-| **Claude** | **Anthropic** | **人文与逻辑平衡**：以“宪法 AI”著称，安全性高。Claude 4.x 在创意写作、长文档分析和复杂编程（Claude Code）方面表现卓越 | 国内建议中转站 |
-| **Gemini** | Google        | **原生多模态**：在搜索集成、长上下文（200 万+ tokens）和视频理解上极具优势。Gemini 3 号称 全栈文档与遗留代码专家 | 国内建议中转站 |
-| **GPT**    | OpenAI        | **行业风向标**：融合了 o 系列的逻辑推理与 GPT 系列的快速响应。GPT-5 具备极强的多模态理解力及自主 Agent 执行力。<br />利用内置的 **o1 强化推理架构**，它在处理极高难度的算法优化、加密协议实现及需要反复推演的逻辑死结时，展现出超越常人的稳定性。 | 国内建议中转站 |
+| **Claude** | **Anthropic** | **人文与逻辑平衡**：以“宪法 AI”著称，安全性高。Claude 4.x 在创意写作、长文档分析和复杂编程（Claude Code）方面表现卓越 | [AICodeWith Claude Code 配置](https://docs.aicodewith.ai/zh/docs/claude-code-cli) |
+| **Gemini** | Google        | **原生多模态**：在搜索集成、长上下文（200 万+ tokens）和视频理解上极具优势。Gemini 3 号称 全栈文档与遗留代码专家 | [AICodeWith Gemini CLI 配置](https://docs.aicodewith.ai/zh/docs/gemini-cli) |
+| **GPT**    | OpenAI        | **行业风向标**：融合了 o 系列的逻辑推理与 GPT 系列的快速响应。GPT-5 具备极强的多模态理解力及自主 Agent 执行力。<br />利用内置的 **o1 强化推理架构**，它在处理极高难度的算法优化、加密协议实现及需要反复推演的逻辑死结时，展现出超越常人的稳定性。 | [AICodeWith Codex 配置](https://docs.aicodewith.ai/zh/docs/codex-cli) |
 
 ### 1.5、一定要购买模型的 API 服务吗
 
 - 注：Happy Coder 本身是免费开源的。不需要任何费用 ！
 
-- 但它调用的 Claude Code 、Gemini、CodeX 还是会消耗你原本在 模型厂商的 Token 额度 或 费用，所以必须购买模型服务才能使用
+- 它控制的终端仍会消耗所选模型服务的额度；如果使用 AICodeWith，实际模型请求按平台规则计费，不需要为 Happy Coder 再单独购买一份模型套餐。
 - Happy Coder 官方支持 Claude Code（默认）、Gemini、CodeX 这几个 CLI 终端
 - 如：常用的 Claude Code 中也可以接入国产模型（**GLM**、**Qwen**、**DeepSeek**、**Kimi**、**MiniMax** 等）
 
@@ -488,7 +511,7 @@ Happy Coder 常用的命令不多，梳理了 主要命令、实用命令、相�
 | **命令**        | **功能说明 **                                                |
 | --------------- | ------------------------------------------------------------ |
 | `happy auth`    | **管理身份验证**：用于登录、退出 或 管理 Happy Coder 自身的账户体系<br />如：`happy auth logout` 退出会话登录 |
-| `happy connect` | **云端密钥同步**：将 AI 厂商的 API 密钥安全存储在 Happy 云端，以便跨设备调用 |
+| `happy connect` | **连接服务账号**：按 Happy 的提示完成对应服务的认证。这里不是 AICodeWith API Key 的配置入口。 |
 | `happy notify`  | **发送推送通知**：手动向你连接的移动设备（手机/平板）发送推送消息 |
 | `happy daemon`  | **管理后台服务**：启动、停止或重启 Happy Coder 的守护进程（后台常驻服务） |
 | `happy doctor`  | **系统诊断与排错**：运行环境自检，检测配置错误并提供修复建议 |
@@ -503,6 +526,8 @@ Happy Coder 常用的命令不多，梳理了 主要命令、实用命令、相�
 | `happy connect status` | **查看连接状态**：显示目前所有 AI 厂商的认证连接情况。       |
 
 ### 4、Gemini 子命令速查表
+
+> 以下是原教程使用版本的命令示例；Happy 最新版本已将旧 Gemini CLI 模式标记为弃用，使用前请核对 [当前 CLI 说明](https://github.com/slopus/happy/tree/main/packages/happy-cli)。
 
 | **命令**                         | **功能说明 **                                                |
 | -------------------------------- | ------------------------------------------------------------ |
@@ -710,7 +735,7 @@ happy gemini
 
 ### 5、在云电脑上部署安装 Happy Coder 实现全面上云
 
-- 和本地一样安装安装配置好 Claude Code 工具 与 对应的模型，保证与本地一样可以正常使用
+- 和本地一样安装 Claude Code；如使用 AICodeWith，按照上面的 [AICodeWith 模型配置](#aicodewith-模型配置) 在云电脑完成接入，先在云电脑终端验证，再启动 Happy Coder。
 - 在云电脑上安装 Happy Coder，具体步骤与本地一样
 
 ![image-20260205194841161](../public/images/Advanced/happy-coder/image-20260205194841161.png)

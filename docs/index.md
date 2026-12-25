@@ -1,14 +1,16 @@
 ---
 layout: home
-title: Vibe Vibe
+title: AICodeWith Vibe
 titleTemplate: false
+description: 从零基础入门到全栈实战，用 AI 把想法变成作品。
+image: /images/AICodeWith/vibe-cover.png
 hero:
-  name: "Vibe Vibe"
+  name: "AICodeWith Vibe"
   text: "人人都能 AI 创造"
   tagline: "不止写代码，更能把想法变成作品\n从首个原型到正式上线，放大你的天才创意"
   image:
-    src: /logo.png
-    alt: Vibe Coding
+    src: /images/AICodeWith/vibe-hero.webp
+    alt: AICodeWith Vibe 开源 AI 编程教程主视觉
   actions:
     - theme: brand
       text: 零基础入门
@@ -40,73 +42,14 @@ features:
 
 <script setup>
 import { onMounted } from 'vue'
-
-function resolveLocaleEntry() {
-  if (typeof navigator === 'undefined') return '/zh/'
-
-  const languages = Array.isArray(navigator.languages) && navigator.languages.length > 0
-    ? navigator.languages
-    : [navigator.language]
-
-  return languages.some((language) => language?.toLowerCase().startsWith('zh'))
-    ? '/zh/'
-    : '/en/'
-}
+import { withBase } from 'vitepress'
 
 onMounted(() => {
-  if (typeof window !== 'undefined' && window.location.pathname === '/') {
-    window.location.replace(resolveLocaleEntry())
+  if (typeof window !== 'undefined' && window.location.pathname === withBase('/')) {
+    window.location.replace(withBase('/zh/') + window.location.search + window.location.hash)
   }
 })
 </script>
-
-<style>
-/* 按钮颜色配置 - 针对每个 action 包裹层单独配置 */
-/* 第1个按钮：零基础入门 - 绿色 */
-.VPHero .actions > .action:nth-child(1) .VPButton {
-  background-color: #15A051 !important;
-  border-color: #15A051 !important;
-}
-.VPHero .actions > .action:nth-child(1) .VPButton:hover {
-  background-color: #4F5B53 !important;
-  border-color: #4F5B53 !important;
-}
-
-/* 第2个按钮：有基础进阶 */
-.VPHero .actions > .action:nth-child(2) .VPButton {
-  background-color: #45523E !important;
-  border-color: #45523E !important;
-  color: white !important;
-}
-.VPHero .actions > .action:nth-child(2) .VPButton:hover {
-  background-color: #45523E !important;
-  border-color: #45523E !important;
-}
-
-/* 第3个按钮：动手做项目 - 灰色 */
-.VPHero .actions > .action:nth-child(3) .VPButton {
-  background-color: #6B7280 !important;
-  border-color: #6B7280 !important;
-  color: white !important;
-}
-.VPHero .actions > .action:nth-child(3) .VPButton:hover {
-  background-color: #9CA3AF !important;
-  border-color: #9CA3AF !important;
-}
-
-/* 第4个按钮：优质好文章 - 灰色 */
-.VPHero .actions > .action:nth-child(4) .VPButton {
-  background-color: #6B7280 !important;
-  border-color: #6B7280 !important;
-  color: white !important;
-}
-.VPHero .actions > .action:nth-child(4) .VPButton:hover {
-  background-color: #9CA3AF !important;
-  border-color: #9CA3AF !important;
-}
-</style>
-
-> Vibe Vibe 会优先根据你的浏览器语言自动进入中文或英文版本；如果搜索引擎或访客先落在根首页，也可以先从这里了解项目全貌。
 
 ## 学习路径
 
@@ -155,26 +98,16 @@ onMounted(() => {
 
 </div>
 
+<AcwHomePanel kind="guide" />
+
 ## 项目状态
 
-::: warning 内部预览版本
-- 当前版本为**内部预览版**，不代表最终品质
-- 章节内容正在持续优化完善中
-- 如发现问题欢迎通过 [GitHub Issues](https://github.com/datawhalechina/vibe-vibe/issues) 反馈
+::: warning 课程持续完善
+部分章节仍在持续完善中。模型接入或配置遇到问题，可查看 [AICodeWith 接入教程](https://docs.aicodewith.ai/zh/docs/quickstart) 或 [联系 AICodeWith 客服](https://aicodewith.ai/zh/contact)。
 :::
 
-::: tip 🎯 Claude Code 全特性速览
-想全面了解 Claude Code 有哪些能力？访问 **[cclog.vibevibe.cn](https://cclog.vibevibe.cn)** 查看从 v0.2 到 v2.1 的完整功能梳理，涵盖 220+ 个版本、1000+ 项更新，包括 AI 模型、多 Agent 协作、MCP 生态、终端体验、安全沙箱等所有核心能力。
-:::
-
-::: tip 在线 IDE + Skills
-我们推出**在线开发环境**，无需本地配置环境，打开浏览器即可开始学习：
-
-- **云端 IDE** —— 内置完整的 Node.js 24、Python、Docker 等开发环境
-- **50+ AI Skills** —— 预装丰富的 AI 辅助技能包，覆盖开发全流程
-- **开箱即用** —— 无需安装任何软件，登录即可开始编程实践
-
-让学习门槛降到最低！
+::: tip 浏览器里的开发环境
+如果暂时不方便安装本地环境，可参阅 [云开发环境教程](/Advanced/web-ide.html)。云开发环境由对应工具服务商提供。
 :::
 
 ## 什么是 Vibe Coding？
@@ -183,7 +116,7 @@ onMounted(() => {
 >
 > — Andrej Karpathy, 2025
 
-**Vibe Coding** 是 2025 年提出的最有代表性的 AI 原生构建方式之一，也是 Collins 词典年度词汇。在 Vibe Vibe 里，我们把它放在一个更大的定位里理解：**AI 创造**。
+**Vibe Coding** 是 2025 年提出的最有代表性的 AI 原生构建方式之一，也是 Collins 词典年度词汇。在 AICodeWith Vibe 里，我们把它放在一个更大的定位里理解：**AI 创造**。
 
 - **用自然语言描述目标与需求**，而不是所有步骤都亲手完成
 - **让 AI 参与实现、组织和迭代**，你负责验收、判断和调整
@@ -216,8 +149,8 @@ onMounted(() => {
 | 创业者 / 独立开发者 | 两者皆可 | 快速搭建 MVP，独立完成产品 |
 | 想提升效率的开发者 | 基础篇 + 进阶篇 | 系统学习 AI 辅助开发工作流 |
 
-了解更多项目信息，请前往 [GitHub 仓库](https://github.com/datawhalechina/vibe-vibe)。
-
 需要私有化部署？查看 [部署指南](/deployment/) →
 
-[![vibe-vibe stats](https://mv.datawhale.cc/badges/vibe-vibe.png)](https://mv.datawhale.cc/repo-badge?repo=vibe-vibe)
+模型配置过程中遇到问题？[联系 AICodeWith 客服](https://aicodewith.ai/zh/contact) →
+
+<AcwHomePanel kind="source" />
