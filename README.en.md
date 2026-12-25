@@ -7,7 +7,7 @@
   <a href="https://vibe.aicodewith.ai/zh/"><img src="./docs/public/images/AICodeWith/vibe-readme-title.svg" width="454" alt="AICodeWith Vibe"/></a>
 </p>
 
-<p align="center">(⚠️ Alpha Preview)</p>
+<p align="center"></p>
 
 # AICodeWith Vibe — AI Creation for Everyone
 
