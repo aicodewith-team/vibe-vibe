@@ -4,10 +4,8 @@
 </p>
 
 <p align="center">
-  <img src="./docs/public/images/AICodeWith/vibe-hero.webp" width="100" alt="AICodeWith Vibe 开源 AI 编程教程主视觉"/>
+  <img src="./docs/public/images/AICodeWith/vibe-readme-title.svg" width="454" alt="AICodeWith Vibe"/>
 </p>
-
-<h1 align="center">AICodeWith Vibe </h1>
 
 # AICodeWith Vibe —— 人人都能学会的 AI 编程（Vibe Coding）指南
 > **面向零编程基础学习者的 AI 辅助编程系统化教程，从「我有一个想法」到「我做出了一个产品」，让人人都能成为 Builder。**
