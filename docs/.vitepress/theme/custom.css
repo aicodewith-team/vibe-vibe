@@ -1052,26 +1052,20 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 
-/* AICodeWith Vibe：首页背景与导航色
- * 仅首页拥有 .VPContent.is-home；SPA 切到课程时此选择器立即失配，
- * 不改变全站原暖色主题与课程正文的语义警告色。
+/* AICodeWith Vibe：首页品牌色
+ * 背景和导航、搜索的基底直接继承全站原暖米色/深色主题，
+ * 不另设首页画布；仅首页保留蓝色文字、链接、按钮与品牌强调色。
+ * SPA 切到课程时此选择器立即失配，课程正文主题不受影响。
  */
 html[lang="zh-CN"]:has(.VPContent.is-home) {
-  /* 带一点蓝灰的柔白底，保留卡片层次，避免大片纯白或高饱和蓝。 */
-  --background: #f6f8fc;
   --foreground: #25364d;
-  --card: #fcfdff;
   --card-foreground: #25364d;
   --primary: #2244db;
   --primary-foreground: #fff;
-  --secondary: #eef2f8;
   --secondary-foreground: #33476e;
-  --muted: #edf2f8;
   --muted-foreground: #536780;
-  --accent: #e7eefb;
   --accent-foreground: #25364d;
   --border: #dce5f2;
-  --input: #edf2f8;
   --ring: #7893e6;
 
   --vp-c-bg: var(--background);
@@ -1103,13 +1097,8 @@ html[lang="zh-CN"]:has(.VPContent.is-home) {
   --vp-c-indigo-3: var(--vp-c-brand-3);
   --vp-c-indigo-soft: var(--vp-c-brand-soft);
 
-  --vp-nav-bg-color: rgba(246, 248, 252, .94);
-  --vp-nav-screen-bg-color: var(--background);
-  --vp-local-nav-bg-color: rgba(246, 248, 252, .96);
   --vp-input-bg-color: var(--input);
   --vp-input-border-color: var(--border);
-  --vp-input-switch-bg-color: rgba(51, 71, 110, .15);
-  --vp-backdrop-bg-color: rgba(20, 32, 54, .38);
   --vp-local-search-bg: var(--card);
   --vp-local-search-result-bg: var(--card);
   --vp-local-search-result-border: var(--border);
@@ -1135,26 +1124,18 @@ html[lang="zh-CN"]:has(.VPContent.is-home) {
   --vp-code-copy-code-bg: var(--card);
   --vp-code-copy-code-hover-bg: var(--background);
 
-  --scrollbar-thumb: rgba(65, 87, 130, .24);
-  --scrollbar-thumb-hover: rgba(65, 87, 130, .42);
   background-color: var(--background);
 }
 
 html.dark[lang="zh-CN"]:has(.VPContent.is-home) {
-  --background: #1a2230;
   --foreground: #e7edf8;
-  --card: #252e40;
   --card-foreground: #e7edf8;
   --primary: #3857de;
   --primary-foreground: #fff;
-  --secondary: #202b3d;
   --secondary-foreground: #d9e3f4;
-  --muted: #253044;
   --muted-foreground: #afbdd1;
-  --accent: #2b3a56;
   --accent-foreground: #e7edf8;
   --border: #35435b;
-  --input: #202b3d;
   --ring: #91aaff;
 
   --vp-c-text-3: #a6b3ca;
@@ -1171,11 +1152,6 @@ html.dark[lang="zh-CN"]:has(.VPContent.is-home) {
   --vp-c-brand-2: #c1d0ff;
   --vp-c-brand-3: #3857de;
   --vp-c-brand-soft: rgba(125, 157, 255, .13);
-  --vp-nav-bg-color: rgba(26, 34, 48, .94);
-  --vp-nav-screen-bg-color: var(--background);
-  --vp-local-nav-bg-color: rgba(26, 34, 48, .96);
-  --vp-input-switch-bg-color: rgba(167, 187, 222, .18);
-  --vp-backdrop-bg-color: rgba(7, 12, 24, .62);
   --vp-button-brand-hover-bg: #304ac6;
   --vp-button-brand-active-bg: #2a43b4;
   --vp-button-alt-active-bg: #364661;
@@ -1183,8 +1159,6 @@ html.dark[lang="zh-CN"]:has(.VPContent.is-home) {
   --vp-code-link-color: #a4baff;
   --vp-code-link-hover-color: #c1d0ff;
   --vp-code-bg: rgba(143, 171, 255, .1);
-  --scrollbar-thumb: rgba(147, 168, 208, .28);
-  --scrollbar-thumb-hover: rgba(147, 168, 208, .44);
 }
 
 /* AICodeWith Vibe：首页下半部品牌色
