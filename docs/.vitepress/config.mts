@@ -6,6 +6,7 @@ import taskLists from 'markdown-it-task-lists'
 import { VitePWA } from 'vite-plugin-pwa'
 import { readFile, stat, writeFile } from 'fs/promises'
 import { isAbsolute as isAbsolutePath, join as joinPath, relative as relativePath } from 'path'
+import { fileURLToPath } from 'node:url'
 
 // 导入模块化工具
 import {
@@ -132,14 +133,6 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
           {
             text: '实践案例篇',
             link: '/Practice/'
-          },
-          {
-            text: 'AICodeWith',
-            items: [
-              { text: '模型平台', link: 'https://aicodewith.ai/zh' },
-              { text: '工具配置教程', link: 'https://docs.aicodewith.ai/zh/docs/quickstart' },
-              { text: '模型与价格', link: 'https://aicodewith.ai/zh/models' }
-            ]
           },
         ],
         docFooter: {
@@ -686,6 +679,15 @@ Allow: /security.txt
   },
 
   vite: {
+    resolve: {
+      alias: [
+        {
+          // Replace only the brand-title component: keep Vue's native navbar and mobile menu.
+          find: /^.*\/VPNavBarTitle\.vue$/,
+          replacement: fileURLToPath(new URL('./theme/components/AcwNavBarTitle.vue', import.meta.url))
+        }
+      ]
+    },
     plugins: [
       
       VitePWA({
