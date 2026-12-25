@@ -1,10 +1,29 @@
 ---
 layout: home
-acwVibeLanding: true
 title: AICodeWith Vibe
 titleTemplate: false
-description: 说出你的想法，做出第一个作品。从零基础入门到全栈实战，用 AI 把想法变成作品。
+description: 从零基础入门到全栈实战，用 AI 把想法变成作品。
 image: /images/AICodeWith/vibe-cover.png
+hero:
+  name: "AICodeWith Vibe"
+  text: "人人都能 AI 创造"
+  tagline: "不止写代码，更能把想法变成作品\n从首个原型到正式上线，放大你的天才创意"
+  image:
+    src: /images/AICodeWith/vibe-hero.webp
+    alt: AICodeWith Vibe 开源 AI 编程教程主视觉
+  actions:
+    - theme: brand
+      text: 零基础入门
+      link: /Basic/
+    - theme: alt
+      text: 有基础进阶
+      link: /Advanced/
+    - theme: alt
+      text: 动手做项目
+      link: /Practice/
+    - theme: alt
+      text: 优质好文章
+      link: /Articles/
 
 features:
   - title: 零基础友好

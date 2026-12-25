@@ -112,11 +112,51 @@
   --vp-home-hero-image-filter: blur(48px);
 }
 
+/* 中文首页沿用 VitePress 原生 hero / actions / features 布局，仅更新品牌视觉。 */
 html[lang="zh-CN"] .VPContent.is-home {
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #15a051 30%, #2eb3df 100%);
-  --vp-home-hero-image-background-image: linear-gradient(-45deg, #15a051 50%, #2eb3df 50%);
+  --vp-home-hero-name-background: linear-gradient(120deg, #173cd8 25%, #608dff 100%);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(42, 75, 235, .28) 30%, rgba(116, 164, 252, .38) 100%);
   --vp-home-hero-image-filter: blur(44px);
+}
+
+html.dark[lang="zh-CN"] .VPContent.is-home {
+  --vp-home-hero-name-background: linear-gradient(120deg, #a9bdff 25%, #6f9bff 100%);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(42, 75, 235, .25) 30%, rgba(116, 164, 252, .22) 100%);
+}
+
+/* 四个入口保持原生 pill 尺寸与排列，首个突出品牌蓝。 */
+html[lang="zh-CN"] .VPContent.is-home .VPHero .actions > .action .VPButton {
+  color: #fff;
+}
+html[lang="zh-CN"] .VPContent.is-home .VPHero .actions > .action:nth-child(1) .VPButton {
+  background-color: #2244db;
+  border-color: #2244db;
+}
+html[lang="zh-CN"] .VPContent.is-home .VPHero .actions > .action:nth-child(1) .VPButton:hover {
+  background-color: #1837b4;
+  border-color: #1837b4;
+}
+html[lang="zh-CN"] .VPContent.is-home .VPHero .actions > .action:nth-child(2) .VPButton {
+  background-color: #33476e;
+  border-color: #33476e;
+}
+html[lang="zh-CN"] .VPContent.is-home .VPHero .actions > .action:nth-child(2) .VPButton:hover {
+  background-color: #263a5e;
+  border-color: #263a5e;
+}
+html[lang="zh-CN"] .VPContent.is-home .VPHero .actions > .action:nth-child(n+3) .VPButton {
+  background-color: #626c7a;
+  border-color: #626c7a;
+}
+html[lang="zh-CN"] .VPContent.is-home .VPHero .actions > .action:nth-child(n+3) .VPButton:hover {
+  background-color: #4a5463;
+  border-color: #4a5463;
+}
+
+/* 保留旧学习路径内容；小屏幕不因原卡片内联 min-width 溢出。 */
+html[lang="zh-CN"] .VPContent.is-home .paths-container > div {
+  min-width: min(300px, 100%) !important;
 }
 
 html[lang="en-US"] .VPContent.is-home {
