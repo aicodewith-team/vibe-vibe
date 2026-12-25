@@ -1050,3 +1050,202 @@ html::-webkit-scrollbar-thumb:hover {
   margin-top: 0.5em;
   padding-left: 1.5em;
 }
+
+
+/* AICodeWith Vibe：首页下半部品牌色
+ * 借鉴 Magic UI Bento Grid / Magic Card 的薄边框和柔和层次，
+ * 保持原生 VitePress 布局、不增加依赖或持续动画。只作用于中文首页内容。
+ */
+html[lang="zh-CN"] .VPContent.is-home .VPHome > :is(.VPFeatures, .vp-doc) {
+  --acw-home-surface: #fcfdff;
+  --acw-home-surface-soft: #f0f4fb;
+  --acw-home-rule: #dce5f2;
+  --acw-home-border: #d6e0f0;
+  --acw-home-border-emphasis: #b6c7ec;
+  --acw-home-title: #22344e;
+  --acw-home-copy: #52647d;
+  --acw-home-muted: #596a82;
+  --acw-home-link: #2448c6;
+  --acw-home-link-hover: #1735a5;
+  --acw-home-primary: #2244db;
+  --acw-home-primary-hover: #1734b5;
+  --acw-home-secondary: #33476e;
+  --acw-home-secondary-hover: #263a5e;
+  --acw-home-focus: #4168e8;
+  --acw-home-feature-fill: linear-gradient(160deg, #fcfdff 0%, #f0f4fb 100%);
+  --acw-home-path-basic: linear-gradient(145deg, #f8fbff 0%, #eaf1ff 100%);
+  --acw-home-path-advanced: linear-gradient(145deg, #fcfdff 0%, #edf2f8 100%);
+  --acw-home-guide-fill: linear-gradient(155deg, #f9fbff 0%, #edf3ff 100%);
+  --acw-home-shadow: 0 1px 3px rgba(37, 61, 110, .045), 0 7px 22px rgba(37, 70, 145, .025);
+  --acw-home-hover-shadow: 0 4px 15px rgba(35, 67, 178, .09);
+  --acw-home-warning-fill: #faf8f3;
+  --acw-home-warning-border: #e2d9c7;
+  --acw-home-warning-text: #635943;
+
+  /* 原有 Markdown 和 AcwHomePanel 的主题变量也采用同一套色值。 */
+  --vp-c-bg: var(--acw-home-surface);
+  --vp-c-bg-soft: var(--acw-home-surface-soft);
+  --vp-c-bg-alt: var(--acw-home-surface-soft);
+  --vp-c-divider: var(--acw-home-rule);
+  --vp-c-border: var(--acw-home-border);
+  --vp-c-text-1: var(--acw-home-title);
+  --vp-c-text-2: var(--acw-home-copy);
+  --vp-c-text-3: var(--acw-home-muted);
+  --vp-c-brand: var(--acw-home-link);
+  --vp-c-brand-1: var(--acw-home-link);
+  --vp-c-brand-2: var(--acw-home-link-hover);
+  --vp-c-brand-3: var(--acw-home-primary);
+  --vp-button-brand-text: #fff;
+}
+
+html.dark[lang="zh-CN"] .VPContent.is-home .VPHome > :is(.VPFeatures, .vp-doc) {
+  --acw-home-surface: #252e40;
+  --acw-home-surface-soft: #202a3b;
+  --acw-home-rule: #3b465b;
+  --acw-home-border: #3a4861;
+  --acw-home-border-emphasis: #52678d;
+  --acw-home-title: #edf3ff;
+  --acw-home-copy: #bdc9db;
+  --acw-home-muted: #aebcd1;
+  --acw-home-link: #a4baff;
+  --acw-home-link-hover: #c1d0ff;
+  --acw-home-primary: #3857de;
+  --acw-home-primary-hover: #304ac6;
+  --acw-home-secondary: #405574;
+  --acw-home-secondary-hover: #344967;
+  --acw-home-focus: #91aaff;
+  --acw-home-feature-fill: linear-gradient(160deg, #283347 0%, #222c3e 100%);
+  --acw-home-path-basic: linear-gradient(145deg, #2a3952 0%, #222f45 100%);
+  --acw-home-path-advanced: linear-gradient(145deg, #2b3547 0%, #242e40 100%);
+  --acw-home-guide-fill: linear-gradient(155deg, #28364d 0%, #202c41 100%);
+  --acw-home-shadow: 0 1px 3px rgba(0, 0, 0, .13);
+  --acw-home-hover-shadow: 0 5px 16px rgba(9, 18, 38, .3);
+  --acw-home-warning-fill: #302f2c;
+  --acw-home-warning-border: #5e5546;
+  --acw-home-warning-text: #ded0b8;
+}
+
+/* 六张特色卡是介绍内容而非按钮：保留静态、平整的 Bento 风格。 */
+html[lang="zh-CN"] .VPContent.is-home .VPFeatures .VPFeature {
+  background: var(--acw-home-feature-fill);
+  border-color: var(--acw-home-border);
+  box-shadow: var(--acw-home-shadow);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .VPFeatures .VPFeature .title {
+  color: var(--acw-home-title);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .VPFeatures .VPFeature .details {
+  color: var(--acw-home-copy);
+}
+
+/* 学习路径只覆盖原绿色内联配色，尺寸、间距、文字与链接不变。 */
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .paths-container > div {
+  border-color: var(--acw-home-border) !important;
+  box-shadow: var(--acw-home-shadow);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .paths-container > div:first-child {
+  background: var(--acw-home-path-basic) !important;
+  border-color: var(--acw-home-border-emphasis) !important;
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .paths-container > div:nth-child(2) {
+  background: var(--acw-home-path-advanced) !important;
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .paths-container a[href$="/Basic/"] {
+  background: var(--acw-home-primary) !important;
+  color: #fff !important;
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .paths-container a[href$="/Advanced/"] {
+  background: var(--acw-home-secondary) !important;
+  color: #fff !important;
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .paths-container a[href$="/Basic/"]:hover {
+  background: var(--acw-home-primary-hover) !important;
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .paths-container a[href$="/Advanced/"]:hover {
+  background: var(--acw-home-secondary-hover) !important;
+}
+
+/* Magic Card 的柔和高亮用于可点击的配置入口；不引入动态光效。 */
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .acw-home-guide {
+  background: var(--acw-home-guide-fill);
+  border-color: var(--acw-home-border-emphasis);
+  box-shadow: var(--acw-home-shadow);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .acw-home-guide .acw-card {
+  background: var(--acw-home-surface);
+  border-color: var(--acw-home-border);
+  box-shadow: var(--acw-home-shadow);
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .acw-home-guide .acw-card:hover {
+  border-color: var(--acw-home-focus);
+  box-shadow: var(--acw-home-hover-shadow);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .acw-home-guide :is(.acw-eyebrow, .acw-number, .acw-card-link) {
+  color: var(--acw-home-link);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .acw-home-guide .acw-primary {
+  background: var(--acw-home-primary);
+  color: #fff !important;
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .acw-home-guide .acw-primary:hover {
+  background: var(--acw-home-primary-hover);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc :is(.paths-container a, .acw-card, .acw-primary):focus-visible {
+  outline: 2px solid var(--acw-home-focus);
+  outline-offset: 3px;
+}
+
+/* 状态提示维持语义区别：进度提醒仅留低饱和暖色，工具提示用蓝灰。 */
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .custom-block.warning {
+  background: var(--acw-home-warning-fill);
+  border-color: var(--acw-home-warning-border);
+  color: var(--acw-home-warning-text);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .custom-block.tip {
+  background: var(--acw-home-surface-soft);
+  border-color: var(--acw-home-border-emphasis);
+  color: var(--acw-home-copy);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .custom-block.tip .custom-block-title {
+  color: var(--acw-home-title);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc blockquote {
+  border-left-color: var(--acw-home-border-emphasis);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc table th {
+  color: var(--acw-home-title);
+  background: var(--acw-home-surface-soft);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .acw-source-footer {
+  border-top-color: var(--acw-home-rule);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[lang="zh-CN"] .VPContent.is-home .vp-doc .acw-home-guide .acw-card {
+    transition: none;
+  }
+
+  html[lang="zh-CN"] .VPContent.is-home .vp-doc .acw-home-guide .acw-card:hover {
+    transform: none;
+  }
+}
