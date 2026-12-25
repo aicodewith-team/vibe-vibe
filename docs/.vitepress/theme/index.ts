@@ -3,6 +3,7 @@ import { onMounted, watch, nextTick, h, defineComponent, computed } from 'vue'
 import { useRoute, useData } from 'vitepress'
 import mediumZoom from 'medium-zoom'
 import AcwHomePanel from './components/AcwHomePanel.vue'
+import AcwVibeLanding from './components/AcwVibeLanding.vue'
 // Chapter 01: Environment Setup (flat naming: 01-0 for preface, 01-1 for main content)
 import InteractiveDemo from './components/01-0-InteractiveDemo.vue'
 import NodeVersionManager from './components/01-0-NodeVersionManager.vue'
@@ -152,7 +153,9 @@ const SiteLayout = defineComponent({
       h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, label)
 
     return () =>
-      h(DefaultTheme.Layout, null, {
+      frontmatter.value.acwVibeLanding === true
+        ? h(AcwVibeLanding)
+        : h(DefaultTheme.Layout, null, {
         'home-hero-info-after': () =>
           isHomeLayout.value
             ? h('p', { class: 'home-guide-text' }, '选择学习路径，开启你的 AI 创造之旅')

@@ -1,7 +1,7 @@
-/* VIBE VIBE — AICodeWith edition */
+/* AICodeWith Vibe */
 
 # SITE
-Website: https://vibe.aicodewith.ai/
+Website: https://vibe.aicodewith.ai/zh/
 Repository: https://github.com/aicodewith-team/vibe-vibe
 Language: Chinese (Simplified)
 Tech stack: VitePress + Vue 3

@@ -38,9 +38,9 @@ declare global {
   }
 }
 
-const SITE_TITLE = "VibeVibe"
-const SITE_TITLE_FRIENDLY = "Vibe Vibe"  // 用于显示的友好名称
-const SITE_DESCRIPTION = "Vibe Coding 全栈实战教程 - 从 Next.js 到 AI 辅助开发，用 Vibe Coding 的方式重塑你的编程工作流。涵盖零基础入门、全栈开发、数据库、部署运维等核心主题。"
+const SITE_TITLE = "AICodeWith Vibe"
+const SITE_TITLE_FRIENDLY = "AICodeWith Vibe"  // 用于显示的友好名称
+const SITE_DESCRIPTION = "AICodeWith Vibe：从零基础入门到全栈实战，用 AI 把想法变成作品。涵盖 AI 编程、项目实践、数据库与部署上线。"
 const SITE_URL_FALLBACK = 'https://vibe.aicodewith.ai'
 
 function normalizeSiteUrl(url: string): string {
@@ -189,9 +189,9 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
     ['meta', { name: 'weixin:description', content: SITE_DESCRIPTION }],
 
     // 图标
-    ['link', { rel: 'icon', href: '/logo.png', type: 'image/png' }],
-    ['link', { rel: 'shortcut icon', href: '/logo.png', type: 'image/png' }],
-    ['link', { rel: 'apple-touch-icon', href: '/logo.png' }],
+    ['link', { rel: 'icon', href: '/images/AICodeWith/vibe-favicon.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'shortcut icon', href: '/images/AICodeWith/vibe-mark-light.png', type: 'image/png' }],
+    ['link', { rel: 'apple-touch-icon', href: '/images/AICodeWith/vibe-mark-light.png' }],
 
     // RSS 和 Manifest
     ['link', { rel: 'alternate', type: 'application/rss+xml', title: SITE_TITLE, href: '/rss.xml' }],
@@ -202,7 +202,7 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
     ['link', { rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/` }],
 
     // 仅预加载本站关键资源。待配置本站自己的统计服务后再启用统计脚本。
-    ['link', { rel: 'preload', href: '/logo.png', as: 'image' }],
+    ['link', { rel: 'preload', href: '/images/AICodeWith/vibe-mark-light.png', as: 'image' }],
   ],
 
   ...(SITE_URL ? { sitemap: { hostname: SITE_URL } } : {}),
@@ -210,7 +210,7 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
   transformHead: ({ pageData }): HeadConfig[] | void => {
     if (!SITE_URL) return;
 
-    const url = `${SITE_URL}${urlPathForPage(pageData.relativePath)}`;
+    const url = `${SITE_URL}${pageData.relativePath === 'index.md' ? '/zh/' : urlPathForPage(pageData.relativePath)}`;
     const frontmatter = pageData.frontmatter;
     const frontmatterTitle = typeof frontmatter?.title === 'string' ? frontmatter.title : undefined;
     const frontmatterDescription =
@@ -221,7 +221,8 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
     const frontmatterImage = typeof frontmatter?.image === 'string' ? frontmatter.image : undefined;
     const image = frontmatterImage
       ? (/^https?:\/\//i.test(frontmatterImage) ? frontmatterImage : `${SITE_URL}${frontmatterImage.startsWith('/') ? '' : '/'}${frontmatterImage}`)
-      : `${SITE_URL}/logo.png`;
+      : `${SITE_URL}/images/AICodeWith/vibe-cover.png`;
+    const isVibeCover = !frontmatterImage || frontmatterImage === '/images/AICodeWith/vibe-cover.png';
 
     const urlPath = urlPathForPage(pageData.relativePath);
     const breadcrumbList = buildBreadcrumbList(urlPath, url);
@@ -274,7 +275,7 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
           url: 'https://aicodewith.ai',
           logo: {
             '@type': 'ImageObject',
-            url: `${SITE_URL}/logo.png`,
+            url: `${SITE_URL}/images/AICodeWith/vibe-mark-light.png`,
             width: 512,
             height: 512
           },
@@ -301,7 +302,7 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
         url: SITE_URL,
         logo: {
           '@type': 'ImageObject',
-          url: `${SITE_URL}/logo.png`
+          url: `${SITE_URL}/images/AICodeWith/vibe-mark-light.png`
         },
         description: 'AICodeWith 模型接入与 AI 学习实践平台',
         sameAs: [
@@ -347,7 +348,7 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
           name: 'AICodeWith',
           logo: {
             '@type': 'ImageObject',
-            url: `${SITE_URL}/logo.png`
+            url: `${SITE_URL}/images/AICodeWith/vibe-mark-light.png`
           }
         },
         mainEntityOfPage: {
@@ -385,8 +386,10 @@ export default withMermaid(defineConfigWithTheme<DefaultTheme.Config>({
       ['meta', { property: 'og:title', content: title }],
       ['meta', { property: 'og:description', content: description }],
       ['meta', { property: 'og:image', content: image }],
-      ['meta', { property: 'og:image:width', content: '1200' }],
-      ['meta', { property: 'og:image:height', content: '630' }],
+      ...(isVibeCover ? [
+        ['meta', { property: 'og:image:width', content: '1280' }],
+        ['meta', { property: 'og:image:height', content: '640' }]
+      ] : []),
       ['meta', { property: 'og:image:alt', content: title }],
       ...(isArticle ? [
         ['meta', { property: 'og:type', content: 'article' }],
@@ -633,7 +636,7 @@ Allow: /security.txt
           `<webMaster>${channelWebMaster}</webMaster>`,
           `<category>${channelCategory}</category>`,
           `<docs>https://www.rssboard.org/rss-specification</docs>`,
-          `<generator>VibeVibe RSS Generator</generator>`,
+          `<generator>AICodeWith Vibe RSS Generator</generator>`,
           `<ttl>60</ttl>`,  // 缓存时间（分钟）
           rssItemsXml,
           '</channel>',
@@ -689,7 +692,7 @@ Allow: /security.txt
         registerType: 'autoUpdate',
         injectRegister: 'auto',
         manifestFilename: 'manifest.webmanifest',
-        includeAssets: ['logo.png', 'logo.svg'],
+        includeAssets: ['images/AICodeWith/vibe-mark-light.png', 'images/AICodeWith/vibe-favicon.svg'],
         devOptions: {
           enabled: false
         },
@@ -703,17 +706,17 @@ Allow: /security.txt
           theme_color: '#ffffff',
           background_color: '#ffffff',
           display: 'standalone',
-          start_url: '/',
+          start_url: '/zh/',
           scope: '/',
           icons: [
             {
-              src: '/logo.svg',
+              src: '/images/AICodeWith/vibe-favicon.svg',
               sizes: 'any',
               type: 'image/svg+xml',
               purpose: 'any'
             },
             {
-              src: '/logo.png',
+              src: '/images/AICodeWith/vibe-mark-light.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any'
@@ -735,7 +738,7 @@ Allow: /security.txt
   },
 
   themeConfig: {
-    logo: '/logo.png',
+    logo: { light: '/images/AICodeWith/vibe-mark-light.png', dark: '/images/AICodeWith/vibe-mark-dark.png' },
     siteTitle: SITE_TITLE_FRIENDLY,
 
     // 核心：自动生成侧边栏（多语言配置）

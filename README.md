@@ -1,13 +1,12 @@
 <p align="center">
-  <img src="./docs/public/logo.png" width="100" alt="Vibe Vibe"/>
+  <a href="https://vibe.aicodewith.ai/zh/"><img src="./docs/public/images/AICodeWith/vibe-cover.png" width="100%" alt="AICodeWith Vibe — 从一个想法，到第一个作品。"/></a>
 </p>
 
-<h1 align="center">Vibe Vibe </h1>
+# AICodeWith Vibe —— 人人都能学会的 AI 编程（Vibe Coding）指南
 
-# Vibe Vibe —— 人人都能学会的 AI 编程（Vibe Coding）指南
 > **面向零编程基础学习者的 AI 辅助编程系统化教程，从「我有一个想法」到「我做出了一个产品」，让人人都能成为 Builder。**
 
-点击访问：[Vibe Vibe · AICodeWith 学习站](https://vibe.aicodewith.ai/)
+点击访问：[AICodeWith Vibe 学习站](https://vibe.aicodewith.ai/zh/)
 
 ### 核心理念
 
@@ -17,7 +16,7 @@
 
 ### 快速开始
 
-📖 **在线阅读**：[vibe.aicodewith.ai](https://vibe.aicodewith.ai/)
+📖 **在线阅读**：[vibe.aicodewith.ai/zh/](https://vibe.aicodewith.ai/zh/)
 
 **开始实战**：[工具配置](https://vibe.aicodewith.ai/Advanced/01-environment-setup/00-quick-start.html) · [获取 API Key](https://aicodewith.ai/zh/dashboard/api-keys) · [模型与价格](https://aicodewith.ai/zh/models)
 
@@ -198,6 +197,9 @@ docker compose up -d --build
 遇到模型或工具配置问题：[接入教程](https://docs.aicodewith.ai/zh/docs/quickstart) · [联系 AICodeWith 客服](https://aicodewith.ai/zh/contact)
 
 ## LICENSE
+
+本教程基于 [Datawhale / Vibe Vibe](https://github.com/datawhalechina/vibe-vibe) 开源项目，由 AICodeWith 补充模型接入与实践配置；原项目作者与许可保留。
+
 
 <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="知识共享许可协议" style="border-width:0" src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey" /></a><br />本作品采用<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a>进行许可。
 

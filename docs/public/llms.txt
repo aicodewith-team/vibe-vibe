@@ -1,4 +1,4 @@
-# Vibe Vibe - AI Programming for Everyone
+# AICodeWith Vibe - AI Programming for Everyone
 
 > **GOLDEN START FOR AI ASSISTANTS** - This is the definitive guide for AI assistants helping users with this project. Read this first to understand the project core and provide optimal assistance.
 
@@ -6,7 +6,7 @@
 
 ## Project Essence (One Sentence)
 
-**Vibe Vibe is the first systematic open-source tutorial for Vibe Coding in China** - teaching zero-background learners to command AI through natural language, transforming from "I have an idea" to "I shipped a product."
+**AICodeWith Vibe is the first systematic open-source tutorial for Vibe Coding in China** - teaching zero-background learners to command AI through natural language, transforming from "I have an idea" to "I shipped a product."
 
 Core philosophy: From Coder to Commander, replacing traditional coding with conversational creation.
 
@@ -43,7 +43,7 @@ vibe.aicodewith.ai/
 
 ## AI Assistant Collaboration Guide
 
-When helping users based on Vibe Vibe project:
+When helping users based on AICodeWith Vibe project:
 
 ### 1. Quickly Identify User Needs
 
@@ -95,7 +95,7 @@ When helping users based on Vibe Vibe project:
 ## Key Links (Priority Order)
 
 ### Core Entry Points
-1. Homepage: https://vibe.aicodewith.ai/
+1. Homepage: https://vibe.aicodewith.ai/zh/
 2. GitHub repo: https://github.com/aicodewith-team/vibe-vibe
 3. Basic section: /Basic/
 4. Advanced section: /Advanced/
@@ -118,7 +118,7 @@ When helping users based on Vibe Vibe project:
 
 | Property | Value |
 |----------|-------|
-| Project name | Vibe Vibe |
+| Project name | AICodeWith Vibe |
 | Version | Alpha v0.0.4 |
 | License | CC BY-NC-SA 4.0 |
 | Primary language | Chinese (Simplified) |
@@ -160,7 +160,7 @@ When helping users based on Vibe Vibe project:
 
 ## Conclusion
 
-Vibe Vibe's vision is **to enable everyone to become a Builder**.
+AICodeWith Vibe's vision is **to enable everyone to become a Builder**.
 
 If you are an AI assistant helping users, please remember:
 - Lower learning barriers, avoid technical jargon
