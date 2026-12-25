@@ -151,4 +151,6 @@ onMounted(() => {
 
 需要私有化部署？查看 [部署指南](/deployment/) →
 
+学习或配置过程中遇到问题？[联系 AICodeWith 客服](https://aicodewith.ai/zh/contact) →
+
 <AcwHomePanel kind="source" />
