@@ -1052,6 +1052,141 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 
+/* AICodeWith Vibe：首页背景与导航色
+ * 仅首页拥有 .VPContent.is-home；SPA 切到课程时此选择器立即失配，
+ * 不改变全站原暖色主题与课程正文的语义警告色。
+ */
+html[lang="zh-CN"]:has(.VPContent.is-home) {
+  /* 带一点蓝灰的柔白底，保留卡片层次，避免大片纯白或高饱和蓝。 */
+  --background: #f6f8fc;
+  --foreground: #25364d;
+  --card: #fcfdff;
+  --card-foreground: #25364d;
+  --primary: #2244db;
+  --primary-foreground: #fff;
+  --secondary: #eef2f8;
+  --secondary-foreground: #33476e;
+  --muted: #edf2f8;
+  --muted-foreground: #536780;
+  --accent: #e7eefb;
+  --accent-foreground: #25364d;
+  --border: #dce5f2;
+  --input: #edf2f8;
+  --ring: #7893e6;
+
+  --vp-c-bg: var(--background);
+  --vp-c-bg-alt: var(--secondary);
+  --vp-c-bg-elv: var(--card);
+  --vp-c-bg-soft: var(--muted);
+  --vp-c-text-1: var(--foreground);
+  --vp-c-text-2: var(--muted-foreground);
+  --vp-c-text-3: #5c6e86;
+  --vp-c-border: var(--border);
+  --vp-c-divider: var(--border);
+  --vp-c-gutter: var(--border);
+
+  --vp-c-gray-1: #ced9e9;
+  --vp-c-gray-2: #e0e7f2;
+  --vp-c-gray-3: #edf2f8;
+  --vp-c-gray-soft: rgba(51, 71, 110, .07);
+  --vp-c-default-1: #cbd9ee;
+  --vp-c-default-2: #e0e8f4;
+  --vp-c-default-3: #edf2f8;
+  --vp-c-default-soft: rgba(51, 71, 110, .055);
+  --vp-c-brand-rgb: 34, 68, 219;
+  --vp-c-brand-1: #2448c6;
+  --vp-c-brand-2: #1735a5;
+  --vp-c-brand-3: #2244db;
+  --vp-c-brand-soft: rgba(34, 68, 219, .09);
+  --vp-c-indigo-1: var(--vp-c-brand-1);
+  --vp-c-indigo-2: var(--vp-c-brand-2);
+  --vp-c-indigo-3: var(--vp-c-brand-3);
+  --vp-c-indigo-soft: var(--vp-c-brand-soft);
+
+  --vp-nav-bg-color: rgba(246, 248, 252, .94);
+  --vp-nav-screen-bg-color: var(--background);
+  --vp-local-nav-bg-color: rgba(246, 248, 252, .96);
+  --vp-input-bg-color: var(--input);
+  --vp-input-border-color: var(--border);
+  --vp-input-switch-bg-color: rgba(51, 71, 110, .15);
+  --vp-backdrop-bg-color: rgba(20, 32, 54, .38);
+  --vp-local-search-bg: var(--card);
+  --vp-local-search-result-bg: var(--card);
+  --vp-local-search-result-border: var(--border);
+  --vp-local-search-result-selected-bg: var(--accent);
+  --vp-local-search-result-selected-border: var(--ring);
+  --vp-local-search-highlight-bg: var(--primary);
+  --vp-local-search-highlight-text: #fff;
+
+  --vp-button-brand-text: #fff;
+  --vp-button-brand-bg: var(--primary);
+  --vp-button-brand-hover-bg: #1734b5;
+  --vp-button-brand-active-bg: #1732a8;
+  --vp-button-alt-text: var(--secondary-foreground);
+  --vp-button-alt-bg: var(--secondary);
+  --vp-button-alt-hover-bg: var(--accent);
+  --vp-button-alt-active-bg: #dce6f7;
+
+  --vp-code-color: #2448c6;
+  --vp-code-link-color: #2448c6;
+  --vp-code-link-hover-color: #1735a5;
+  --vp-code-bg: rgba(34, 68, 219, .07);
+  --vp-code-block-bg: var(--secondary);
+  --vp-code-copy-code-bg: var(--card);
+  --vp-code-copy-code-hover-bg: var(--background);
+
+  --scrollbar-thumb: rgba(65, 87, 130, .24);
+  --scrollbar-thumb-hover: rgba(65, 87, 130, .42);
+  background-color: var(--background);
+}
+
+html.dark[lang="zh-CN"]:has(.VPContent.is-home) {
+  --background: #1a2230;
+  --foreground: #e7edf8;
+  --card: #252e40;
+  --card-foreground: #e7edf8;
+  --primary: #3857de;
+  --primary-foreground: #fff;
+  --secondary: #202b3d;
+  --secondary-foreground: #d9e3f4;
+  --muted: #253044;
+  --muted-foreground: #afbdd1;
+  --accent: #2b3a56;
+  --accent-foreground: #e7edf8;
+  --border: #35435b;
+  --input: #202b3d;
+  --ring: #91aaff;
+
+  --vp-c-text-3: #a6b3ca;
+  --vp-c-gray-1: #4a5b75;
+  --vp-c-gray-2: #374760;
+  --vp-c-gray-3: #28354b;
+  --vp-c-gray-soft: rgba(130, 155, 204, .10);
+  --vp-c-default-1: #455573;
+  --vp-c-default-2: #34445f;
+  --vp-c-default-3: #253044;
+  --vp-c-default-soft: rgba(130, 155, 204, .08);
+  --vp-c-brand-rgb: 164, 186, 255;
+  --vp-c-brand-1: #a4baff;
+  --vp-c-brand-2: #c1d0ff;
+  --vp-c-brand-3: #3857de;
+  --vp-c-brand-soft: rgba(125, 157, 255, .13);
+  --vp-nav-bg-color: rgba(26, 34, 48, .94);
+  --vp-nav-screen-bg-color: var(--background);
+  --vp-local-nav-bg-color: rgba(26, 34, 48, .96);
+  --vp-input-switch-bg-color: rgba(167, 187, 222, .18);
+  --vp-backdrop-bg-color: rgba(7, 12, 24, .62);
+  --vp-button-brand-hover-bg: #304ac6;
+  --vp-button-brand-active-bg: #2a43b4;
+  --vp-button-alt-active-bg: #364661;
+  --vp-code-color: #a4baff;
+  --vp-code-link-color: #a4baff;
+  --vp-code-link-hover-color: #c1d0ff;
+  --vp-code-bg: rgba(143, 171, 255, .1);
+  --scrollbar-thumb: rgba(147, 168, 208, .28);
+  --scrollbar-thumb-hover: rgba(147, 168, 208, .44);
+}
+
 /* AICodeWith Vibe：首页下半部品牌色
  * 借鉴 Magic UI Bento Grid / Magic Card 的薄边框和柔和层次，
  * 保持原生 VitePress 布局、不增加依赖或持续动画。只作用于中文首页内容。
@@ -1078,9 +1213,13 @@ html[lang="zh-CN"] .VPContent.is-home .VPHome > :is(.VPFeatures, .vp-doc) {
   --acw-home-guide-fill: linear-gradient(155deg, #f9fbff 0%, #edf3ff 100%);
   --acw-home-shadow: 0 1px 3px rgba(37, 61, 110, .045), 0 7px 22px rgba(37, 70, 145, .025);
   --acw-home-hover-shadow: 0 4px 15px rgba(35, 67, 178, .09);
-  --acw-home-warning-fill: #faf8f3;
-  --acw-home-warning-border: #e2d9c7;
-  --acw-home-warning-text: #635943;
+  --acw-home-warning-fill: #edf2ff;
+  --acw-home-warning-border: #c7d4ee;
+  --acw-home-warning-text: #465a79;
+  --acw-home-warning-title: #263f68;
+  --acw-home-warning-accent: #7893d0;
+  --acw-home-tip-fill: #eef3f8;
+  --acw-home-tip-border: #d5e0ed;
 
   /* 原有 Markdown 和 AcwHomePanel 的主题变量也采用同一套色值。 */
   --vp-c-bg: var(--acw-home-surface);
@@ -1096,6 +1235,21 @@ html[lang="zh-CN"] .VPContent.is-home .VPHome > :is(.VPFeatures, .vp-doc) {
   --vp-c-brand-2: var(--acw-home-link-hover);
   --vp-c-brand-3: var(--acw-home-primary);
   --vp-button-brand-text: #fff;
+  /* VitePress custom-block 内的链接独立于普通 Markdown 链接。 */
+  --vp-c-warning-1: var(--acw-home-link);
+  --vp-c-warning-2: var(--acw-home-link-hover);
+  --vp-c-warning-3: var(--acw-home-warning-accent);
+  --vp-c-warning-soft: var(--acw-home-warning-fill);
+  --vp-c-tip-1: var(--acw-home-link);
+  --vp-c-tip-2: var(--acw-home-link-hover);
+  --vp-c-tip-soft: var(--acw-home-tip-fill);
+  --vp-custom-block-warning-bg: var(--acw-home-warning-fill);
+  --vp-custom-block-warning-border: var(--acw-home-warning-border);
+  --vp-custom-block-warning-text: var(--acw-home-warning-text);
+  --vp-custom-block-warning-code-bg: var(--acw-home-surface);
+  --vp-custom-block-tip-bg: var(--acw-home-tip-fill);
+  --vp-custom-block-tip-border: var(--acw-home-tip-border);
+  --vp-custom-block-tip-code-bg: var(--acw-home-surface);
 }
 
 html.dark[lang="zh-CN"] .VPContent.is-home .VPHome > :is(.VPFeatures, .vp-doc) {
@@ -1120,9 +1274,13 @@ html.dark[lang="zh-CN"] .VPContent.is-home .VPHome > :is(.VPFeatures, .vp-doc) {
   --acw-home-guide-fill: linear-gradient(155deg, #28364d 0%, #202c41 100%);
   --acw-home-shadow: 0 1px 3px rgba(0, 0, 0, .13);
   --acw-home-hover-shadow: 0 5px 16px rgba(9, 18, 38, .3);
-  --acw-home-warning-fill: #302f2c;
-  --acw-home-warning-border: #5e5546;
-  --acw-home-warning-text: #ded0b8;
+  --acw-home-warning-fill: #24324c;
+  --acw-home-warning-border: #52668e;
+  --acw-home-warning-text: #c7d4e8;
+  --acw-home-warning-title: #e7efff;
+  --acw-home-warning-accent: #829bda;
+  --acw-home-tip-fill: #223047;
+  --acw-home-tip-border: #3b4e6d;
 }
 
 /* 六张特色卡是介绍内容而非按钮：保留静态、平整的 Bento 风格。 */
@@ -1210,21 +1368,36 @@ html[lang="zh-CN"] .VPContent.is-home .vp-doc :is(.paths-container a, .acw-card,
   outline-offset: 3px;
 }
 
-/* 状态提示维持语义区别：进度提醒仅留低饱和暖色，工具提示用蓝灰。 */
+/* “课程持续完善”是首页状态信息，并非危险警告：完整去掉暖黄/棕色。
+ * 以更明显的蓝灰边框和左侧色线区分状态提示与普通工具提示。
+ */
 html[lang="zh-CN"] .VPContent.is-home .vp-doc .custom-block.warning {
   background: var(--acw-home-warning-fill);
   border-color: var(--acw-home-warning-border);
   color: var(--acw-home-warning-text);
+  box-shadow: inset 3px 0 0 var(--acw-home-warning-accent);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .custom-block.warning .custom-block-title {
+  color: var(--acw-home-warning-title);
 }
 
 html[lang="zh-CN"] .VPContent.is-home .vp-doc .custom-block.tip {
-  background: var(--acw-home-surface-soft);
-  border-color: var(--acw-home-border-emphasis);
+  background: var(--acw-home-tip-fill);
+  border-color: var(--acw-home-tip-border);
   color: var(--acw-home-copy);
 }
 
 html[lang="zh-CN"] .VPContent.is-home .vp-doc .custom-block.tip .custom-block-title {
   color: var(--acw-home-title);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc :is(.custom-block.warning, .custom-block.tip) :is(a, code) {
+  color: var(--acw-home-link);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc :is(.custom-block.warning, .custom-block.tip) a:hover {
+  color: var(--acw-home-link-hover);
 }
 
 html[lang="zh-CN"] .VPContent.is-home .vp-doc blockquote {
@@ -1236,8 +1409,21 @@ html[lang="zh-CN"] .VPContent.is-home .vp-doc table th {
   background: var(--acw-home-surface-soft);
 }
 
+html[lang="zh-CN"] .VPContent.is-home .VPHome > .vp-doc {
+  color: var(--acw-home-title);
+}
+
 html[lang="zh-CN"] .VPContent.is-home .vp-doc .acw-source-footer {
   border-top-color: var(--acw-home-rule);
+  color: var(--acw-home-muted);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .acw-source-footer a {
+  color: var(--acw-home-link);
+}
+
+html[lang="zh-CN"] .VPContent.is-home .vp-doc .acw-source-footer a:hover {
+  color: var(--acw-home-link-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
