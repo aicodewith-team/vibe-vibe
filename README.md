@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/public/logo.png" width="100" alt="Vibe Vibe"/>
+  <img src="./docs/public/images/AICodeWith/vibe-hero.webp" width="100" alt="AICodeWith Vibe 开源 AI 编程教程主视觉"/>
 </p>
 
 <h1 align="center">AICodeWith Vibe </h1>
